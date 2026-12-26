@@ -1,0 +1,197 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S03-L01 — One piece of text after another | AI 101</title><meta name="description" content="Session 03: How LLMs work"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/03-how-llms-work/S03-L01-one-piece-of-text-after-another.md">View on GitHub</a></div></div><main><p class="ses">Session 03: How LLMs work</p><h1>S03-L01 — One piece of text after another</h1><h2 id="overview">Overview</h2>
+<p>An assistant writes a polite, useful answer in seconds. Where does the text come from? In this lesson you play the model yourself, with eight short sentences and a pencil. Then you see what the game shows, what it leaves out, and why an assistant can lose a rule that you gave it an hour ago.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S03-O1</strong> Explain tokens, context and next-token prediction
+</li>
+</ul>
+<h2 id="1-what-is-on-the-other-side">1. What is on the other side?</h2>
+<p>Falaj Water is a fictional company that supplies water to a small city. Maha leads its customer support. The team has a new assistant, and on the first morning a colleague asks it:</p>
+<blockquote><p>When was the pump station in the harbour built?</p>
+</blockquote>
+<p>The assistant answers: "The harbour pump station was built in 1987." Maha has worked there for years. She knows the sign at the gate, and it says 1994. "Where did it look that up?" she asks.</p>
+<p>It did not look it up. No search was running and no list of stations was open. The answer was produced, one piece of text after another. This is what you need to know about the technology before you use any answer from it.</p>
+<p>The model behind such an assistant is an <strong>LLM</strong>, a large language model. It is a model, as in Session 1: the result of training on data. This one was trained on a very large amount of text, and it produces text. It is one part of the assistant. The other parts, such as the chat window and the search, come from normal programs around it. Session 6 takes such an application apart.</p>
+<p><strong>Before you read on:</strong> finish this sentence in your head: "Please close the door when you …" What did you put there? Write down two endings that would also be possible, and one that would be strange.</p>
+<p>Most people take "leave" or "go out". "Enter" is possible. "Yellow" is strange. You did not open a book for this. You have met many sentences like it, and some endings are more likely than others. An LLM also continues a text with likely pieces. It gets there in a different way, but the task is similar.</p>
+<h2 id="2-text-in-pieces-tokens">2. Text in pieces: tokens</h2>
+<p>An LLM does not work with whole sentences, and not always with whole words. The text is first cut into pieces. One piece is called a <strong>token</strong>. It can be a word, a part of a word, a single character or a punctuation mark.</p>
+<p>Here is one possible cut, with a line between the pieces:</p>
+<pre><code>The | pump | station | is | un | reach | able | .</code></pre>
+<p>A different model may cut the same sentence in different places. Each maker decides this, and you normally do not see the cuts.</p>
+<p>Why should you care? For three practical reasons.</p>
+<ul><li><strong>Length is counted in tokens.</strong> When a tool says that a text is too long, it means tokens. For English, makers give rough figures such as 100 tokens for about 75 words. It depends on the model.
+</li>
+<li><strong>Other languages can need more or fewer tokens</strong> for the same content. A limit that is comfortable in English may be tight in Arabic. Try it with your own text, and do not trust a rule of thumb.
+</li>
+<li><strong>Cost is often counted in tokens too,</strong> for the text that goes in and for the text that comes out.
+</li>
+</ul>
+<p>The word has a second meaning in security. A token can be a sign-in pass that a program shows. That kind is a secret, and it has nothing to do with the pieces of text here.</p>
+<h2 id="3-play-the-model">3. Play the model</h2>
+<p>Now do by hand what "predicting the next token" means. To keep it simple, one token is one word. Here is your complete training text: eight lines from a maintenance notebook.</p>
+<pre><code>1  The pump is running.
+2  The pump is running.
+3  The pump is running.
+4  The pump is leaking.
+5  The pump is off.
+6  The valve is leaking.
+7  The valve is leaking.
+8  The valve is closed.</code></pre>
+<h3 id="round-1-a-short-context">Round 1: a short context</h3>
+<p>You see only the word "is". Which word comes next?</p>
+<p><strong>Before you read on:</strong> count what follows "is" in the eight lines, and write down the numbers.</p>
+<div class="t"><table><tr><th>After "is"
+</th><th>How often
+</th></tr>
+<tr><td>running
+</td><td>3
+</td></tr>
+<tr><td>leaking
+</td><td>3
+</td></tr>
+<tr><td>off
+</td><td>1
+</td></tr>
+<tr><td>closed
+</td><td>1
+</td></tr>
+</table></div>
+<p>Two words are equally likely. With so little in front of you, you cannot do better.</p>
+<h3 id="round-2-more-context">Round 2: more context</h3>
+<p><strong>Before you read on:</strong> now you see "The valve is". Count again, only in the lines that begin like this. Which word is most likely now? Then do the same for "The pump is".</p>
+<p>After "The valve is" comes "leaking" twice and "closed" once. "Running" has disappeared, although it was one of the two favourites a minute ago. After "The pump is" comes "running" three times, "leaking" once and "off" once.</p>
+<p>Two more words in front changed the prediction. This is why what you give an assistant matters so much. <strong>The text in front decides what is likely next.</strong></p>
+<h3 id="round-3-choose-add-repeat">Round 3: choose, add, repeat</h3>
+<p>A list of likely words is not yet a text. One of them must be chosen. You could always take the most frequent. You could also draw one of the likely words, a little by chance. Then the same start gives "running" today and "leaking" tomorrow. Many assistants work with some chance, so the same question can bring two different answers.</p>
+<p>The chosen word is added to the text. Then the whole procedure starts again with the longer text in front. <strong>Next-token prediction</strong> is this loop: look at the text so far, work out which tokens are likely next, choose one, add it, repeat. A page of text needs many hundred rounds.</p>
+<h3 id="round-4-something-new">Round 4: something new</h3>
+<p>What comes after "The tank is"? The notebook has no line about a tank. Your counting game stops here, because there is nothing to count.</p>
+<p>An LLM does not stop at this place. From its training it holds patterns that go far beyond exact sentences: tanks are like pumps in some ways, and equipment is often running, empty or leaking. So it can continue "The tank is" with a sensible word. This ability makes it useful. It can write about your new situation, which stood in no training text.</p>
+<p>It also explains the pump station. "Was built in" is very often followed by a year. A year is a likely continuation, whether or not anything in the model fits this one station.</p>
+<h3 id="what-the-game-shows-about-truth">What the game shows about truth</h3>
+<p>Look at round 2 once more. "The pump is running" is the most likely sentence. Is the pump running now? You cannot say. You counted sentences in a notebook, and nobody looked at the pump.</p>
+<p><strong>Likely text and true text are two different things.</strong> They often agree, because people write down many true things. When they do not agree, the text looks the same.</p>
+<h2 id="4-what-the-game-leaves-out">4. What the game leaves out</h2>
+<p>The game shows the main idea correctly, but it leaves a lot out. Four differences matter.</p>
+<ol><li><strong>A model does not count in a list.</strong> Training sets a very large number of internal values, the weights from Session 2. The training text itself is not kept like a notebook to search in. So a model normally cannot tell you from which text an answer comes. It can write a source, and that source is generated text too.
+</li>
+<li><strong>It takes account of far more than three words.</strong> The whole text in front can influence the next token, over many pages.
+</li>
+<li><strong>It has been trained further.</strong> After the first training come other steps, which turn a machine for continuing text into an assistant. Lesson S03-L02 is about them.
+</li>
+<li><strong>"One token at a time" does not describe everything that happens inside.</strong> Researchers at one maker examined a model that was writing a poem. They found signs that it had chosen a rhyme word before it began the line. So it would be wrong to say that a model "only guesses the next word", as if nothing more complicated were going on.
+</li>
+</ol>
+<p>How much happens inside is still being studied. This course therefore says what can be observed: a model <em>produces</em> or <em>generates</em> text. It does not say that a model "thinks", "wants" or "understands". It also does not say that it is "just" a machine for the next word. For your work, you do not need to settle the question. You need to know that a model can produce a sentence that nobody has checked.</p>
+<h2 id="5-context-everything-in-front-of-the-answer">5. Context: everything in front of the answer</h2>
+<p>You saw in round 2 how two words changed the result. For a real assistant, the text in front is much longer. The <strong>context</strong> is all the text that the model receives for one answer. Many people imagine that it holds only their question. This is closer to the truth:</p>
+<pre><code>1  Instructions from the company that runs the assistant
+2  The earlier messages of this conversation, yours and the assistant's
+3  Text that you pasted, or a file that you added
+4  Passages that a search has found, if there is a search
+5  Your new question
+----------------------------------------------------------
+6  The answer so far, token by token</code></pre>
+<p>With every new message, the application sends the pile again, now a little higher.</p>
+<p>Two sources stand behind an answer, and it helps to keep them apart:</p>
+<div class="t"><table><tr><th>
+</th><th>From the training
+</th><th>From the context
+</th></tr>
+<tr><td>What it is
+</td><td>Patterns learned before you came
+</td><td>The text in front of the model now
+</td></tr>
+<tr><td>Who decides it
+</td><td>The maker
+</td><td>You, and the application
+</td></tr>
+<tr><td>How recent
+</td><td>Ends at some date
+</td><td>As recent as what you put in
+</td></tr>
+<tr><td>Your own organisation
+</td><td>Usually only what was public
+</td><td>Only what you or the application put in
+</td></tr>
+</table></div>
+<h3 id="the-context-has-a-limit">The context has a limit</h3>
+<p>The space is called the <strong>context window</strong>: the largest amount of text that a model can take into account for one answer, counted in tokens. The answer needs space in it as well. Windows differ a lot between models. Many hold a long report.</p>
+<p>What happens when a conversation grows past the limit? That depends on the application. Some refuse to continue. Some replace the old part with a summary. Some drop the oldest messages, and the first thing to disappear may be the rule that you gave at the start.</p>
+<p>A larger window helps, but it does not solve everything. Makers report that results can get worse when very much text stands in the context. So give what the task needs. Lesson S04-L01 shows how to choose it.</p>
+<h3 id="a-new-conversation-is-empty">A new conversation is empty</h3>
+<p>Usually, a new conversation starts without the old one. Some products can carry notes from earlier conversations into a new one. This is a function of the application: it saves text and puts it into the context again. Look in the settings of your tool to see whether it does this, and ask who can read the notes.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>Karim is the IT analyst at Falaj Water. Maha's team writes 30 short notices about water works, one for each street. At ten o'clock Maha gives the assistant a rule: "Every notice names the street, the day and the hours without water. Never promise an exact end." At noon she calls Karim: "It has forgotten the rule. Is the tool broken?"</p>
+<h3 id="input">Input</h3>
+<p>Karim looks at the conversation. It has 64 messages. Maha pasted three long documents into it and asked for many small changes. The notices hold only information that the company will publish. The help page of this product says: "In long conversations, the oldest messages are no longer sent."</p>
+<h3 id="answer">Answer</h3>
+<p>Notices 1 to 22 follow the rule. Notice 23 says: "The water will be back at 14:00 at the latest." This is a promise, and nobody at Falaj Water had made it.</p>
+<h3 id="check">Check</h3>
+<p>Karim tests the explanation, because it would be easy to believe the first idea.</p>
+<div class="t"><table><tr><th>Observation
+</th><th>What it shows
+</th></tr>
+<tr><td>Notices 1 to 22 are right, but the change comes suddenly
+</td><td>The rule worked, and then it had no effect any more
+</td></tr>
+<tr><td>The rule stands in message 1, and the help page says that old messages are dropped
+</td><td>The rule was probably no longer in the context
+</td></tr>
+<tr><td>Karim opens a new conversation with the rule and the data for street 23. The notice is right, three times
+</td><td>The tool can still follow the rule when it is there
+</td></tr>
+</table></div>
+<p>Where did "14:00 at the latest" come from? Notices about water works often end with such a sentence. Without the rule, it is a likely continuation.</p>
+<h3 id="decision">Decision</h3>
+<p>The tool is not broken. Karim suggests a new way of working: a new conversation for every ten streets, with the rule and the data for these ten at the top. Maha compares the finished notices 23 to 30 with the work plan, corrects two of them and signs the list. One question stays open, and Karim writes it down: does the team need a tool that warns when old messages are dropped?</p>
+<p>"Forgotten" sounds like a fault in the tool. "No longer in the context" tells you what to do.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>In the notebook of section 3, a colleague adds three lines: "The pump is off." How does this change the prediction after "The pump is", and does it tell you whether the pump is off today?
+</li>
+</ol>
+<p>Answer: "Off" now follows four times and "running" three times, so "off" becomes the most likely word. It says nothing about the pump today. The prediction describes the notebook. To know the state of the pump, somebody has to look at it.</p>
+<ol start="2"><li>You ask an assistant without a search for the opening hours of a small shop in your street. It gives exact hours. From which of the two sources can they come, and what do you do?
+</li>
+</ol>
+<p>Answer: They can only come from patterns of the training, because neither you nor a search put the hours into the context. They may be old, or likely and wrong. Look at the shop's own page or call.</p>
+<ol start="3"><li>In a long conversation, an assistant suddenly ignores a format that you described at the beginning. Name a probable cause and a quick repair.
+</li>
+</ol>
+<p>Answer: The first messages may no longer be in the context, or the format has lost its influence among a lot of other text. Start a new conversation with the format at the top, and compare the result with the earlier ones.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Context</strong> — All the text that a model receives for one answer: instructions, earlier messages, added texts, passages from a search and the question.
+</li>
+<li><strong>Context window</strong> — The largest amount of text, counted in tokens, that a model can take into account for one answer; the answer itself needs space in it.
+</li>
+<li><strong>LLM (large language model)</strong> — A model that was trained on a very large amount of text and produces text, one token after another.
+</li>
+<li><strong>Next-token prediction</strong> — The loop by which an LLM produces text: take the text so far, work out which tokens are likely next, choose one, add it and repeat.
+</li>
+<li><strong>Token</strong> — A piece of text that a language model works with: a word, a part of a word, a character or a punctuation mark.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>An LLM produces text token by token. By itself it does not look anything up.
+</li>
+<li>What is likely next depends on the training and on the context. More of the right context changes the prediction.
+</li>
+<li>Likely text and true text often agree. When they do not, they look the same.
+</li>
+<li>The context window has a limit, and an old rule can drop out of a long conversation.
+</li>
+<li><strong>At work this week:</strong> take one answer that you received from an assistant. Mark what could come from your own text and what could only come from the training. Check the second part first.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Introduction to large language models</em>, Google for Developers: <a href="https://developers.google.com/machine-learning/crash-course/llm">https://developers.google.com/machine-learning/crash-course/llm</a>
+</li>
+<li><em>Understanding and counting tokens</em>, OpenAI: <a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens">https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens</a>
+</li>
+<li><em>Context windows</em>, Anthropic: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">https://platform.claude.com/docs/en/build-with-claude/context-windows</a>
+</li>
+<li><em>Tracing the thoughts of a large language model</em>, Anthropic: <a href="https://www.anthropic.com/research/tracing-thoughts-language-model">https://www.anthropic.com/research/tracing-thoughts-language-model</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S02-lab.html">← Lab 02 — The right approach for twelve tasks</a><a href="S03-L02.html">S03-L02 — How a model is made →</a></nav></main></body></html>

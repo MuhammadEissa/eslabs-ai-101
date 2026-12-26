@@ -1,0 +1,19 @@
+RECORDS OF THE BANK FOR 6 JULY 2027
+Times: Gulf Standard Time
+
+K1  IT support, night cover from 5 to 9 July: it.support07, from 20:00 to 06:00,
+    at the workstation GMB-WKS-AUH-118.
+K2  Change CHG-2027-0412, 6 July: the service account svc-monitor got a new
+    password at 09:05. The monitoring program on GMB-APP01 uses this account to
+    sign in to the 38 core servers every five minutes. It got the new password
+    at 09:25.
+K3  Finance add-in for Excel: on 14 workstations, Excel starts the program
+    cmd.exe each morning. They are GMB-WKS-DXB-031 to 040 and GMB-WKS-AUH-041
+    to 044.
+K4  Training videos: Human Resources (hr.officer05) sends them to the supplier
+    at learning.example.org. The list for 6 July has 14 videos, 6.2 GB in all.
+K5  Security tests from 5 to 9 July: none. Software approved to run from a
+    Downloads folder: none.
+K6  Remote work: callcentre.agent13 may sign in to GMB-RDS01 from home.
+K7  Administrative tools are for IT staff. Other users with a permission: none.
+K8  The log of cloud sign-ins reaches the SOC up to 97 minutes late.

@@ -1,0 +1,33 @@
+AL NOOR HEALTH (fictional)
+Three uses for the risk assessment. Notes of Salma Idris, 2 and 3 June 2027
+
+USE A. PICTURES FOR POSTERS (PosterPalm, Communications)
+
+A designer describes a scene, and PosterPalm produces a picture for a health
+poster. No names, no photographs and no internal facts go in. Two colleagues look
+at every poster before it is printed, and wrong pictures have been thrown away at
+this point. Buying a photograph takes the designer half a day; this takes ten
+minutes. Of the last twelve posters, eleven show doctors as young men. Staff and
+patients have not complained.
+
+USE B. LETTERS IN OTHER LANGUAGES (WordFerry, Patient Services)
+
+A clerk pastes a letter to a patient: name, appointment, and how to prepare, for
+example which medicine to stop before a test. WordFerry returns it in the
+patient's language, and the clerk sends it the same day. The clerks do not read
+these languages, so nobody checks the text. Letters in Arabic and English are
+written and checked by staff. The website is free, and there is no contract. The
+translation office is correct and needs three days, and some patients have come
+to a test without the right preparation because their letter was late.
+
+USE C. BEST MATCH (a function of HireMarlin, Human Resources)
+
+HireMarlin is the recruitment system. Its contract covers the applicants' data,
+which is Confidential.
+Since the update of 7 April 2027, the function Best Match gives every applicant a
+score and puts the list in order. The supplier says that it learned from the
+people whom the hospital hired in the last six years. For a post with 200
+applications, the recruiters read the first 20 and send a refusal to the others.
+This saves about two working days for each post. Nobody has compared the scores
+of different groups. The applicants are not told. The function can be switched
+off, and HireMarlin then shows the applications by date.

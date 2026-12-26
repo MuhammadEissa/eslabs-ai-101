@@ -1,0 +1,11 @@
+setting,date,bad_stopped,bad_delivered,good_stopped,good_delivered
+normal,2027-05-03,3,0,1,396
+normal,2027-05-04,4,1,2,393
+normal,2027-05-05,3,1,1,395
+normal,2027-05-06,4,2,3,391
+normal,2027-05-07,2,0,1,397
+strict,2027-05-03,3,0,7,390
+strict,2027-05-04,5,0,9,386
+strict,2027-05-05,3,1,8,388
+strict,2027-05-06,5,1,11,383
+strict,2027-05-07,2,0,7,391

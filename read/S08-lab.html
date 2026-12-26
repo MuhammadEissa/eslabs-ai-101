@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 08 — Eight alerts with AI notes | AI 101</title><meta name="description" content="Session 08: AI in the SOC"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/08-ai-in-the-soc/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 08: AI in the SOC</p><h1>Lab 08 — Eight alerts with AI notes</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/ai-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/08-ai-in-the-soc/files/s08-policy.txt" download>Lab 08: AI use policy of Gulf Meridian Bank (TXT)</a></li><li><a href="../sessions/08-ai-in-the-soc/files/s08-triage-guide.txt" download>Lab 08: SOC triage guide (TXT)</a></li><li><a href="../sessions/08-ai-in-the-soc/files/s08-records.txt" download>Lab 08: records of the bank (TXT)</a></li><li><a href="../sessions/08-ai-in-the-soc/files/s08-alerts.txt" download>Lab 08: eight alerts with their evidence (TXT)</a></li><li><a href="../sessions/08-ai-in-the-soc/files/s08-ai-notes.txt" download>Lab 08: recorded notes from TriageAid (TXT)</a></li><li><a href="../sessions/08-ai-in-the-soc/files/s08-search.txt" download>Lab 08: a request, a drafted search and test rows (TXT)</a></li><li><a href="../sessions/08-ai-in-the-soc/files/s08-update.txt" download>Lab 08: update on AL-8, for Task 3 (TXT)</a></li><li><a href="../sessions/08-ai-in-the-soc/files/s08-trial.csv" download>Lab 08: results of the trial (CSV)</a></li><li><a href="../sessions/08-ai-in-the-soc/files/s08-trial-notes.txt" download>Lab 08: how the trial was made (TXT)</a></li><li><a href="../sessions/08-ai-in-the-soc/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<ul><li><strong>AI101-S08-O1</strong> Find the SOC tasks where AI helps, and those where it must not decide
+</li>
+<li><strong>AI101-S08-O2</strong> Use AI in triage and enrichment, with evidence
+</li>
+<li><strong>AI101-S08-O3</strong> Draft and check queries and detections
+</li>
+<li><strong>AI101-S08-O4</strong> Write incident summaries and handovers
+</li>
+<li><strong>AI101-S08-O5</strong> Measure whether AI helped
+</li>
+</ul>
+<p>Time: under 2 hours.</p>
+<p>You need a text editor and a calculator. You need no SIEM and no AI tool.</p>
+<h2 id="scenario">Scenario</h2>
+<p>Gulf Meridian Bank is fictional. Since 5 July 2027 its security operations centre (SOC) has used <strong>TriageAid</strong>, an assistant that writes a short note for each alert.</p>
+<p>It is Tuesday 6 July 2027, 14:15. You work in the day shift, which ends at 15:00. The alert queue broke down in the night and has just come back, so eight alerts are waiting. TriageAid went on writing its notes. Karim Nassar, the SOC lead, writes to you:</p>
+<blockquote><p>Please take all eight. I do not know yet how far we can trust the notes. So tell me two things for each alert: what the note is worth, and what you decide. Show me the row that made you decide.</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<p>Open the template "Lab 08 deliverable" and write straight into it.</p>
+<div class="t"><table><tr><th>File
+</th><th>What it holds
+</th><th>Open it in
+</th></tr>
+<tr><td><code>s08-policy.txt</code>
+</td><td>The AI policy. Read only B4 to B6, the notes and the approved tools
+</td><td>Task 1
+</td></tr>
+<tr><td><code>s08-triage-guide.txt</code>
+</td><td>Three decisions and three verdicts
+</td><td>Task 1
+</td></tr>
+<tr><td><code>s08-records.txt</code>
+</td><td>Records K1 to K8 of the bank
+</td><td>Task 1
+</td></tr>
+<tr><td><code>s08-alerts.txt</code>
+</td><td>Alerts AL-1 to AL-8. Row 3.2 belongs to AL-3
+</td><td>Task 1
+</td></tr>
+<tr><td><code>s08-ai-notes.txt</code>
+</td><td>The recorded notes
+</td><td>Task 1
+</td></tr>
+<tr><td><code>s08-search.txt</code>
+</td><td>A request and a drafted search
+</td><td>Task 2
+</td></tr>
+<tr><td><code>s08-update.txt</code>
+</td><td>What happened later with one alert
+</td><td>Task 3, <strong>not before</strong>
+</td></tr>
+<tr><td><code>s08-trial.csv</code>, <code>s08-trial-notes.txt</code>
+</td><td>Results of a trial in June
+</td><td>Task 4
+</td></tr>
+</table></div>
+<p><strong>Words in the files.</strong> <code>svc-</code> marks a service account, used by a program, and <code>adm-</code> an administrator's account. Staff can sign in to the server GMB-RDS01 from home and work on it. PowerShell and cmd.exe run commands on a Windows computer. All web traffic leaves the bank through the web proxy. A phone confirmation is the second proof of identity, after the password.</p>
+<p><strong>Rules</strong></p>
+<ol><li>Apply this policy and this triage guide, also where your own workplace does it differently.
+</li>
+<li>Name your evidence by its number, for example "4.1", "K3" or "S5".
+</li>
+<li>The notes and the search are recorded. This AI answer was made for this course and may contain errors.
+</li>
+</ol>
+<h2 id="tasks">Tasks</h2>
+<h3 id="task-1-eight-alerts-53-minutes">Task 1. Eight alerts (53 minutes)</h3>
+<p>Read the policy, the guide and the records once. Then take one alert after the other. In real work, you first look through the whole queue for anything still going on, and escalate that at once. Here you may keep the order of the list.</p>
+<ol><li>Read the alert and its evidence. Look for a record that belongs to it.
+</li>
+<li>Note your own decision with one letter: C (CLOSE), E (ESCALATE) or A (ASK).
+</li>
+<li>Only now read the note. Check its statements a, b and c. Some notes are good, and rejecting them costs marks too.
+</li>
+<li>Write one line: your <strong>verdict</strong> on the note (ACCEPT, CORRECT or REJECT), your <strong>decision</strong>, the <strong>evidence</strong> that carries it, and in a few words <strong>what is wrong</strong> in the note. If nothing is wrong, write "nothing". If you decide ASK, name the missing fact and the person.
+</li>
+<li>The supplier proposes a new setting: "If nobody objects within ten minutes, TriageAid carries out its suggestion CLOSE." How many of today's CLOSE suggestions did you agree with, whatever your verdict on the note? What do you answer the supplier, and which rule stands behind it?
+</li>
+</ol>
+<h3 id="task-2-a-search-for-rana-11-minutes">Task 2. A search for Rana (11 minutes)</h3>
+<p>Read <code>s08-search.txt</code>.</p>
+<ol><li>For each test row Q1 to Q7, decide: does Rana want it, and does the draft find it? List the rows for both.
+</li>
+<li>Find <strong>two</strong> lines of the draft that do not do what Rana asked. For each one, write the corrected line, or "remove", and name a test row that shows the error.
+</li>
+</ol>
+<h3 id="task-3-the-handover-14-minutes">Task 3. The handover (14 minutes)</h3>
+<p>Now open <code>s08-update.txt</code>. It continues one of the eight alerts. The evening shift has seen nothing of this. Write it a handover in at most 130 words. Headings, bullets and list numbers do not count. Use four headings: <strong>What happened</strong>, <strong>Done</strong>, <strong>Not known</strong>, <strong>Next</strong>. Under "Next", say who does or decides each step, and when, if the files name a time. A step without a name belongs to the evening shift. Add one line for each alert that you keep open with ASK.</p>
+<h3 id="task-4-did-it-help-12-minutes">Task 4. Did it help? (12 minutes)</h3>
+<p>Use the two trial files.</p>
+<ol><li>How many minutes did one alert take, from the first look to a finished decision, without and with a note? What did the supplier's report leave out?
+</li>
+<li>Of the alerts that needed escalation, what share was closed by mistake, without and with a note? Write the counts first, then the percentage. Why is the supplier's 2.5 per cent wrong?
+</li>
+<li>Name one reason why this trial cannot settle the question.
+</li>
+<li>What do you recommend to Karim: go on, change something or stop? Give a reason, one number and one condition, in two or three sentences.
+</li>
+</ol>
+<h3 id="the-record">The record</h3>
+<p>Complete the record for rule B6 in the template. For "checked" and "changed", name real examples from your work with the notes.</p>
+<h2 id="what-to-submit">What to submit</h2>
+<p>The filled template, as one text answer of at most 18,000 characters, without an attachment.</p>
+<h2 id="if-you-have-an-ai-assistant">If you have an AI assistant</h2>
+<p>This step is optional, gives no marks and comes after Task 4.</p>
+<p>Never enter real data. Use only the made-up text from this lesson, and only a tool that you are allowed to use.</p>
+<p>Give the assistant the guide, the records and the evidence of one alert, without TriageAid's note. Ask for a decision, with the row that supports each statement. Then check it as you checked the notes.</p>
+<h2 id="references">References</h2>
+<ul><li><em>Opportunities for AI in cyber defence</em>, joint guidance of the cyber security centres of Australia, Canada, New Zealand and the United Kingdom, August 2026: <a href="https://www.ncsc.govt.nz/protect-your-organisation/opportunities-for-ai-in-cyber-defence/">https://www.ncsc.govt.nz/protect-your-organisation/opportunities-for-ai-in-cyber-defence/</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S08-L05.html">← S08-L05 — Did it help?</a><a href="S09-L01.html">S09-L01 — A source behind every line →</a></nav></main></body></html>

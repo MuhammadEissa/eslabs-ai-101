@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 02 — The right approach for twelve tasks | AI 101</title><meta name="description" content="Session 02: Types of AI models"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/02-types-of-ai-models/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 02: Types of AI models</p><h1>Lab 02 — The right approach for twelve tasks</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/ai-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/02-types-of-ai-models/files/s02-tasks.txt" download>Lab 02: seven approaches and twelve tasks (TXT)</a></li><li><a href="../sessions/02-types-of-ai-models/files/s02-offers.txt" download>Lab 02: three offers for one task (TXT)</a></li><li><a href="../sessions/02-types-of-ai-models/files/s02-mail-notes.txt" download>Lab 02: notes on the mail filter trial (TXT)</a></li><li><a href="../sessions/02-types-of-ai-models/files/s02-mail-results.csv" download>Lab 02: results of the mail filter trial (CSV)</a></li><li><a href="../sessions/02-types-of-ai-models/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<ul><li><strong>AI101-S02-O1</strong> Compare classification, clustering, anomaly detection and prediction
+</li>
+<li><strong>AI101-S02-O2</strong> Describe generative models for text, images, sound and code
+</li>
+<li><strong>AI101-S02-O3</strong> Compare general, reasoning, small and specialised language models
+</li>
+<li><strong>AI101-S02-O4</strong> Compare open-weight and closed models, and cloud and local hosting
+</li>
+<li><strong>AI101-S02-O5</strong> Match a task to a model type, or to no AI
+</li>
+</ul>
+<p>Time: under 2 hours. Task 1 takes 44 minutes, Task 2 takes 17 and Task 3 takes 32. This page, the template and the last note take 17.</p>
+<p>You need a text editor, and a spreadsheet or a calculator. You need no AI tool.</p>
+<h2 id="scenario">Scenario</h2>
+<p>It is Friday 14 May 2027 at Al Noor Health, a fictional hospital group in Abu Dhabi. Huda Rahman, a detection engineer, and Salma Idris, who leads the AI programme, have collected twelve security tasks. Salma writes to you:</p>
+<blockquote><p>Please read each task as it stands. Tell us which approach fits, and which words of the task show it. If a rule is enough, say so. Then look at some offers for me, and at the numbers of our mail filter. The supplier is very proud of them.</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<p>Open the template "Lab 02 deliverable" now, and write your answers straight into it.</p>
+<div class="t"><table><tr><th>File
+</th><th>What it holds
+</th><th>Open it in
+</th></tr>
+<tr><td><code>s02-tasks.txt</code>
+</td><td>The seven approaches and the twelve tasks
+</td><td>Task 1
+</td></tr>
+<tr><td><code>s02-offers.txt</code>
+</td><td>What the hospital needs for one of the tasks (H1 to H5), three offers and a remark
+</td><td>Task 2
+</td></tr>
+<tr><td><code>s02-mail-notes.txt</code>
+</td><td>How the mail filter was tried, and what the columns mean
+</td><td>Task 3
+</td></tr>
+<tr><td><code>s02-mail-results.csv</code>
+</td><td>The results: five days, with two settings
+</td><td>Task 3
+</td></tr>
+</table></div>
+<p><strong>Rules for this lab</strong></p>
+<ol><li>Use only what the files say. If a fact is missing, write "not stated".
+</li>
+<li>Two rules of the hospital's AI policy count here. <strong>R4:</strong> a person checks every fact, figure and source before use. <strong>R5:</strong> AI may suggest, never decide, an action that affects a patient, an account or a system.
+</li>
+<li>If a rule that a person can write does the job, choose it before a model. Write <strong>Rule</strong> when a fixed rule does the job. Write <strong>No AI</strong> only when a person decides or the work changes.
+</li>
+<li>For some tasks, more than one approach can be defended. Choose <strong>one</strong>. Your reason earns marks.
+</li>
+<li>All people, offers and numbers are invented.
+</li>
+</ol>
+<h2 id="tasks">Tasks</h2>
+<h3 id="task-1-twelve-tasks-one-approach-each-44-minutes">Task 1. Twelve tasks, one approach each (44 minutes)</h3>
+<p>Read <code>s02-tasks.txt</code>. Open the second file only when this task is finished. For each task, write one line with three short parts:</p>
+<ul><li><strong>Approach:</strong> one of the seven words at the top of the file. For "Generative", add what is made: text, code, an image or sound.
+</li>
+<li><strong>Reason:</strong> why it fits, in at most 15 words.
+</li>
+<li><strong>Evidence:</strong> a few words copied from the task.
+</li>
+</ul>
+<p>This is the form, with a task that is not in the file: "The lamp in the car park must go on at sunset."</p>
+<blockquote><p>Rule | the time of sunset is known for every day, so nothing must be learned | "at sunset"</p>
+</blockquote>
+<p>If you are stuck, ask what comes out, and whether the task names the groups, the limits or the examples.</p>
+<h3 id="task-2-one-job-three-offers-17-minutes">Task 2. One job, three offers (17 minutes)</h3>
+<p>Read <code>s02-offers.txt</code>. It returns to one of the twelve tasks.</p>
+<ol><li>Which offer do you recommend? For each of the other two, name one need (H1 to H5) that it does not meet.
+</li>
+<li>Fill in the four points for your offer: who holds the data, who updates, who carries the work, and what it costs.
+</li>
+<li>The trial, a test of how well each offer does this one job, shows some errors for your offer. How many of the 50 requests were wrong, and what makes this acceptable here?
+</li>
+<li>Read the remark in the meeting. It holds two mistakes. Correct each one in a sentence.
+</li>
+</ol>
+<h3 id="task-3-the-mail-filter-in-numbers-32-minutes">Task 3. The mail filter in numbers (32 minutes)</h3>
+<p>Read <code>s02-mail-notes.txt</code>, and open <code>s02-mail-results.csv</code> in a spreadsheet. Here, an alarm is a <strong>stopped</strong> message. A bad message is phishing or malware. "Handled correctly" means that a bad message was stopped or a good one was delivered.</p>
+<ol><li>For each setting, add up the five days. Write the four totals.
+</li>
+<li>For each setting, answer with counts first and a percentage after them:
+<ul><li>Of all stopped messages, how many were really bad?
+</li>
+<li>Of all bad messages, how many were stopped?
+</li>
+</ul>
+</li>
+<li>Read the sentence from the supplier's report. Imagine a mailbox with <strong>no filter at all</strong>, where every message of the sample is delivered. How many messages of the sample would be handled correctly? What does this tell you about the number in the report?
+</li>
+<li>Do this for each setting:
+<ul><li>How many messages were stopped on an average day <strong>in the sample</strong>?
+</li>
+<li>The sample is one in ten of all mail. So about how many are stopped in a day in <strong>all</strong> mail?
+</li>
+<li>Compare this with what the team can do.
+</li>
+</ul>
+</li>
+<li>Recommend a setting to the head of the mail team in two to four sentences. Say what your choice costs, in false alarms or in missed messages.
+</li>
+<li>Name one thing that these numbers do not tell you.
+</li>
+</ol>
+<h2 id="what-to-submit">What to submit</h2>
+<p>Submit the filled template as one text answer of at most 18,000 characters, without an attachment. It ends with a note about your own use of AI. "None" is a full answer.</p>
+<h2 id="if-you-have-an-ai-assistant">If you have an AI assistant</h2>
+<p>Never enter real data. Use only the made-up text from this lesson, and only a tool that you are allowed to use.</p>
+<p>This is practice without marks. Finish Task 1 first. Then give the assistant three of the twelve tasks with the seven approaches, and ask for an approach and the words that show it. Compare its reasons with yours. Does it ever choose "Rule" or "No AI"?</p>
+<h2 id="references">References</h2>
+<ul><li><em>Classification: Accuracy, recall, precision, and related metrics</em>, Google for Developers: <a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S02-L05.html">← S02-L05 — Start with the task</a><a href="S03-L01.html">S03-L01 — One piece of text after another →</a></nav></main></body></html>

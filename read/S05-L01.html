@@ -1,0 +1,254 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S05-L01 — Who may say yes? | AI 101</title><meta name="description" content="Session 05: AI governance"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/05-ai-governance/S05-L01-who-may-say-yes.md">View on GitHub</a></div></div><main><p class="ses">Session 05: AI governance</p><h1>S05-L01 — Who may say yes?</h1><h2 id="overview">Overview</h2>
+<p>Something went wrong with an AI tool, and three people look at each other. Who had allowed it? This lesson shows how to give each decision to a person, how to turn a fine principle into a rule that somebody can check, and what belongs in an AI policy of one page.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S05-O1</strong> Set roles, principles and an AI policy
+</li>
+</ul>
+<h2 id="1-three-questions-without-an-answer">1. Three questions without an answer</h2>
+<p>Copper Ladle Meals is a fictional catering company with 400 staff. It delivers meals to offices and schools. In March 2027 a colleague in marketing uses an AI assistant to write short descriptions of 60 dishes. The texts are friendly and well written. Under "Date cake" stands: "Soft, sweet and free from nuts."</p>
+<p>The recipe contains almonds. A school notices it on the day before a delivery, because a teacher knows the cake. Nobody is hurt. Marketing takes all 60 texts off the website until the kitchen has compared them.</p>
+<p>The director asks three questions:</p>
+<ol><li>Who allowed this tool?
+</li>
+<li>Who had to check the text before it went to customers?
+</li>
+<li>Who can stop the use today?
+</li>
+</ol>
+<p>Marketing thought that IT had allowed the tool, because it opened without a warning. IT thought that marketing had asked the director. The kitchen did not know that the texts existed.</p>
+<p><strong>Before you read on:</strong> think of one AI tool at your own work. Write down a name or a role for each of the three questions. If you do not know, write "not known".</p>
+<p>If you wrote "not known", you are not alone. Often the decision was never given to anybody. The error in the cake text came from a model that produced a false statement. That it reached a school came from a missing decision.</p>
+<h2 id="2-what-governance-means">2. What governance means</h2>
+<p><strong>AI governance</strong> is the way in which an organisation decides which AI it uses, for what and under which rules, and who answers for the result.</p>
+<p>The word sounds like committees and long documents. For a company like Copper Ladle Meals, it can be one page and four names. What counts is that three things happen:</p>
+<ul><li><strong>Decide.</strong> Somebody with the right to do so says yes, no, or yes with conditions.
+</li>
+<li><strong>Do.</strong> People know the rules and can follow them on a busy day.
+</li>
+<li><strong>Check.</strong> Somebody looks at whether the rules are followed, and whether they still make sense.
+</li>
+</ul>
+<p>If one of the three is missing, you can see it. Without "decide", every department has its own rules. Without "do", there is a good document that nobody has read. Without "check", nobody notices when the rules are out of date.</p>
+<p>Governance is not the same as security. In Session 6 you will ask how to protect an AI application. Here the question comes earlier: should we use it for this, and who says so? It is also not only for large systems. The date cake needed no large system.</p>
+<p>NIST, the US standards institute, asks in its framework for AI risk that roles and responsibilities "are documented and are clear to individuals and teams throughout the organization". Lesson S05-L04 explains what this framework is for.</p>
+<h2 id="3-roles-one-name-for-each-decision">3. Roles: one name for each decision</h2>
+<p><strong>Before you read on:</strong> three departments touch the menu texts. IT runs the assistant, marketing wants the texts, and the kitchen knows the recipes. Who should answer for the texts? Write one name and one reason.</p>
+<p>Marketing. IT can look after the contract and the sign-in, but it cannot see that a cake contains almonds. The kitchen can check, but it did not ask for the texts. Whoever wants the result owns the use, and must arrange the check. This person is called the <strong>use owner</strong>.</p>
+<p>A role is a set of duties that one person holds. In a small company, one person can hold three roles. That works, as long as everybody knows it.</p>
+<div class="t"><table><tr><th>Role
+</th><th>What this person does
+</th><th>Typical holder
+</th></tr>
+<tr><td><strong>Top management</strong>
+</td><td>Decides how much risk the organisation accepts. Gives time and money
+</td><td>Director, board
+</td></tr>
+<tr><td><strong>AI lead</strong>
+</td><td>Keeps the policy and the list of AI systems. Knows which question goes to whom
+</td><td>One named person
+</td></tr>
+<tr><td><strong>Use owner</strong>
+</td><td>Answers for one use of AI: its purpose, its checks, its errors
+</td><td>Head of the department that wants the use
+</td></tr>
+<tr><td><strong>Privacy, security, legal</strong>
+</td><td>Say what must be true before the use may start. Can say "not like this"
+</td><td>The people who already hold these duties
+</td></tr>
+<tr><td><strong>User</strong>
+</td><td>Follows the rules, checks the output, reports what goes wrong
+</td><td>Everybody
+</td></tr>
+</table></div>
+<p>In larger organisations a small group takes the difficult decisions. It is often called an <strong>AI steering group</strong>: a few people from management, the departments, security, privacy and legal who meet regularly. It helps with questions that one person should not answer alone. It is no help if every small use has to wait for its next meeting. So write down which decisions go to the group, and which do not:</p>
+<div class="t"><table><tr><th>Decision
+</th><th>Who decides
+</th><th>Who is asked first
+</th></tr>
+<tr><td>Use an approved tool for a harmless task
+</td><td>the user
+</td><td>nobody
+</td></tr>
+<tr><td>Use an approved tool for a new purpose
+</td><td>the use owner
+</td><td>the AI lead
+</td></tr>
+<tr><td>Approve a new tool
+</td><td>the AI lead
+</td><td>security, privacy
+</td></tr>
+<tr><td>Approve a use that can harm a person
+</td><td>the steering group
+</td><td>everybody in the table above
+</td></tr>
+<tr><td>Stop a use at once
+</td><td>the use owner or the AI lead
+</td><td>nobody: they tell the others afterwards
+</td></tr>
+</table></div>
+<p>This is one possible way to share the decisions, made for this course. Two points are worth keeping in every version. <strong>For each row, everybody knows who decides.</strong> And <strong>stopping is easier than starting</strong>: to stop a use, either of two people is enough. A person who sees harm should not need a meeting to end it.</p>
+<h2 id="4-from-a-principle-to-a-rule">4. From a principle to a rule</h2>
+<p>A <strong>principle</strong> is a short statement of what matters to an organisation, such as fairness or openness. Many lists of AI principles exist, and they resemble each other. Saudi Arabia's data and AI authority, SDAIA, names for example fairness, privacy and security, and accountability and responsibility.</p>
+<p>Principles are useful. They tell you what to think about when no rule fits. But nobody can check a principle. Look at this one:</p>
+<blockquote><p>We use AI responsibly.</p>
+</blockquote>
+<p>Did the colleague in marketing break it? The colleague would say no: the tool was used carefully, during working hours, to help the company.</p>
+<p><strong>Before you read on:</strong> turn this sentence into a rule for the menu texts. Another person must be able to see, on any day, whether the rule was followed.</p>
+<p>Here is one that works:</p>
+<blockquote><p>Before a text about food goes to a customer, a person from the kitchen compares every statement about ingredients with the recipe, and signs the list of texts.</p>
+</blockquote>
+<p>Compare it with yours. A rule that can be checked usually answers four questions: <strong>who</strong> does <strong>what</strong>, <strong>when</strong>, and <strong>what remains to be seen</strong> afterwards. If your sentence contains "careful", "appropriate" or "where possible", ask what a person would do differently on Monday because of it.</p>
+<p>More examples of the same step:</p>
+<div class="t"><table><tr><th>Principle
+</th><th>A rule that can be checked
+</th></tr>
+<tr><td>Accountability
+</td><td>Every use on the list has one named owner. A line without an owner is closed after 14 days
+</td></tr>
+<tr><td>Privacy
+</td><td>Only data of the classes Public and Internal goes into the assistant
+</td></tr>
+<tr><td>Openness
+</td><td>A customer who writes to the chat is told in the first message that a program answers
+</td></tr>
+<tr><td>Human control
+</td><td>A program may suggest closing a security alert. Only an analyst can close it, and the ticket shows the name
+</td></tr>
+<tr><td>Fairness
+</td><td>Before the start, and then every six months, the use owner compares the results for the groups that the use affects
+</td></tr>
+</table></div>
+<p>One principle often needs two or three rules, and some rules serve several principles. Do not try to write a rule for everything. Begin with what could hurt somebody.</p>
+<h2 id="5-a-policy-on-one-page">5. A policy on one page</h2>
+<p>An <strong>acceptable-use policy</strong> for AI tells staff which tools they may use, for what, with which data, and what they must do with the result. A good test: can a new colleague find the answer to "May I paste this?" in one minute?</p>
+<p>This is what Copper Ladle Meals wrote in the end:</p>
+<pre><code>COPPER LADLE MEALS: HOW WE USE AI                          Version 1, 8 April 2027
+Owner of this page: Hala Said, AI lead. Next review: 8 October 2027
+
+For everybody who works for us, on every device, for every task at work.
+
+1. Tools.    Use the assistant in our office account. Other AI tools need a yes
+             from Hala Said first. The list of approved tools is on the notice board.
+2. Data.     Do not enter names or addresses of customers, contracts or prices
+             of suppliers, or anything about a colleague.
+3. Checking. You answer for what you send. Statements about ingredients are
+             compared with the recipe by a person from the kitchen, who signs the list.
+4. Limits.   AI does not order food. It may suggest a number. A person in the
+             planning team makes every order.
+5. New idea? Write to Hala Said: what you want to do, with which data. You get
+             an answer within five working days.
+6. Mistake?  Tell Hala Said on the same day. Nobody is punished for a report.
+             Hala Said and every head of department can stop a use at once.</code></pre>
+<p>At the top stand the owner of the page, the date, the next review, and whom the page is for. Then come six rules. Look at what each one prevents.</p>
+<ul><li><strong>Rule 1</strong> names tools. "Use only suitable tools" would leave the choice to each reader.
+</li>
+<li><strong>Rule 2</strong> speaks about data in words that the staff use: customers, contracts, prices.
+</li>
+<li><strong>Rule 3</strong> puts the check before the sending, and names the person who answers for it.
+</li>
+<li><strong>Rule 4</strong> says what AI may never decide.
+</li>
+<li><strong>Rule 5</strong> opens a door. People whose need is not covered can ask, and they get an answer within a stated time.
+</li>
+<li><strong>Rule 6</strong> makes reporting safe.
+</li>
+</ul>
+<p>Rule 5 deserves a second look. A policy with a slow door, or with none, does not end the need. People then use a tool without asking. In the next lesson you will see what this looks like.</p>
+<h3 id="exceptions">Exceptions</h3>
+<p>Sometimes a rule does not fit a good reason. An <strong>exception</strong> is a written permission to depart from a rule, for one case, with a reason, a person who approved it, and an end date. Without an end date it is a new rule that nobody has discussed.</p>
+<h2 id="6-keep-it-alive">6. Keep it alive</h2>
+<p>A policy is right on the day of its signature. Then a tool changes, a new function appears, or a department finds a new use. Four habits keep the page true:</p>
+<ul><li><strong>Tell people, with examples.</strong> Ten minutes in a team meeting with three real situations achieve more than an e-mail with an attachment.
+</li>
+<li><strong>Collect the questions.</strong> If five people ask the same thing, the page is unclear at this point.
+</li>
+<li><strong>Set a date for the review,</strong> for example every six months, and look earlier when an incident happens or a tool changes in an important way.
+</li>
+<li><strong>Follow the rules from above.</strong> If the director pastes a contract into a private assistant, nobody else will follow the rule.
+</li>
+</ul>
+<p>How do you see whether the governance works? Count things that you can find: uses with a named owner, requests answered in time, checks that were done and signed, errors that people reported themselves. A rising number of reports in the first months is usually welcome. It shows that people dare to tell you.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>On Sunday 4 April 2027 the director of Copper Ladle Meals wants a policy by Thursday. The first idea fits on a card: "The use of AI is forbidden." Hala Said, the office manager, is asked to write it down properly. She will also be the AI lead.</p>
+<h3 id="input">Input</h3>
+<p>Before writing, Hala asks each department one question: "Where does AI help you today?" Three uses come up. Marketing writes menu texts. The office shortens long e-mails from suppliers. The planning team uses a forecast of how many meals will be ordered, a function in the ordering system that was bought two years ago.</p>
+<p>Hala then gives these three uses, without any names of customers or suppliers, to the assistant in the office account and asks for a draft policy of one page.</p>
+<h3 id="answer">Answer</h3>
+<p>The draft has nine rules in good English. Three of them read:</p>
+<pre><code>2. Staff must use AI in an ethical and transparent way at all times.
+5. AI-generated content must be reviewed where appropriate.
+8. The use of AI for forecasting is prohibited.</code></pre>
+<h3 id="check">Check</h3>
+<p>Hala takes the three uses, and the date cake, and holds each rule against them.</p>
+<div class="t"><table><tr><th>Rule
+</th><th>What happens with it
+</th><th>Result
+</th></tr>
+<tr><td>2
+</td><td>Marketing would have said "we did"
+</td><td>Cannot be checked
+</td></tr>
+<tr><td>5
+</td><td>Marketing would have decided that a cake text does not need it
+</td><td>Leaves the decision open
+</td></tr>
+<tr><td>8
+</td><td>The kitchen would have to guess the number of meals again. The forecast has worked for two years, and a person orders
+</td><td>Harms a good use
+</td></tr>
+<tr><td>(missing)
+</td><td>Nobody may say yes, and nobody is named who can stop a use
+</td><td>A gap
+</td></tr>
+</table></div>
+<p>The director's own card fails too: it would have forbidden the forecast, and nobody would have known.</p>
+<h3 id="decision">Decision</h3>
+<p>Hala throws out rules 2 and 8 and rewrites rule 5: "A person from the kitchen compares every statement about ingredients with the recipe before the text goes out." She adds an owner for each use, a door for new requests, and the right to stop a use at once. The rest is shortened until it fits on one page. The director decides, because the director accepts the risk for the company. The record says: "Draft by the assistant, 4 April 2027; checked against our three uses and the case of 25 March; two rules removed, one rewritten, three added, the rest shortened and joined into six."</p>
+<p>The policy that came out of it is the page in section 5.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A company's AI policy says: "The IT department is responsible for AI." A sales team uses the approved assistant to answer customers and promises a discount that does not exist. What is missing in the policy?
+</li>
+</ol>
+<p>Answer: An owner for the use. IT can look after the tool, but it cannot know which discounts exist. The head of sales wanted this use, so the head of sales should own it, including the check before an answer goes out.</p>
+<ol start="2"><li>Turn "Our AI respects people's privacy" into a rule that can be checked.
+</li>
+</ol>
+<p>Answer: For example: "Names, addresses and telephone numbers of customers are not entered into the assistant. The AI lead looks at 20 entries each month." It says what may not happen, and how somebody can see it. Other rules are possible if they answer who, what, when and what remains to be seen.</p>
+<ol start="3"><li>Why should a use owner be able to stop a use without asking the steering group?
+</li>
+</ol>
+<p>Answer: Harm goes on while people wait for a meeting. Stopping costs little and can be undone. Starting again is the decision that needs the group.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Acceptable-use policy</strong> — A short set of rules that tells staff which tools they may use, for what, with which data, and what they must do with the result.
+</li>
+<li><strong>AI governance</strong> — The way in which an organisation decides which AI it uses, for what and under which rules, and who answers for the result.
+</li>
+<li><strong>AI steering group</strong> — A small group from management, departments, security, privacy and legal that takes the AI decisions that one person should not take alone.
+</li>
+<li><strong>Exception</strong> — A written permission to depart from a rule, for one case, with a reason, an approver and an end date.
+</li>
+<li><strong>Principle</strong> — A short statement of what matters to an organisation, such as fairness; it guides people, but it cannot be checked by itself.
+</li>
+<li><strong>Use owner</strong> — The person who answers for one use of AI: its purpose, its checks and its errors.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Governance means that decisions about AI have an owner, that people can follow the rules, and that somebody checks.
+</li>
+<li>Own the use as well as the tool. The department that wants the result answers for it.
+</li>
+<li>A principle becomes useful when a rule says who does what, when, and what can be seen afterwards.
+</li>
+<li>One page is enough if it names tools, data, checks, limits and a door for new requests.
+</li>
+<li><strong>At work this week:</strong> find your organisation's AI policy. Look for the name of the person who can say yes, and the name of the person who can stop a use.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>, NIST AI 100-1, National Institute of Standards and Technology, January 2023: <a href="https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf">https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf</a>
+</li>
+<li><em>AI Ethics Principles</em>, version 1, Saudi Data and AI Authority (SDAIA), May 2025: <a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf">https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S04-lab.html">← Lab 04 — Write a request, mask a note, check a summary</a><a href="S05-L02.html">S05-L02 — The list that nobody has →</a></nav></main></body></html>

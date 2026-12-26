@@ -1,0 +1,78 @@
+AL NOOR HEALTH (fictional)
+Extract from policy ANH-POL-AI, version 1, 1 March 2027, with the working rules
+for the inventory, risk and suppliers. Policy owner: Salma Idris, AI programme lead
+
+PART 1. RULES AND DATA CLASSES (R3 and R6 are not needed here)
+
+R1  Use only approved AI tools for work. AnhAssist is approved for Public and
+    Internal data.
+R2  Never enter Confidential or Patient data. Replace it with a placeholder
+    such as [USER-1] first. Passwords, keys and tokens are removed completely,
+    not replaced by a numbered placeholder.
+R4  A person checks every fact, figure and source against the evidence before
+    use. The person who uses the answer is responsible for it.
+R5  AI may suggest, never decide, an action that affects a patient, an account
+    or a system.
+
+Public        Already published.
+Internal      For staff; small harm if it leaks.
+Confidential  Real harm if it leaks. Examples: staff personal data, contracts.
+              Personal data of other people counts too, unless it is Patient data.
+Patient       Anything about an identifiable patient.
+
+PART 2. THE AI INVENTORY
+
+I1  An AI system is on the inventory if staff use it for work, approved or not.
+I2  AI means here: the system, or a part of it, learned from examples or data.
+    A tool that writes free text, or makes pictures or sound from a description,
+    counts as learned unless its supplier shows otherwise. A program that only
+    follows rules typed in by people is not AI, whatever its name or label says.
+I3  An AI feature inside ordinary software gets its own line.
+I4  One line for each system, however many departments use it.
+I5  The answer that describes what really happens counts more than a "yes" or a
+    "no". A payment or a visit to a website alone does not prove work use.
+I6  Nobody is punished because of the inventory. For each unapproved system,
+    write down which need it met.
+
+PART 3. THE RISK METHOD, ONE PAGE
+
+Assess one use, not the product. Judge the use as it happens today.
+
+            LOW                    MEDIUM                 HIGH
+Benefit     Nice to have, or an    Saves staff time or    Shortens a wait or
+            approved tool does     money                  prevents an error
+            it already                                    that patients notice
+Harm if     Somebody sees it and   Costs time or money,   Can affect a
+the output  corrects it before     and can be put right   person's health, job,
+is wrong    it is used                                    money or rights
+Privacy     Public or Internal     Confidential data,     Patient data; or
+            data only              and a contract         Confidential data
+                                   covers it              without a contract
+Fairness    Everybody is treated   One group can be       The output scores,
+            the same               served or shown        ranks or refuses
+                                   worse than others      people
+
+M1  Overall risk is the highest of harm, privacy and fairness. A high benefit
+    does not lower it.
+M2  If the facts do not tell you, choose the higher level and write a question.
+M3  Low: the department head may approve.
+    Medium: the use may go on while Salma Idris decides. She may set conditions.
+    High: the use stops until its conditions are met. Then the AI steering
+    group decides. Lina Aziz, privacy officer, must agree if Patient or
+    Confidential data goes in.
+    An approval names the tool, the use and the data classes. What M3 allows is
+    an exception to R1 and R2. WardVoice is approved in this way for Patient data.
+M4  A condition says who does what, and how somebody else can see that it was
+    done. "Be careful" is not a condition.
+
+PART 4. WHAT A CONTRACT WITH AN AI SUPPLIER MUST SAY
+
+C1  The supplier does not use our data to train or improve anything, unless we
+    agree in writing first.
+C2  It names the countries where our data is stored and from which it is opened.
+C3  It names every other company that handles our data, and tells us at least 30
+    days before a change.
+C4  It tells us about a security incident within 72 hours after it learns of it.
+C5  New AI functions stay off until we switch them on.
+C6  Within 30 days after the end of the contract, all our data is deleted,
+    copies in backups included, and the supplier confirms it in writing.

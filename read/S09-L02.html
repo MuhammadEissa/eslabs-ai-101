@@ -1,0 +1,224 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S09-L02 — The same words are not the same control | AI 101</title><meta name="description" content="Session 09: AI in GRC"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/09-ai-in-grc/S09-L02-the-same-words-are-not-the-same-control.md">View on GitHub</a></div></div><main><p class="ses">Session 09: AI in GRC</p><h1>S09-L02 — The same words are not the same control</h1><h2 id="overview">Overview</h2>
+<p>A mapping table says that 40 of 42 requirements are covered. Management is pleased, and nobody asks what "covered" means. In this lesson you learn to read one line of such a table with care, to find matches that only sound right, and to ask an assistant for lines that you can check.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S09-O2</strong> Map controls and find false matches
+</li>
+</ul>
+<h2 id="1-two-sentences-about-backups">1. Two sentences about backups</h2>
+<p>NIST, the US standards institute, publishes the Cybersecurity Framework, short CSF. Its version 2.0 of February 2024 is a list of results that an organisation can aim for. Each result has a number, and is called a Subcategory. One of them is:</p>
+<blockquote><p><strong>PR.DS-11:</strong> "Backups of data are created, protected, maintained, and tested"</p>
+</blockquote>
+<p>In this example, Gulf Meridian Bank has the following <strong>control</strong>, a measure that makes harm less likely or smaller:</p>
+<blockquote><p>Every night, a program copies the customer files to a second site. If a copy fails, the team on duty gets a message.</p>
+</blockquote>
+<p>An assistant was asked whether the control covers PR.DS-11. It answers: "Full. The control creates backups every night and reports failures."</p>
+<p><strong>Before you read on:</strong> PR.DS-11 has four verbs. Which of them does the control show?</p>
+<p>It shows <strong>created</strong>. The message about a failed copy is a part of <strong>maintained</strong>, if you are generous. Nothing is said about who may open or delete the copies, so <strong>protected</strong> is open. And nobody ever tries to restore a file, so <strong>tested</strong> is missing. The answer "Full" was given because both texts speak about backups.</p>
+<p>The bank may do all these things. Perhaps there is another control for the restore test. Then the table needs a second line. What this line may say is "Partial: creation only".</p>
+<h2 id="2-what-one-line-claims">2. What one line claims</h2>
+<p>A <strong>mapping</strong> is a table that connects the statements of one document with those of another. In GRC work, one side is often a list of requirements, and the other is your <strong>control library</strong>: the organisation's own list of its controls, each with a number, a description and usually an owner. One line makes four claims at once:</p>
+<ol><li>This requirement exists, and it says this.
+</li>
+<li>This control exists, and it does this.
+</li>
+<li>The two belong together.
+</li>
+<li>The control covers the requirement fully, or in part.
+</li>
+</ol>
+<p>If one of the four is false, the line is false. An assistant can be right on three and wrong on the fourth, and the line looks the same.</p>
+<p>How do two statements relate to each other? NIST describes several ways to write this down, and says that the person who maps should "document the rationale for each relationship": why do I think so?</p>
+<p>For daily work, three results and a reason are enough. In this course we use:</p>
+<div class="t"><table><tr><th>Coverage
+</th><th>Meaning
+</th></tr>
+<tr><td><strong>Full</strong>
+</td><td>The control does everything that the requirement asks for
+</td></tr>
+<tr><td><strong>Partial</strong>
+</td><td>It does a part of it. The line says which part is missing
+</td></tr>
+<tr><td><strong>None</strong>
+</td><td>The control does nothing that the requirement asks for
+</td></tr>
+</table></div>
+<p>The direction matters. A control that records <strong>all</strong> sign-ins covers a requirement to record the sign-ins of administrators. The other way round, it does not work. So always read the line as a question: "If this control runs perfectly, is the requirement met?" If it needs two controls, write one line for each. Then judge them together.</p>
+<h2 id="3-where-false-matches-come-from">3. Where false matches come from</h2>
+<p>A <strong>false match</strong> is a line that connects a requirement with a control that does not do what the requirement asks for. In Session 3 you met embeddings, the lists of numbers with which a program finds texts of similar meaning. Similar is not the same. Two texts about backups lie close together, also when one speaks of copying and the other of restoring.</p>
+<p>Here are pairs that sound alike. All of the controls are invented; the CSF texts are real.</p>
+<div class="t"><table><tr><th>CSF 2.0 says
+</th><th>The control says
+</th><th>Why it does not match
+</th></tr>
+<tr><td>DE.CM-01: "Networks and network services are monitored to find potentially adverse events" (events that may do harm)
+</td><td>Firewall logs are stored for one year
+</td><td>Storing is not looking
+</td></tr>
+<tr><td>RS.MA-02: "Incident reports are triaged and validated"
+</td><td>Staff report suspicious e-mails with a button
+</td><td>The report comes in. Who reads and judges it?
+</td></tr>
+<tr><td>ID.RA-01: "Vulnerabilities in assets are identified, validated, and recorded"
+</td><td>Servers get updates every month
+</td><td>Repairing does not show what was found and what is still open
+</td></tr>
+</table></div>
+<p>In each pair, the control is useful. It stands one step before or after the thing that is asked for. People make the same mistake. An assistant makes it faster, for 200 lines, and with a good sentence as a reason.</p>
+<p>There is also the opposite: a <strong>missed match</strong>. The words are different, and the control still does what is asked for, or a part of it. An example is DE.CM-02: "The physical environment is monitored to find potentially adverse events". Somebody at the bank has written: "A guard watches the pictures from the doors day and night." No important word is the same, but the control does a part of what is asked for. If you check only the lines that the assistant found, you never see such cases. Look at each requirement with the answer "None" and ask the people who do the work.</p>
+<h2 id="4-five-questions-for-each-line">4. Five questions for each line</h2>
+<p>Take them in this order. If one fails, you can stop and correct.</p>
+<ol><li><strong>Does the number exist, and does it carry this text?</strong> Open the source and search for the number. An assistant can invent a number that fits the pattern perfectly. It can also give a real number with the text of its neighbour. Do this on both sides, also for your own library.
+</li>
+<li><strong>Is it the version that is valid now?</strong> In the CSF, version 1.1 had a PR.AC-1 on identities and credentials. In version 2.0, you find this subject under PR.AA-01. An assistant that learned from many older texts may give you the old number, and it was once correct.
+</li>
+<li><strong>Is it about the same thing?</strong> The same systems, the same people, the same data. "All laptops" is not "laptops of managers".
+</li>
+<li><strong>Is it the same action?</strong> Compare the verbs: write, store, look, decide, repair, test.
+</li>
+<li><strong>Is it strong enough?</strong> How often, how fast, how long. A check every three years does not do the work of a check every month.
+</li>
+</ol>
+<p>Then write the result with its reason, in words that quote both sides: "Partial. The requirement asks for backups that are tested; the control only creates them."</p>
+<p>NIST gives another useful tip: look at a pair in the opposite direction too. Start once from the requirement and once from the control. A control that fits nowhere may be a missed match, or a control that nobody needs any more.</p>
+<h3 id="gaps-are-results">Gaps are results</h3>
+<p>A line with "None" is not a failure of the mapping. It is one of the reasons for making it. If an assistant gives you a table without any gap, be more careful and not more pleased. A request that says "Find the control for each requirement" almost orders this result. The assistant was asked to find one, so it finds one.</p>
+<h2 id="5-a-request-that-allows-no-match">5. A request that allows "no match"</h2>
+<pre><code>Task: For each requirement in list A, look for controls in list B that do what it
+asks for.
+Limits: Use only the numbers and texts in the two lists. If no control fits, write
+"none". Do not change a number or a quotation. If a control does only a part, write
+"partial" and name the part that is missing.
+Format: one row for each requirement and control. Columns: requirement number; exact words of the
+requirement; control number; exact words of the control; full, partial or none; the
+reason in at most 20 words.</code></pre>
+<p>Two parts of this request make checking cheap. The exact words of both sides stand in the row, so questions 3 to 5 need no search. And "none" is an acceptable answer.</p>
+<p>You can let a spreadsheet help with question 1. Put the official list of numbers into one sheet and the assistant's table into another, and mark every number that is not in the official list. A comparison like this is exact, quick, and needs no AI. It finds invented numbers. It does not find a real number in the wrong place.</p>
+<h3 id="your-turn">Your turn</h3>
+<p>An assistant returned these three rows. The controls stand as the bank wrote them.</p>
+<div class="t"><table><tr><th>
+</th><th>Requirement (CSF 2.0)
+</th><th>Control
+</th><th>Coverage
+</th></tr>
+<tr><td>A
+</td><td>PR.AT-01: "Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind"
+</td><td>All staff complete a course on phishing and safe passwords each year, with a short test
+</td><td>Full
+</td></tr>
+<tr><td>B
+</td><td>RC.RP-03: "The integrity of backups and other restoration assets is verified before using them for restoration" (restoration assets: what you need to bring systems back)
+</td><td>Backups are copied to a second site every night
+</td><td>Full
+</td></tr>
+<tr><td>C
+</td><td>PR.AA-03: "Users, services, and hardware are authenticated"
+</td><td>Staff sign in with a password and their phone
+</td><td>Full
+</td></tr>
+</table></div>
+<p><strong>Before you read on:</strong> give your own result for each row, with a reason of one sentence.</p>
+<p><strong>A</strong> can stay, with a note. It covers the wish for training of all staff. Whether phishing and passwords are enough for "general tasks" is a judgement, so write down who made it. <strong>B</strong> is a false match. The copy comes before, and the check that a backup is undamaged comes at the moment when somebody wants to use it. Nothing in the control does this. <strong>C</strong> is partial: it speaks about users, and the requirement also names services and hardware.</p>
+<p>Did you hesitate on A? That is normal. Not every line has one right answer, and two experts can differ. This is why the reason belongs in the table. A colleague can disagree with a reason. The word "Full" alone gives them nothing to answer.</p>
+<h2 id="6-numbers-that-travel">6. Numbers that travel</h2>
+<p>After the check, somebody will count. "95 per cent covered" goes into a slide and lives longer than the table. Three habits keep the number honest:</p>
+<ul><li><strong>Count the kinds separately.</strong> "26 full, 9 partial, 7 none" says more than one percentage. A partial line is not half a point.
+</li>
+<li><strong>Say what was counted.</strong> The CSF describes results and "does not prescribe how outcomes should be achieved". So a full line means: we have a control that is meant for this. It does not mean that the control works. For that you need evidence, and Lesson S09-L04 is about it.
+</li>
+<li><strong>Give the versions and the date.</strong> "Mapping of our control library of 2 August 2027 to CSF 2.0." When one side changes, the number is old.
+</li>
+</ul>
+<p>And never write "compliant with the CSF" under such a table. For most organisations the framework is voluntary. A law, a contract or an authority can change that, so ask Compliance. A mapping only shows how your own work relates to it.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>The board's risk committee has asked how the bank's security operations relate to the CSF. By Friday 6 August 2027, Sana Qasim, the bank's GRC lead, wants a first table for five Subcategories. The controls come from the library, from the part for the security operations centre (SOC).</p>
+<h3 id="input">Input</h3>
+<p>Sana enters five short control descriptions without any names of systems, which are Internal, and the request from section 5. The CSF is published, so its text may go in. She copies the five Subcategories from the official document, with their numbers. Without them, the assistant would have to write them from memory.</p>
+<h3 id="answer">Answer</h3>
+<pre><code>1  DE.CM-01  SOC-03  Alerts from the sensors on the network and its services    full
+                     are read day and night.
+2  DE.AE-06  SOC-07  The shift lead sends a list of open alerts to the next      full
+                     shift.
+3  DE.AE-08  SOC-09  The shift lead declares an incident when two criteria from  full
+                     the incident plan are met.
+4  RS.CO-02  SOC-07  The shift lead sends a list of open alerts to the next      full
+                     shift.
+5  RC.RP-06  SOC-12  An incident is closed after the report is written.          full</code></pre>
+<h3 id="check">Check</h3>
+<p>Sana compares all numbers with the two lists: every one exists. Then she reads each line as a question.</p>
+<div class="t"><table><tr><th>Line
+</th><th>Requirement in its own words
+</th><th>Result
+</th></tr>
+<tr><td>1
+</td><td>"Networks and network services are monitored to find potentially adverse events"
+</td><td>Full: read day and night, for the network and its services
+</td></tr>
+<tr><td>2
+</td><td>Information on adverse events "is provided to authorized staff and tools"
+</td><td>SOC-07 alone is <strong>partial</strong>: the list reaches the staff, but not the tools. SOC-04 is missing in the answer
+</td></tr>
+<tr><td>3
+</td><td>Incidents "are declared when adverse events meet the defined incident criteria"
+</td><td>Full
+</td></tr>
+<tr><td>4
+</td><td>"Internal and external stakeholders are notified of incidents" (stakeholders: people who are affected or must know)
+</td><td><strong>False match.</strong> The next shift are colleagues, and a list of alerts is no notice of an incident. Nobody outside the SOC hears of it
+</td></tr>
+<tr><td>5
+</td><td>The end of recovery "is declared based on criteria, and incident-related documentation is completed"
+</td><td>Partial: the report is there, the criteria for the end are not
+</td></tr>
+</table></div>
+<p>For line 2 she adds a second line, and judges the two together:</p>
+<pre><code>2a  DE.AE-06  SOC-07  The shift lead sends a list of open alerts to    partial: staff
+                      the next shift.
+2b  DE.AE-06  SOC-04  Every alert goes to the ticket system and the    partial: tools
+                      search tool at once.
+    Together: full</code></pre>
+<p>For line 4 she calls Ziad Harb, who leads a shift in the SOC. The bank does inform its management and its customers. The rule stands in the communication plan, and this plan is not in the control library. So there is a control, and the library has a gap.</p>
+<h3 id="decision">Decision</h3>
+<p>The table goes to the committee with 3 requirements full, one of them through two controls, 1 partial and 1 open, the versions of both documents, and a reason in each row. The SOC writes the missing control, with an owner, and decides on criteria for the end of recovery. Until then, line 4 says: "Not in the library. Described in the communication plan, not yet checked." Sana records the request, the first answer, and the three lines that she changed.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A requirement says: "Visitors are accompanied in the computer room." The control says: "Visitors sign the book at the entrance and get a badge." The assistant writes "Full". What is your result, and why?
+</li>
+</ol>
+<p>Answer: None. The book and the badge show who is in the building. Nobody walks with the visitor in the computer room. If the bank has a control for this, it needs its own line.</p>
+<ol start="2"><li>An assistant maps your control to "PR.AC-1" of the CSF. The text beside it is about identities and credentials and fits your control very well. What do you check?
+</li>
+</ol>
+<p>Answer: The version. PR.AC-1 is a number of version 1.1. In version 2.0 the subject stands under PR.AA-01. Open the official document, take the number and the wording that are valid now, and compare them with the control again.</p>
+<ol start="3"><li>A mapping of 60 requirements comes back without a single "none" or "partial". Is this good news?
+</li>
+</ol>
+<p>Answer: Not yet. Perhaps the request asked for a control for each requirement and did not allow "none". Send a request that allows it, and read the lines yourself, above all those in which the words of the two sides are very similar.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Control library</strong> — The organisation's own list of its controls, each with a number, a description and usually an owner.
+</li>
+<li><strong>Coverage</strong> — How much of a requirement a control does: full, partial or none.
+</li>
+<li><strong>False match</strong> — A line of a mapping that connects a requirement with a control that does not do what the requirement asks for.
+</li>
+<li><strong>Mapping</strong> — A table that connects the statements of one document with those of another, with a reason for each connection.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>One line of a mapping makes four claims: about the requirement, the control, the connection and the coverage.
+</li>
+<li>Similar words are the most common trap. Compare the thing, the action and the strength.
+</li>
+<li>Ask five questions: number and text, version, same thing, same action, strong enough.
+</li>
+<li>Allow "none" in the request, and treat a gap as a result.
+</li>
+<li><strong>At work this week:</strong> take three lines marked "full" from a mapping that you know. Read each as a question: if this control runs perfectly, is the requirement met?
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>The NIST Cybersecurity Framework (CSF) 2.0</em> (NIST CSWP 29), National Institute of Standards and Technology, February 2024: <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf">https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf</a>
+</li>
+<li><em>Mapping Relationships Between Documentary Standards, Regulations, Frameworks, and Guidelines</em> (NIST IR 8477), National Institute of Standards and Technology, February 2024: <a href="https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8477.pdf">https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8477.pdf</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S09-L01.html">← S09-L01 — A source behind every line</a><a href="S09-L03.html">S09-L03 — A register is more than a full table →</a></nav></main></body></html>

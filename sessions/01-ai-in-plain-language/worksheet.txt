@@ -1,0 +1,42 @@
+Lab 01 deliverable: fifteen product texts, sorted and questioned
+
+Write your answers straight into this template, from the start of the lab. Use only the made-up texts, and no data of a real employer. One answer holds at most 18,000 characters, without an attachment.
+
+PART 1. THE THREE PILES
+My first guesses, C01 to C15, one letter each (A, N or C; not marked):
+
+Number and name | pile: AI (generative or other), not AI, or cannot tell yet | the words that show it (at most 12), or what is missing | one question for the seller
+C01 Night Watch AI | 
+C02 Courier Sort | 
+C03 Mindward Prime | 
+C04 Lens Count | 
+C05 Ask Marlowe | 
+C06 Phish Meter | 
+C07 Plain Letter | 
+C08 Fix First | 
+C09 Cold Room Watch | 
+C10 Staff Radar | 
+C11 Two Gates | 
+C12 Trend Board | 
+C13 Shift Scribe | 
+C14 Shelf Owl | 
+C15 Evergate | 
+
+PART 2. INSIDE ONE PRODUCT
+- Product:
+- Training data:
+- Label, or "no label in the text":
+- What it gives out when something new arrives:
+- One situation at a hospital in which it would probably be wrong, and why:
+
+PART 3. AN HONEST TEXT
+- Product:
+- The new text (at most 60 words):
+
+PART 4. THREE SENTENCES FOR SALMA IDRIS
+1.
+2.
+3.
+
+PART 5. YOUR OWN USE OF AI IN THIS LAB
+- Which tool, for what, and what did you check or change? ("None" is a full answer.)

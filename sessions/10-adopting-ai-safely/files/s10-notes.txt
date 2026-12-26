@@ -1,0 +1,41 @@
+GULF MERIDIAN BANK (fictional)                         Data class: Internal
+Notes for the LetterPlover decision, collected by Sana Qasim, 8 to 16 September 2027
+
+HOW THE TRIAL WAS MADE
+
+N1  9 to 20 August 2027, 240 closed cases. The quality team knew the right answer
+    for each. Names and card numbers were replaced. Nothing went to a customer
+    and no tool could change anything. "Right" means: the right answer, yes or
+    no, for the right payment.
+N2  "People alone" is the answer that our agents gave at the time. For the
+    columns on the right, the four agents got the draft and approved or
+    corrected it. No right draft was made wrong.
+N3  Minutes for one letter in the trial: agent 9, from opening the case to
+    closing it; clerk who prepares the letter for LetterPlover 3; second agent
+    who repairs wrong cases afterwards 5, spread over all letters. Today: agent 24, and no other minutes.
+N4  Letters written by hand come mostly from customers over 65 and from people
+    without online banking. They are about one letter in five.
+N5  The trial did not measure how many days a customer would wait with
+    LetterPlover.
+
+WHAT PEOPLE SAID
+
+N6  An agent: "Four letters in ten do not say which payment they mean. We ask
+    back and wait nine working days. The online form has one empty box. And
+    opening each letter makes me slower than my colleague. We are measured by
+    closed cases."
+N7  The data protection officer: "On 30 July I agreed to a trial with copies of
+    closed cases, without names and card numbers, until 31 August. Nobody has
+    asked me about real letters. Some of them tell us about illness or debts."
+N8  Karim Nassar, SOC lead: "Nobody has asked us either. If the log holds what we
+    need, we can connect it in three weeks. My analysts are here at every hour.
+    They need one name in Card Disputes to call, and one switch."
+N9  Marwan Saab, Card Services IT: "Taking a tool or a right away is one day of
+    work. More fields in the log, a switch of our own, or the letter beside the
+    draft: one week each. Comparing the sender with the customer's record: two weeks. A form with
+    fields for date, amount and shop: three weeks. We can start on 1 October and
+    do these things side by side."
+N10 Compliance: "Leave legal questions to us, and work with the bank's own
+    rules."
+N11 Internal audit: "In spring I will ask three things. Who decided? On which
+    evidence? Which version was running?"

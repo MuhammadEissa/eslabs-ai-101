@@ -1,0 +1,45 @@
+AL NOOR HEALTH (fictional)
+Three offers for task T09, firewall requests
+
+For this part, suppose that the form cannot be changed this year. The hospital
+wants a language model that reads one request and fills in four fields: source,
+destination, port and end date. Nothing has been bought or approved. Whatever is
+chosen needs an approval of its own from Salma Idris before the first real use.
+
+WHAT THE HOSPITAL NEEDS
+
+H1  The requests hold host names and addresses. Their class is Confidential, and
+    the text must stay on the hospital's own servers.
+H2  A request is short, and the four fields are always the same.
+H3  There is no money for a new server this year. One small server is unused.
+H4  The model may change only after the hospital has tested the new version.
+H5  An engineer compares the four fields with the request every time.
+
+THE OFFERS (in the words of the suppliers; each model was tried with the same 50
+invented requests)
+
+Offer P   "Our large general model is closed and runs in our cloud, so you need
+          no server. We receive each request, do not train on it, and delete it
+          after 30 days. You pay a small amount for each request. We decide when
+          a new version comes, and we tell you 60 days before we switch an old
+          one off."
+          Trial: all four fields right in 48 of 50 requests.
+
+Offer Q   "Our small language model is open-weight. It runs on your unused
+          server, so no text leaves the hospital, and there is no fee for each
+          request. You decide when a new version comes, and you install it
+          yourselves. Plan one day a month of your digital services team for
+          security updates, tests, logs and access."
+          Trial: all four fields right in 47 of 50 requests.
+
+Offer R   "Our large reasoning model is open-weight and runs on your own
+          servers, so no text leaves the hospital. It needs a new, large server,
+          and two days a month of your digital services team. You decide when a
+          new version comes, and you install it yourselves."
+          Trial: all four fields right in 48 of 50 requests, after about three
+          minutes for each one.
+
+A REMARK IN THE MEETING
+
+"Q is open-weight and it runs on our own server. So we can look up how it was
+trained, and after the installation we are finished."

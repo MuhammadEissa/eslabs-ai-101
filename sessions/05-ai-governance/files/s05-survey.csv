@@ -1,0 +1,13 @@
+row_id,department,job,do_you_use_ai,what_they_wrote
+Q01,Human Resources,recruiter,no,"No AI here. Since the April update, HireMarlin has a Best Match list. It learned from our earlier hires and puts the applicants in order, best first."
+Q02,Human Resources,assistant,yes,"MinuteHeron listens to our team meetings and writes the minutes. Salaries and sick leave come up. Nobody else has time to write."
+Q03,Clinical Coding,team lead,yes,"MinuteHeron. HR gave us their sign-in. We record the case meetings, patients' names included. Before that, half of our decisions were lost."
+Q04,Patient Services,clerk,yes,"WordFerry, a free website, writes our letters in other languages. I paste the whole letter. The translation office needs three days."
+Q05,Nursing Al Ain,nurse,not sure,"The ferry website for translations. Is that AI? I paste discharge notes, because the family is waiting at the desk."
+Q06,Communications,designer,yes,"PosterPalm makes pictures for posters from a description. The photo library has nothing that looks like Al Ain."
+Q07,Finance,manager,no,"Nobody in Finance uses AI."
+Q08,Finance,analyst,yes,"AskCurlew, the free one. I paste pages of our supplier contracts, and it writes a short version. I did not know that we have AnhAssist."
+Q09,Physiotherapy,physiotherapist,yes,"I pay for AskCurlew and claim it back. It writes exercise sheets. No patient names. AnhAssist does not open on our tablets."
+Q10,Ward Management,ward manager,yes,"RotaGenius. It plans the shifts by itself, so it must be AI."
+Q11,Ward Management,rota planner,no,"RotaGenius goes through 22 rules that we typed in. The same input always gives the same plan. It has never learned anything from old plans."
+Q12,Nursing Abu Dhabi,nurse,yes,"WardVoice, for dictation."

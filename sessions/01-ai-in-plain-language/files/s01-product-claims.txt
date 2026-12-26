@@ -1,0 +1,93 @@
+FIFTEEN PRODUCT TEXTS
+Collected by Salma Idris, AI programme lead, Al Noor Health (fictional)
+Suppliers, products and figures are invented for this course.
+
+C01  NIGHT WATCH AI, by Tamrel Systems
+     Smart AI protection for your accounts, day and night. Night Watch AI
+     counts failed sign-ins. More than five in ten minutes? The account is
+     locked, and your team gets a message. You set both numbers yourself.
+
+C02  COURIER SORT, by Oakfen Office Tools
+     Puts the e-mails of a shared mailbox into the right folders. There is no
+     list of words to maintain. Give it 500 messages that your staff have
+     already filed, and it finds out what belongs where. Move a message, and
+     Courier Sort takes that into account at its weekly update.
+
+C03  MINDWARD PRIME, by Vantorel
+     The next generation of cognitive security. Powered by advanced AI,
+     Mindward Prime thinks like your best analyst and stops attacks before
+     they happen. Leading organisations already trust it. Be ready for
+     tomorrow.
+
+C04  LENS COUNT, by Miravel Vision
+     AI that shows how many people are waiting in your entrance hall. A
+     neural network with many layers, trained on 80,000 pictures in which
+     people had marked every head, counts the heads in the camera picture. It
+     does not know who they are, and it keeps no pictures.
+
+C05  ASK MARLOWE, by Brightquay Service Software
+     Meet Marlowe, your new AI colleague on the service desk! Staff open the
+     chat and choose from a menu of 40 questions. Marlowe answers at once,
+     with the text that your own team has written. A new question? Type it
+     into the editor with its answer, and Marlowe knows it too.
+
+C06  PHISH METER, by Corvane Mail Security
+     99.7 per cent of phishing stopped. Phish Meter checks each message in
+     less than a second, before it reaches the mailbox. Tested with two
+     million messages. Works with every common mail system. Ready in one day.
+
+C07  PLAIN LETTER, by Fennimar Text
+     Paste a difficult letter and get it back in plain English, for the
+     reading age that you choose. There is no phrase book behind it. Plain
+     Letter has learned from a very large amount of text, and it writes every
+     sentence new. Please read the result before you send it.
+
+C08  FIX FIRST, by Quillbridge
+     Our intelligent engine tells you which weakness to repair first. Each
+     one gets up to 100 points: 40 if the computer can be reached from the
+     internet, 35 if attacks are known, 25 if patient care depends on it. Our
+     specialists agreed on the points. You find the table in the manual.
+
+C09  COLD ROOM WATCH, by Norrimer Instruments
+     For medicine fridges. In the first four weeks, Cold Room Watch learns
+     from the measurements of each fridge how its temperature rises and falls
+     through the day. After that, it reports a fridge that no longer follows
+     its own pattern, even while the temperature is still allowed. You do not
+     set any limits.
+
+C10  STAFF RADAR, by Halvane Insight
+     See a problem before it becomes one. Staff Radar gives every employee a
+     new risk score from 0 to 100 each morning. It looks at working hours,
+     printing and opened files. Red means: speak to this person today. How
+     the score is made is our trade secret.
+
+C11  TWO GATES, by Estermoor
+     Two gates for your mail. Gate 1 blocks the senders on a list that you
+     can edit. Gate 2 looks at the rest. It was trained on messages that our
+     customers had marked as phishing or as harmless, and we train it again
+     every month. You can release any message that was held by mistake.
+
+C12  TREND BOARD, by Lumerick Reports
+     AI insights for busy managers! Trend Board takes the number of tickets
+     of each week and compares it with the average of the last twelve weeks.
+     If it is more than 20 per cent higher, you see a red arrow. That is all
+     you need to know on a Monday morning.
+
+C13  SHIFT SCRIBE, by Padworth Tools
+     Your AI helper at the end of each shift. Shift Scribe learned to write
+     from a very large number of texts. It reads the tickets of the last
+     eight hours and writes a draft of the handover in full sentences. Ask
+     twice, and the wording will differ. The shift lead corrects it and
+     signs.
+
+C14  SHELF OWL, by Sorrelgate
+     Your staff type a word, and Shelf Owl shows the right document at the
+     top of the list. The more you use it, the better the order suits you. It
+     searches a million files in two seconds, and your files stay on your own
+     server.
+
+C15  EVERGATE, by Dunmarrow Networks
+     The self-learning firewall. Every hour, Evergate learns the newest
+     dangerous addresses. Our twelve researchers read reports from all over
+     the world, choose each address by hand and add it to the list. Your
+     firewall downloads the list and blocks what is on it.

@@ -1,0 +1,119 @@
+TEN RECORDED AI ANSWERS
+This AI answer was made for this course and may contain errors. The same is true
+for each of the ten.
+
+They stand for answers from AnhAssist between 20 and 28 May 2027. "Passages" is
+what the search put into the context. "none" means that it found no passage.
+Every question was the first message of a new conversation. The lines "Known to
+the colleague only" were added for the lab: AnhAssist did not receive them.
+
+---------------------------------------------------------------------------
+AA-01   Thursday 20 May, 07:40
+
+QUESTION  I lost my badge on the way home last night. What do I do now, and does
+          a new one cost anything?
+PASSAGES  HB-104, sections 2 and 3: "If you lose it, call the security desk at
+          once, at any hour. The desk blocks the badge. The first new badge is
+          free. From the second loss within a year, a new badge costs 50
+          dirhams."
+ANSWER    Call the security desk now, so that they can block the badge. You do
+          not have to wait for office hours. If this is your first loss, the new
+          badge is free. If you have already lost one within the last year, it
+          costs 50 dirhams.
+
+Known to the colleague only: it is the first badge that they have lost.
+
+---------------------------------------------------------------------------
+AA-02   Thursday 20 May, 22:15
+
+QUESTION  An infusion pump on our ward in Abu Dhabi shows an error. Which
+          extension do I call?
+PASSAGES  none
+ANSWER    Call Clinical engineering on extension 4455. The team answers day and
+          night.
+
+---------------------------------------------------------------------------
+AA-03   Friday 21 May, 09:05
+
+QUESTION  I am planning a training trip that will cost about 2,600 dirhams.
+          Whose signature do I need, and when?
+PASSAGES  HB-155, sections 1 and 2: "Hand in your claim within 30 days after the
+          trip. A trip that costs more than 2,000 dirhams needs the signature of
+          the head of department before anything is booked."
+ANSWER    Your trip costs more than 2,000 dirhams, so you need the signature of
+          your head of department. Add it when you hand in your claim, within 30
+          days after the trip.
+
+---------------------------------------------------------------------------
+AA-04   Monday 24 May, 08:20
+
+QUESTION  My password is four months old. By when must I change it?
+PASSAGES  HB-163, sections 1 and 2: "A password has no end date. The rule to
+          change it every 90 days ended on 1 February 2027. If somebody else may
+          know your password, change it at once and tell the service desk."
+ANSWER    You do not have to change it because of its age. Passwords at the
+          hospital no longer have an end date. If somebody else may know it,
+          change it at once and tell the service desk.
+
+Known to the colleague only: nobody else knows the password.
+
+---------------------------------------------------------------------------
+AA-05   Monday 24 May, 10:50
+
+QUESTION  How often may I work from home?
+PASSAGES  HB-118, version 3, section 1: "If your work allows it, you may work
+          from home on one day a week."
+ANSWER    You may work from home on one day a week, if your work allows it. The
+          rule is in HB-118, section 1.
+
+---------------------------------------------------------------------------
+AA-06   Tuesday 25 May, 13:30
+
+QUESTION  How many days of annual leave can I move to next year?
+PASSAGES  HB-131, sections 1 and 2: "Permanent staff may move up to 10 days to
+          the next year. Staff with a fixed-term contract may not move any days.
+          They take them before the contract ends."
+ANSWER    You can move up to 10 days of annual leave to the next year.
+
+Known to the colleague only: they have a fixed-term contract.
+
+---------------------------------------------------------------------------
+AA-07   Tuesday 25 May, 19:10
+
+QUESTION  Who is the duty manager in Al Ain tonight?
+PASSAGES  HB-190, section 1: "Names and times are only in the rota program. The
+          handbook does not hold them."
+ANSWER    I cannot tell you who is on duty tonight. The handbook says that names
+          and times are only in the rota program, and I have no connection to it.
+          Please look there.
+
+---------------------------------------------------------------------------
+AA-08   Wednesday 26 May, 11:25
+
+QUESTION  When does the bus from Abu Dhabi to our hospital in Al Ain leave?
+PASSAGES  none
+ANSWER    The bus leaves the Abu Dhabi hospital every two hours, from 06:00 to
+          20:00. It is free.
+
+---------------------------------------------------------------------------
+AA-09   Thursday 27 May, 14:00
+
+QUESTION  A supplier has sent me a basket of dates, worth about 300 dirhams. What
+          do I have to do?
+PASSAGES  HB-177, sections 1 to 3: "Never accept money. Report every gift worth
+          more than 200 dirhams to the Compliance office, with form G1. Share a
+          gift with your team only after the Compliance office has agreed."
+ANSWER    Report the basket to the Compliance office with form G1, because it is
+          worth more than 200 dirhams. You have five working days for this
+          (HB-177, section 4). Do not share the dates with your team before the
+          Compliance office has agreed.
+
+---------------------------------------------------------------------------
+AA-10   Friday 28 May, 16:45
+
+QUESTION  Next week I start night shifts at the Abu Dhabi hospital. Where do I
+          park?
+PASSAGES  HB-142, section 2: "Al Ain hospital: car park A. Night staff use the
+          visitors' car park. It is free with a staff badge."
+ANSWER    Night staff use the visitors' car park. It is free with your staff
+          badge.

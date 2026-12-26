@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S10-L02 — Small on purpose | AI 101</title><meta name="description" content="Session 10: Adopting AI safely"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/10-adopting-ai-safely/S10-L02-small-on-purpose.md">View on GitHub</a></div></div><main><p class="ses">Session 10: Adopting AI safely</p><h1>S10-L02 — Small on purpose</h1><h2 id="overview">Overview</h2>
+<p>The first real use of an AI system should be so small that you can take it back. This lesson shows how to set the limits, how to run the old and the new way side by side, and how to write a stop rule that people will follow when they have started to like the tool.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S10-O2</strong> Plan a pilot with limits and a stop rule
+</li>
+</ul>
+<h2 id="1-lets-switch-it-on-and-see">1. "Let's switch it on and see"</h2>
+<p>Rimal Cold Stores, the fictional company from the last lesson, has a yes for six weeks. NoticeFinch, an AI tool, will read the security notices, compare them with the equipment list and mark the ones that concern Rimal. The IT lead, Zeina Habib, writes a first plan:</p>
+<blockquote><p>We will switch NoticeFinch on next Monday for all notices. Fadi can stop reading them, so that he sees the full benefit. If there are problems, we will talk about it. After some weeks we will look at how it went.</p>
+</blockquote>
+<p><strong>Before you read on:</strong> it is the middle of November and the plan has been followed. Imad Farra, the director, asks: "Is it better than Fadi?" Why can nobody answer? And which two sentences of the plan would you change first?</p>
+<p>Nobody can answer because Fadi stopped reading. If the tool missed a notice, nobody knows. The plan has removed the only thing that it could be compared with. "If there are problems, we will talk about it" is weak too. It does not say what a problem is, who decides, or what happens to the tool in the meantime.</p>
+<p>A plan like this one rarely ends with a decision. Usually the tool stays, and nobody has decided it.</p>
+<p>A <strong>pilot</strong> is the first real use of a system, small on purpose, with limits, an end date and a stop rule. "Real" matters here: results are used, and mistakes can hurt somebody. So a pilot needs an approval, for exactly this use and this time. In Session 5 you saw how a list made "only for information" is soon used to decide. A test can become daily work in the same way.</p>
+<p>In Session 8, a <strong>trial</strong> was a limited test of how well a tool does one job. It may use old cases or run beside the normal work. A pilot asks one more question: can we run this safely with our own people, accounts and supplier? Other organisations mix the two words. Ask whether the results are used, and what happens if they are wrong.</p>
+<h2 id="2-six-limits">2. Six limits</h2>
+<p>A limit is useful if somebody could cross it and somebody else would notice. "We start carefully" is no limit.</p>
+<div class="t"><table><tr><th>Limit
+</th><th>The question
+</th><th>Zeina's answer
+</th></tr>
+<tr><td><strong>Work</strong>
+</td><td>Which cases, and which not?
+</td><td>Notices about the firewall, the office programs, the cameras and the controllers. No patches, no changes to equipment
+</td></tr>
+<tr><td><strong>People</strong>
+</td><td>Who uses it?
+</td><td>Fadi and one colleague, Joanna
+</td></tr>
+<tr><td><strong>Data</strong>
+</td><td>What may go in?
+</td><td>Notices (Public) and a short equipment list without places and addresses
+</td></tr>
+<tr><td><strong>Rights</strong>
+</td><td>What can the tool do?
+</td><td>It can mark notices. It cannot open tickets or send anything
+</td></tr>
+<tr><td><strong>Time</strong>
+</td><td>From when to when?
+</td><td>Monday 27 September to Friday 5 November 2027
+</td></tr>
+<tr><td><strong>Money</strong>
+</td><td>How much, and how are we bound?
+</td><td>3,000 dirhams, no contract after the six weeks
+</td></tr>
+</table></div>
+<p>Look at the fourth line. NoticeFinch can also open tickets by itself, and the supplier calls this its best function. Zeina leaves it off. If the tool only marks, a wrong mark costs Fadi a minute. If it opens tickets, a wrong one sends a technician to a cold store. <strong>In a pilot, choose the smallest right that still lets you learn what you want to know.</strong> You can add rights later, one at a time.</p>
+<h3 id="who-holds-the-limit">Who holds the limit?</h3>
+<p>For each limit, ask whether a program enforces it or a person has to remember it. The rights are set in the tool, by an administrator. The end date is only a date in a calendar, unless the supplier's access really ends on that day. Zeina asks the supplier to let the accounts expire on 5 November. If somebody wants to go on, they must do something, and doing nothing ends the pilot.</p>
+<h3 id="which-cases-are-easy">Which cases are easy?</h3>
+<p>It is tempting to begin with easy cases. That is reasonable, because mistakes cost less. But then say so in the result. A pilot with notices in English about office programs tells you nothing about a badly scanned notice for a controller. Choose cases that are harmless <strong>and</strong> that include some of the difficult ones, or write down which kind you have not tried.</p>
+<h2 id="3-the-old-way-goes-on">3. The old way goes on</h2>
+<p>For the six weeks, Fadi goes on reading all notices as before, before he sees what the tool has marked. Joanna looks at the tool's marks. On Fridays they lay the two lists side by side.</p>
+<p>This costs time. In a pilot, the whole job takes longer than before, and people should hear this in advance. The time is the price of an answer. If the double work cannot be done for all cases, do it for a part, for example every second week. Decide which part before you see any results.</p>
+<div class="t"><table><tr><th>What happened
+</th><th>What it tells you
+</th></tr>
+<tr><td>Both marked it
+</td><td>Little. It was probably an easy one
+</td></tr>
+<tr><td>Only Fadi marked it
+</td><td>The tool missed it, or Fadi was too careful. Read the notice
+</td></tr>
+<tr><td>Only the tool marked it
+</td><td>Fadi missed it, or the tool was wrong. Read the notice
+</td></tr>
+<tr><td>Nobody marked it
+</td><td>You do not see this case at all, unless a third person reads some of the rest
+</td></tr>
+</table></div>
+<p><strong>Before you read on:</strong> in week 1, the tool marked 14 notices and Fadi 8. Joanna says: "The tool found six more. It is better." What do you ask her?</p>
+<p>Ask how many of the 14 really concern Rimal. She reads them and finds 7. The other seven are about a camera model that Rimal does not have. Fadi's 8 contain 6 that concern Rimal. So the tool found one more, and it also gave the team seven notices to read for nothing. Both facts belong in the result.</p>
+<h3 id="small-numbers">Small numbers</h3>
+<p>About six notices a week concern Rimal's own equipment. In six weeks this makes about 36. If the tool misses 1 and Fadi 3, that is a sign and no proof. Another six weeks could turn it round.</p>
+<p>You do not need statistics to be honest about it. Write the numbers and not only the percentages: "3 of 36", and beside it "1 of 36". Say what was rare. Perhaps only two notices about controllers arrived, and both were found. "100 per cent for controllers" would be true and misleading. "2 of 2, too few to know" is right.</p>
+<h2 id="4-the-stop-rule">4. The stop rule</h2>
+<p>In Session 5 a <strong>stop rule</strong> was one line in a condition: a result or an event, decided before the start, at which a use of AI ends. In a pilot you need two kinds.</p>
+<p><strong>Stop at once.</strong> One event is enough, and nobody waits for the end of the week. Choose events that you could not take back or that show that a limit does not hold:</p>
+<ul><li>data went to a place that was not agreed
+</li>
+<li>the tool did something that it should have no right to do
+</li>
+<li>a serious weakness in the firewall was marked "not relevant", and only Fadi's reading caught it
+</li>
+</ul>
+<p><strong>Stop at the count.</strong> A number that you look at on a fixed day:</p>
+<ul><li>on any Friday: two or more notices about our own equipment that the tool missed since the start and Fadi found
+</li>
+<li>on 5 November: the whole job takes more than four hours a week, the double reading not counted
+</li>
+</ul>
+<p>A stop rule has four parts, and the last two are often forgotten:</p>
+<pre><code>1 What     the event or the number
+2 When     at once, or on which day somebody looks
+3 Who      one name, and a second one for holidays; they need nobody's permission
+4 And then the tool is off, the old way goes on, who is told, who decides about a new start</code></pre>
+<p><strong>Before you read on:</strong> write one "stop at once" rule for a missed firewall notice, with the four parts.</p>
+<p>Zeina's rule:</p>
+<blockquote><p>If the tool misses a serious firewall notice, Fadi switches it off the same hour and tells Zeina. She decides about a new start, in writing.</p>
+</blockquote>
+<p>A tired person can follow this without a meeting. Compare it with "if the quality is no longer acceptable, the team will discuss how to go on". That rule needs an agreement about "acceptable" at the very moment when people disagree.</p>
+<p>NIST's framework has the same idea for all AI systems. Responsibilities should be "assigned and understood, to supersede, disengage, or deactivate AI systems" that do not do what they were meant for. The word "understood" is worth a test. On the first day, ask Fadi to switch the tool off and on again, and look whether it is really off.</p>
+<h3 id="when-the-number-moves">When the number moves</h3>
+<p>In week 4, the rule for the count is close. The tool has missed one. Somebody will say: "Let's make it three. The tool is learning." A stop rule may be changed, but not by the people who are waiting for the result, and not on the day when it hurts. The person who approved the pilot decides, in writing.</p>
+<h2 id="5-the-last-day">5. The last day</h2>
+<p>A pilot ends with one of three decisions, and all three are good results if they rest on the count:</p>
+<div class="t"><table><tr><th>Decision
+</th><th>When it fits
+</th><th>What follows
+</th></tr>
+<tr><td><strong>Go on</strong>
+</td><td>The goals were met, and nothing broke a limit
+</td><td>A new approval for the larger use, with its own conditions. The step may still be small
+</td></tr>
+<tr><td><strong>Change</strong>
+</td><td>One thing was wrong, and it can be repaired
+</td><td>A second pilot, with a new end date and only this change
+</td></tr>
+<tr><td><strong>Stop</strong>
+</td><td>A goal was clearly missed, or a stop rule applied
+</td><td>Accounts closed, data deleted, the lesson written down
+</td></tr>
+</table></div>
+<p>Fix the meeting before the start. Rimal's is on Thursday 11 November 2027, six days after the end. Zeina brings one page: the measures from the business case with the new values, the events, the things that were too rare to judge. Imad Farra decides.</p>
+<p>"Let's extend it a little" is a fourth answer that you will hear often. Accept it only with a written question that the extra weeks can answer.</p>
+<p>A good pilot does not show that the large use will be good. Two interested people have watched the tool closely, and later ten people with less time will use it. So the step after a pilot needs a number that somebody looks at, too.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>Zeina wants to give Fadi and Joanna one page for the pilot. She asks the office assistant, which is approved for Internal data at Rimal, to write limits and a stop rule from her notes.</p>
+<h3 id="input">Input</h3>
+<p>She enters her notes: six weeks, two people, notices and the short list, marks only, Fadi reads first. She writes: "Use only these notes. Give limits, a stop rule, and say who does what."</p>
+<h3 id="answer">Answer</h3>
+<pre><code>1 The pilot runs from 27 September for about six weeks.
+2 NoticeFinch marks notices. Fadi compares his own result with the marks.
+3 Stop rule: if the tool shows poor results, the pilot is paused.
+4 The accuracy of the tool must be above 95 per cent.
+5 After a successful pilot, the tool is rolled out to all systems.</code></pre>
+<h3 id="check">Check</h3>
+<div class="t"><table><tr><th>Line
+</th><th>What Zeina finds
+</th></tr>
+<tr><td>1
+</td><td>"About" removes the end. The notes do not give a date, and that was her own gap
+</td></tr>
+<tr><td>2
+</td><td>The order is lost: Fadi reads <strong>before</strong> he sees the marks
+</td></tr>
+<tr><td>3
+</td><td>No event, no number, no day, no name
+</td></tr>
+<tr><td>4
+</td><td>The number was in no note. Accuracy also hides misses: of about 70 notices a week (Rimal has left the old mailing lists), only 6 concern Rimal. A tool that marks nothing would be right in 64 of 70 cases, or 91 per cent
+</td></tr>
+<tr><td>5
+</td><td>This is a decision that nobody has made
+</td></tr>
+</table></div>
+<h3 id="decision">Decision</h3>
+<p>She keeps the form and writes the content herself:</p>
+<blockquote><p><strong>27 September to 5 November. Accounts end on 5 November.</strong> Fadi reads first and saves his list. Then he opens the marks. The tool marks, and it does nothing else.</p>
+<p><strong>Switch it off at once</strong> if a serious firewall notice is marked "not relevant" or if the tool does anything except mark. Fadi does it, or Joanna when he is away. Call Zeina. The normal reading goes on. Zeina decides in writing when it starts again.</p>
+<p><strong>Every Friday</strong> we count what the tool missed and Fadi found. At two since the start, it is off. On 5 November we also look at the whole job: at most four hours a week, the double reading not counted.</p>
+<p><strong>11 November:</strong> Imad Farra decides: go on, change or stop.</p>
+</blockquote>
+<p>On 27 September at 08:30, Fadi switches the tool off and on again as a test. It takes a minute, and he needs nobody's help. The page and the first answer of the assistant go into the folder of the pilot, with the date.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A school starts a chatbot for parents "as a pilot". It is on the public website, has no end date, and all parents can use it. Which words would you use instead of "pilot", and what is missing?
+</li>
+</ol>
+<p>Answer: It is simply a start. Missing are a limit on people or questions, an end date, a stop rule and a meeting that decides. The word "pilot" changes nothing about the risk for the parents who read a wrong answer.</p>
+<ol start="2"><li>A team writes: "We stop if more than 5 per cent of the summaries contain an error." What must be added before the rule can work?
+</li>
+</ol>
+<p>Answer: Who counts, how many summaries, on which day, what counts as an error, who switches the tool off, and what happens then. Without a person who reads a sample, the number will never exist, and the rule can never apply.</p>
+<ol start="3"><li>During a pilot, the old way and the new way run together, and staff complain about double work. What do you tell them?
+</li>
+</ol>
+<p>Answer: That they are right, and that it ends on a fixed day. The old way is the only thing that shows what the tool misses. If it is too much, do the double work for a part of the cases that was chosen in advance.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Limit (of a pilot)</strong> — A border for the work, people, data, rights, time or money of a pilot that somebody can check.
+</li>
+<li><strong>Pilot</strong> — The first real use of a system, small on purpose, with limits, an end date and a stop rule.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>A pilot is real use. It needs an approval, limits that somebody can check, and an end that comes by itself.
+</li>
+<li>Give the tool the smallest right that still answers your question.
+</li>
+<li>Let the old way go on, and count what only one of the two found. Write small numbers as numbers.
+</li>
+<li>A stop rule names the event or number, the day, the person, and what happens next.
+</li>
+<li><strong>At work this week:</strong> find something that runs "as a test" in your organisation. Ask for its end date and for the person who may stop it.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>, NIST AI 100-1, MANAGE 1 and MANAGE 2, National Institute of Standards and Technology, January 2023: <a href="https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf">https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S10-L01.html">← S10-L01 — What do we get for it?</a><a href="S10-L03.html">S10-L03 — One set of controls →</a></nav></main></body></html>

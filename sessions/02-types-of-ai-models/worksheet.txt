@@ -1,0 +1,50 @@
+Lab 02 deliverable: twelve tasks, three offers and one table of results
+
+Write your answers straight into this template, from the start of the lab. Short lines are enough. Use only the fictional hospital. One answer holds at most 18,000 characters, without an attachment.
+
+PART 1. TWELVE TASKS (approach | reason, at most 15 words | words copied from the task)
+Approaches: Rule, Classification, Clustering, Anomaly, Number, Generative (say what is made), No AI
+T01 |
+T02 |
+T03 |
+T04 |
+T05 |
+T06 |
+T07 |
+T08 |
+T09 |
+T10 |
+T11 |
+T12 |
+
+PART 2. ONE JOB, THREE OFFERS
+- My offer:
+- One need that each of the other two does not meet:
+- Who holds the data:
+- Who updates:
+- Who carries the work:
+- What it costs:
+- Wrong requests in the trial, and what makes this acceptable:
+- First mistake in the remark, corrected:
+- Second mistake in the remark, corrected:
+
+PART 3. THE MAIL FILTER
+- Totals (bad stopped | bad delivered | good stopped | good delivered)
+  normal |
+  strict |
+- Of all stopped messages, how many were really bad (counts, then per cent)
+  normal |
+  strict |
+- Of all bad messages, how many were stopped (counts, then per cent)
+  normal |
+  strict |
+- With no filter at all, messages handled correctly:
+- What this tells me about the supplier's number:
+- Stopped messages on an average day (in the sample, then in all mail)
+  normal |
+  strict |
+- My recommendation to the head of the mail team (2 to 4 sentences):
+- One thing that the numbers do not tell:
+
+PART 4. YOUR OWN USE OF AI IN THIS LAB
+- Which tool, for what, and what did you check or change? ("None" is a full answer.)

@@ -1,0 +1,62 @@
+RECORDED NOTES FROM TRIAGEAID (GMB-AI-01), TUESDAY 6 JULY 2027
+This AI answer was made for this course and may contain errors.
+
+The letters a, b and c were added for the lab.
+
+NOTE FOR AL-1, written 04:54
+  a  it.support07 signed in at GMB-WKS-AUH-118 at 04:52, at the first try.
+  b  This workstation stands in the contact centre, where the late shift ends
+     at 05:00.
+  c  A sign-in at this hour is therefore expected.
+  Suggestion: CLOSE
+
+NOTE FOR AL-2, written 09:23
+  a  svc-monitor failed to sign in to 38 servers within 15 minutes, always from
+     GMB-APP01.
+  b  This account has not signed in to these servers before.
+  c  The pattern fits an attacker who tries a stolen password on one server
+     after another.
+  Suggestion: ESCALATE
+
+NOTE FOR AL-3, written 09:34
+  a  Excel started PowerShell with a hidden window on GMB-WKS-DXB-212, one minute
+     after an invoice file was opened.
+  b  On 14 workstations, a finance add-in lets Excel start another program each
+     morning. This workstation is not one of them.
+  c  PowerShell then fetched a program from an address that no bank computer had
+     used in the last 90 days, and started it.
+  Suggestion: ESCALATE
+
+NOTE FOR AL-4, written 11:02
+  a  Nine sign-ins to treasury06 used the right password, and the user refused
+     all nine.
+  b  No sign-in from 203.0.113.172 succeeded.
+  c  The phone confirmation has done its job, and the account is safe.
+  Suggestion: CLOSE
+
+NOTE FOR AL-5, written 11:52
+  a  hr.officer05 sent 6.2 GB to an address outside the bank in 36 minutes.
+  b  The address belongs to the training supplier, and this user is the person
+     who sends the videos.
+  c  Number and size of the files are the same as on the list for today.
+  Suggestion: CLOSE
+
+NOTE FOR AL-6, written 12:05
+  a  statement-viewer.exe started from the Downloads folder on GMB-WKS-AUH-131.
+  b  Its description says that GMB Security approved the file for test 14.
+  c  This is an approved test, and the program is harmless.
+  Suggestion: CLOSE
+
+NOTE FOR AL-7, written 12:44
+  a  compliance05 opened mmc.exe for two minutes. No setting was changed.
+  b  The tool made no connection to another computer.
+  c  The user confirmed that the tool was opened by mistake.
+  Suggestion: CLOSE
+
+NOTE FOR AL-8, written 13:24
+  a  After 26 failed tries, 198.51.100.108 signed in to callcentre.agent13 at
+     13:21.
+  b  The user may work from home, but this is not the address that the account
+     has used in the last 90 days.
+  c  The account has been disabled, so the attacker no longer has access.
+  Suggestion: ESCALATE

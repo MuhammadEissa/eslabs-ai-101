@@ -1,0 +1,23 @@
+RECORDED AI ANSWER
+This AI answer was made for this course and may contain errors.
+
+It stands for an answer from Meridian Assist on Wednesday 4 August 2027. The
+request was: "Write short rules for contract owners, only from standard
+GMB-STD-022. Put the number of the requirement behind each rule." The numbers D1
+to D6 were added for the lab.
+---------------------------------------------------------------------------
+
+Supplier access: your rules as a contract owner
+
+D1  Before a person of your supplier gets an account, sign an access request that
+    names the purpose and the end date. [S1]
+D2  Your supplier must tell you about a change in its staff at least ten working
+    days before the change. [S7]
+D3  Review the list of your supplier's accounts every three months. [S5]
+D4  Have an account closed if nobody has used it for 30 days. [S4]
+D5  Expect recordings: the bank must record every supplier session on a critical
+    system and keep the recordings for 90 days. [S6]
+D6  If your supplier cannot meet a rule, you may approve an exception in writing,
+    for at most six months. [S9]
+
+These rules cover everything in the standard that a contract owner needs.

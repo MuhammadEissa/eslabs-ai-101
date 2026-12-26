@@ -1,0 +1,249 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S02-L04 — Who holds it, who updates it, who carries the work | AI 101</title><meta name="description" content="Session 02: Types of AI models"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/02-types-of-ai-models/S02-L04-who-holds-it-who-updates-it-who-carries-the-work.md">View on GitHub</a></div></div><main><p class="ses">Session 02: Types of AI models</p><h1>S02-L04 — Who holds it, who updates it, who carries the work</h1><h2 id="overview">Overview</h2>
+<p>"It is open" and "it runs in our own building" sound like safety. "It is in the cloud" sounds like risk. None of these sentences is enough for a decision. This lesson separates two questions that are often mixed up, and gives you four points with which you can compare any offer.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S02-O4</strong> Compare open-weight and closed models, and cloud and local hosting
+</li>
+</ul>
+<h2 id="1-two-questions-not-one">1. Two questions, not one</h2>
+<p>It is Monday 10 May 2027. At Al Noor Health, two colleagues discuss where a new language model should run. One says: "We take an open model, so our data stays here." The other says: "Cloud is safer, because the supplier has more security people."</p>
+<p>Both may be right, and neither sentence follows. They mix two questions:</p>
+<ol><li><strong>Can you get the model itself?</strong> Is it possible to download it and keep a copy?
+</li>
+<li><strong>Where does it run?</strong> On whose computers is your text processed?
+</li>
+</ol>
+<p><strong>Before you read on:</strong> look at the first sentence again: "We take an open model, so our data stays here." What else must be true before the data really stays here?</p>
+<p>The model must also <strong>run</strong> on the hospital's own computers. A model that everybody can download can still run at a cloud company, and then your text goes there. "Open" answers question 1, and "our data stays here" depends on question 2.</p>
+<p><strong>Checked on 26 December 2026.</strong> Offers and conditions change. The four points in section 4 are made so that you can use them again with next year's offers.</p>
+<h2 id="2-can-you-get-the-model-closed-and-open-weight">2. Can you get the model? Closed and open-weight</h2>
+<p>In Lesson S02-L03 you met the weights: the numbers in which a model holds what it learned.</p>
+<p>With a <strong>closed model</strong>, the maker keeps the weights. You send your text to a service and get an answer back. You can use the model, but you cannot have it.</p>
+<p>With an <strong>open-weight model</strong>, the maker publishes the weights. You can download them, keep a copy, run them on computers of your choice, and often train the model further for your own job.</p>
+<p>A maker can do both. In 2025, OpenAI, which was known for closed models, also published two open-weight models under the name gpt-oss. So "open or closed" is a property of <strong>one model</strong>. It is not a property of a company.</p>
+<h3 id="open-weight-is-not-open-source">Open-weight is not open source</h3>
+<p>People use the two words as if they were the same. They are not.</p>
+<p>With open-source software, you get the source code, and you may use, study, change and share it. The Open Source Initiative, which looks after the best-known definition, has written one for AI too. For a machine-learning system it asks for three things: the weights, the code that trained and runs the model, and detailed information about the training data.</p>
+<p>An open-weight model may give you the first of the three only. Think of a cake. You get the cake, and you can eat it and put cream on top. You do not get the recipe or the list of ingredients.</p>
+<div class="t"><table><tr><th>
+</th><th>Closed
+</th><th>Open-weight
+</th><th>Open source (Open Source Initiative)
+</th></tr>
+<tr><td>Use through a service
+</td><td>yes
+</td><td>often
+</td><td>often
+</td></tr>
+<tr><td>Download the weights
+</td><td>no
+</td><td>yes
+</td><td>yes
+</td></tr>
+<tr><td>Training code
+</td><td>no
+</td><td>often missing
+</td><td>yes
+</td></tr>
+<tr><td>Detailed information about the training data
+</td><td>no
+</td><td>often missing
+</td><td>yes
+</td></tr>
+<tr><td>Conditions of use
+</td><td>the contract
+</td><td>its own licence; read it
+</td><td>an open licence
+</td></tr>
+</table></div>
+<p>Why does it matter for security? In open-source software, others can read the code and find a weakness. In a file of weights there is nothing to read. It is a very long list of numbers. If a model was trained with manipulated data, you will not see it by looking. CISA, the US cyber security agency, goes further in its guidance of July 2026. It tells US agencies to be careful even with models that carry an open-source licence, because the training data itself does not have to be public.</p>
+<p>Two consequences:</p>
+<ul><li><strong>"Open, so everybody has checked it" is wrong.</strong> Many people may have used it. Using a model does not show what is wrong in it.
+</li>
+<li><strong>Read the licence.</strong> Some allow almost everything. Others forbid certain uses or set conditions for companies. "Free to download" is not the same as "free for every purpose". Ask the person who is responsible for contracts.
+</li>
+</ul>
+<h2 id="3-where-does-it-run-cloud-and-local">3. Where does it run? Cloud and local</h2>
+<p>With <strong>cloud hosting</strong>, the model runs on computers of a supplier. Your text travels there and the answer travels back.</p>
+<p>With <strong>local hosting</strong>, it runs on computers that your organisation controls: in its own server room, or on a laptop.</p>
+<p>Put the two questions together, and you get four fields:</p>
+<div class="t"><table><tr><th>
+</th><th>Runs at a supplier (cloud)
+</th><th>Runs with you (local)
+</th></tr>
+<tr><td><strong>Closed</strong>
+</td><td>The most usual form of an AI assistant
+</td><td>Only if the maker offers it, under a special contract
+</td></tr>
+<tr><td><strong>Open-weight</strong>
+</td><td>A cloud company runs a published model for you
+</td><td>You download the weights and run them yourself
+</td></tr>
+</table></div>
+<p>The field "open-weight, runs at a supplier" is the one that people forget. The model is "open", but your text still leaves your organisation.</p>
+<p>There are also forms between the two, for example a part of a cloud that is reserved for one customer. Ask about the four points of the next section.</p>
+<h3 id="local-does-not-mean-safe">"Local" does not mean "safe"</h3>
+<p>A model in your own server room does not send your text to a supplier. That is a real advantage, and for some data it decides the matter. But the rest of security does not come with it. You still need to answer:</p>
+<ul><li>Who may use it, and who can read the log of the questions?
+</li>
+<li>Who installs the security updates of the server, and of the program that runs the model?
+</li>
+<li>Where did the file come from, and is it really the file that the maker published?
+</li>
+<li>Does the program around it send anything out, for example error reports?
+</li>
+</ul>
+<p>Joint guidance by the cyber security agencies of the USA and partner countries says it for models from outside: "Do not run models right away in the enterprise environment." It advises you to inspect them first in a separate, secure area. A model file is a file from the internet. Treat it like one.</p>
+<h2 id="4-the-four-points">4. The four points</h2>
+<p>These four points work for every offer. Fill in the table before you talk about how clever the model is.</p>
+<div class="t"><table><tr><th>Point
+</th><th>Closed, in the supplier's cloud
+</th><th>Open-weight, on your own computers
+</th></tr>
+<tr><td><strong>Who holds the data?</strong>
+</td><td>The supplier receives it. The contract says how long it is kept, who may read it and whether it is used for training
+</td><td>You. Nobody outside receives it, if the program is set up in this way
+</td></tr>
+<tr><td><strong>Who updates?</strong>
+</td><td>The supplier. New versions come without work for you, and an old version can disappear
+</td><td>You. Nothing changes without you, and nothing gets repaired without you
+</td></tr>
+<tr><td><strong>Who carries the work?</strong>
+</td><td>Mostly the supplier. You still manage accounts, data classes and checking
+</td><td>You: servers, access, logs, updates, tests, and somebody for the weekend
+</td></tr>
+<tr><td><strong>What does it cost?</strong>
+</td><td>Usually a price for use. It grows with use
+</td><td>Computers and people. You pay also when nobody uses it
+</td></tr>
+</table></div>
+<p>If a cloud company runs an open-weight model for you, the answers for data and work look like the left column. The updates may be different. You may be able to stay on the version that you tested, or take the same weights to another supplier. Ask.</p>
+<h3 id="who-updates-an-advantage-and-a-risk">Who updates: an advantage and a risk</h3>
+<p>With a cloud service, the supplier removes old versions. Anthropic, for example, wrote in December 2026 that it gives at least 60 days' notice before a public model is retired, and that requests to a retired model then fail. If your process depends on one version, you have those days to test the next one. Write into the plan who does this.</p>
+<p>With a local model, nobody takes the version away. It can run for years. That sounds good until a weakness is found in the program that runs it. The maker of a downloaded file does not come to your server room. If nobody in your organisation has this job, the honest answer to "Who updates?" is "nobody".</p>
+<h3 id="three-weak-arguments">Three weak arguments</h3>
+<ul><li><strong>"Local is free."</strong> The download may be free. The server, the electricity and the people are not.
+</li>
+<li><strong>"Cloud suppliers read everything."</strong> Some contracts forbid it, or allow it only in certain cases. Read yours.
+</li>
+<li><strong>"The contract says that they do not train on our data, so we may send everything."</strong> Not training is one promise. The text still lies with the supplier for some time. Your own rules on data classes still count.
+</li>
+</ul>
+<h2 id="5-a-way-to-decide">5. A way to decide</h2>
+<ol><li><strong>Start with the data.</strong> Which class is it, and where may it go? If it may not leave your organisation, all cloud offers are out, however good they are.
+</li>
+<li><strong>Then look at your people.</strong> Who will run and update it, on a normal Tuesday and in August? If there is nobody, local hosting is out, or you need a partner.
+</li>
+<li><strong>Then at the job.</strong> Which of the offers that are left is good enough in your test?
+</li>
+<li><strong>Then at the cost,</strong> for a whole year and with the work of your own people.
+</li>
+<li><strong>Plan the way out.</strong> What happens if the supplier stops, or the price doubles? Can you take your examples, your requests and your data with you?
+</li>
+</ol>
+<p>If step 1 and step 2 remove everything, that is a result too. Then the job is done without this kind of AI for now, or the data is changed so that it may travel. Masking and leaving out are the subject of Session 4.</p>
+<p>At Al Noor Health, the policy names the tools and the data classes. AnhAssist runs at a supplier and is approved for Public and Internal data. A model on the hospital's own servers would not be approved by itself either. It is a new system, so it needs its own approval. "It runs here" answers the first point of four.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>On Tuesday 11 May 2027, Reem Saab asks for a tool that turns the published visiting rules into easy language and into six languages. The texts are on the website. She needs about ten texts a month. Which offer fits?</p>
+<h3 id="input">Input</h3>
+<p>Salma Idris has two offers. <em>Offer 1:</em> a closed model in a supplier's cloud, paid by use. <em>Offer 2:</em> an open-weight model that the digital services team would run on a hospital server. Both had the same test: five old texts, read by colleagues who speak the languages. Four of five were usable in both cases.</p>
+<h3 id="answer">Answer</h3>
+<p>Salma fills in the four points.</p>
+<div class="t"><table><tr><th>Point
+</th><th>Offer 1
+</th><th>Offer 2
+</th></tr>
+<tr><td>Data
+</td><td>The supplier receives public texts
+</td><td>Stays in the hospital
+</td></tr>
+<tr><td>Updates
+</td><td>By the supplier, with notice
+</td><td>By the digital services team
+</td></tr>
+<tr><td>Work
+</td><td>Accounts, and reading the results
+</td><td>The same, and a server to look after
+</td></tr>
+<tr><td>Cost
+</td><td>Very little for ten texts a month
+</td><td>A server that is idle most of the time
+</td></tr>
+</table></div>
+<h3 id="check">Check</h3>
+<p>The first point usually decides against the cloud. Here it does not. The texts are Public, and everybody can read them already. Salma checks this with the text list: all ten are on the website today. Then she asks the digital services team who would update the server of offer 2. The answer is "we would find somebody".</p>
+<p>She also asks what happens if somebody pastes something else into offer 1, such as a patient's letter. That is a real risk, and it comes from the way people use the tool. A server in the hospital would make the harm smaller. The rule about data classes is needed in both cases.</p>
+<h3 id="decision">Decision</h3>
+<p>Salma recommends offer 1, for published texts only. It is a new system, so it needs its own approval before the first use. The reasons: the data may go there, nobody has time for a server, and the results are equally good. A colleague who speaks the language reads every text before it appears. She writes down one condition for a new decision: if the tool is ever wanted for letters to patients, the comparison starts again at point 1.</p>
+<h2 id="case">Case</h2>
+<p>Wadi Lines is a fictional company that runs long-distance coaches. Omar, its security engineer, works with two other people in IT. After each trip, drivers write a short report in their own words, about 60 a week. Some reports name passengers, and a few describe an illness or a quarrel. The company wants a language model that writes one page every Monday: what were the most common problems of the week?</p>
+<p>The operations manager writes to Omar:</p>
+<blockquote><p>I found a model that anybody can download, so we are not in the hands of a supplier. It is free. A cloud company will run it for us, so our passengers' data stays with us and we have no work. Can we start on Monday?</p>
+</blockquote>
+<p>What Omar knows: the maker's page offers the weights, with a licence of its own. The cloud company's offer names a price for each month. It does not say how long the texts are kept.</p>
+<ol><li>Find three statements in the message that are wrong or not supported, and correct each one.
+</li>
+<li>Fill in the four points for this offer. Write "not stated" where Omar does not know.
+</li>
+<li>What should Omar recommend, and which part of the reports does the job not need?
+</li>
+</ol>
+<p><strong>This Case is practice. You do not submit it.</strong> Write your own answers before you read on.</p>
+<h3 id="model-answers">Model answers</h3>
+<p><strong>1. The statements.</strong> Any three of these four. <em>"The data stays with us":</em> anybody can download the model, but this one runs at a cloud company. The reports with passengers' names go there. <em>"It is free":</em> the weights may be, and the cloud company asks for a price each month. Omar must also read the licence before a company uses the model. <em>"We have no work":</em> Wadi Lines still manages the accounts, checks the page every Monday and answers for its passengers' data. <em>"Not in the hands of a supplier"</em> is half true. The company depends on the cloud company today, and it could take the same model to another one.</p>
+<p><strong>2. The four points.</strong> <em>Data:</em> the cloud company receives the reports; how long it keeps them is not stated. <em>Updates:</em> not stated. Omar asks who changes the version, and whether Wadi Lines hears about it first. <em>Work:</em> the cloud company runs the server; accounts, checking and responsibility stay with Wadi Lines. <em>Cost:</em> a price for each month; the time for checking comes on top.</p>
+<p><strong>3. The recommendation.</strong> Not on Monday. The reports hold personal data and sometimes health information, and nobody knows how long the texts are kept. Omar asks for the missing answers and brings in the person who is responsible for personal data. Running the model in the company is no quick way out: three people already have enough to do, and somebody would have to update it.</p>
+<p>The job does not need any names or illnesses. A page about common problems needs only what went wrong, on which route and when. If these parts are left out before the texts travel, the first point looks much better. Session 4 shows how to do this, and why it needs care. A good answer also asks whether the person who reads these 60 reports already knows the most common problems.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A cloud company offers an open-weight model as a service. Who holds your data, and what does "open-weight" change about this?
+</li>
+</ol>
+<p>Answer: The cloud company receives your text, and the contract says what it may do with it. "Open-weight" changes nothing about this. It means that the weights can be downloaded, so you could move the same model to another place later.</p>
+<ol start="2"><li>Your team wants to run a downloaded model on its own server. Name two jobs that a supplier would do in a cloud service, and that are now yours.
+</li>
+</ol>
+<p>Answer: For example: security updates for the server and for the program that runs the model; tests before a new version; access rights; storing and protecting the log; checking where the file came from; somebody who acts when it fails.</p>
+<ol start="3"><li>Why can "the supplier updates it for you" be an advantage and a risk at the same time?
+</li>
+</ol>
+<p>Answer: You get repairs and better versions without work. But the behaviour can change, and an old version can be switched off. You need your own examples to test the new version, and a person who does it in time.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Closed model</strong> — A model whose weights the maker keeps; you can use it only through a service or a product.
+</li>
+<li><strong>Cloud hosting</strong> — The model runs on a supplier's computers, and your text is sent there.
+</li>
+<li><strong>Local hosting</strong> — The model runs on computers that your own organisation controls.
+</li>
+<li><strong>Open-source AI</strong> — By the Open Source Initiative's definition, an AI system that may be used, studied, changed and shared, with its weights, its code and detailed information about its training data.
+</li>
+<li><strong>Open-weight model</strong> — A model whose weights are published, so that others can download and run it; the training data and code may stay secret.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Two questions: can you get the model, and where does it run? The answer to one does not give you the other.
+</li>
+<li>Open-weight is not open source, and neither word means "checked".
+</li>
+<li>Compare every offer by four points: who holds the data, who updates, who carries the work, and what it costs.
+</li>
+<li>Local hosting keeps the text in your organisation, but you must then do the updates, manage access and have somebody on call.
+</li>
+<li><strong>At work this week:</strong> take one AI tool that your organisation uses, and fill in the four points. Write "not stated" where you do not know, and ask.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<p>Read on 26 December 2026.</p>
+<ul><li><em>The Open Source AI Definition 1.0</em>, Open Source Initiative: <a href="https://opensource.org/ai/open-source-ai-definition">https://opensource.org/ai/open-source-ai-definition</a>
+</li>
+<li><em>Open Weights: not quite what you've been told</em>, Open Source Initiative: <a href="https://opensource.org/ai/open-weights">https://opensource.org/ai/open-weights</a>
+</li>
+<li><em>Open Source Software: Security Principles and Practices</em>, CISA, 30 July 2026: <a href="https://www.cisa.gov/sites/default/files/2026-08/open-source-software-security-principles-and-practices.pdf">https://www.cisa.gov/sites/default/files/2026-08/open-source-software-security-principles-and-practices.pdf</a>
+</li>
+<li><em>Deploying AI Systems Securely</em>, NSA, CISA, FBI and partners, April 2024: <a href="https://www.ic3.gov/CSA/2024/240415.pdf">https://www.ic3.gov/CSA/2024/240415.pdf</a>
+</li>
+<li><em>Introducing gpt-oss</em>, OpenAI: <a href="https://openai.com/index/introducing-gpt-oss/">https://openai.com/index/introducing-gpt-oss/</a>
+</li>
+<li><em>Model deprecations</em>, Anthropic: <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">https://platform.claude.com/docs/en/about-claude/model-deprecations</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S02-L03.html">← S02-L03 — General, reasoning, small or specialised?</a><a href="S02-L05.html">S02-L05 — Start with the task →</a></nav></main></body></html>

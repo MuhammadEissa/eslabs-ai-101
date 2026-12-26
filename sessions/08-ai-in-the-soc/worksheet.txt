@@ -1,0 +1,48 @@
+Lab 08 deliverable: eight alerts, a search, a handover and a trial
+
+Work in this template. Short lines are enough. Use only the fictional bank. One text answer of at most 18,000 characters, no attachment.
+
+PART 1. THE ALERTS (verdict on the note | your decision | evidence | what is wrong in the note; for ASK also the missing fact and the person)
+AL-1 |
+AL-2 |
+AL-3 |
+AL-4 |
+AL-5 |
+AL-6 |
+AL-7 |
+AL-8 |
+CLOSE suggestions that I agreed with (how many of how many):
+My answer to the supplier, with the rule:
+
+PART 2. THE SEARCH
+Rows that Rana wants:
+Rows that the draft finds:
+Error 1 (line | corrected line or "remove" | a test row that shows it):
+Error 2:
+
+PART 3. THE HANDOVER (at most 130 words)
+WHAT HAPPENED
+
+DONE
+
+NOT KNOWN
+
+NEXT
+
+PART 4. DID IT HELP?
+Minutes for one alert, without and with a note:
+What the supplier's report leaves out:
+Closed by mistake, of those that needed escalation, without and with a note (counts, then per cent):
+Why 2.5 per cent is wrong:
+One reason why the trial cannot settle the question:
+My recommendation (one number, one condition):
+
+PART 5. THE RECORD FOR RULE B6
+Tool:
+Date:
+Purpose:
+Checked:
+Changed:
+
+PART 6. YOUR OWN USE OF AI TOOLS IN THIS LAB
+Which tool, for what, and what did you check or change? ("None" is a full answer.)

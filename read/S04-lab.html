@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 04 — Write a request, mask a note, check a summary | AI 101</title><meta name="description" content="Session 04: Using AI well"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/04-using-ai-well/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 04: Using AI well</p><h1>Lab 04 — Write a request, mask a note, check a summary</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/ai-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/04-using-ai-well/files/s04-policy.txt" download>Lab 04: AI use policy of Al Noor Health (TXT)</a></li><li><a href="../sessions/04-using-ai-well/files/s04-poor-request.txt" download>Lab 04: the first request and what is needed (TXT)</a></li><li><a href="../sessions/04-using-ai-well/files/s04-incident-note.txt" download>Lab 04: raw incident note (TXT)</a></li><li><a href="../sessions/04-using-ai-well/files/s04-ai-summary.txt" download>Lab 04: recorded AI answer, for Task 3 (TXT)</a></li><li><a href="../sessions/04-using-ai-well/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<ul><li><strong>AI101-S04-O1</strong> Write a prompt with a role, task, context, limits and output format
+</li>
+<li><strong>AI101-S04-O2</strong> Improve a result in steps
+</li>
+<li><strong>AI101-S04-O3</strong> Check facts, figures, sources and code before use
+</li>
+<li><strong>AI101-S04-O4</strong> Decide what may be entered, and mask the rest
+</li>
+<li><strong>AI101-S04-O5</strong> Record and disclose AI use
+</li>
+</ul>
+<p>Time: about 2 hours. Task 1 takes 27 minutes, Task 2 takes 27, Task 3 takes 43 and Task 4 takes 9. The rest is for reading this page and the template.</p>
+<p>You need only a text editor, and no AI tool. Checking code is left to the quiz.</p>
+<h2 id="scenario">Scenario</h2>
+<p>This lab goes back to April 2027, before the events of Session 3. It is the evening of Tuesday 6 April at Al Noor Health, a fictional hospital group. A phishing message has led to a stolen staff sign-in. Yousef Karam leads the shift in the security operations centre (SOC) and has to write a handover for the morning shift:</p>
+<blockquote><p>My first request was one line, and I nearly pasted the whole note under it. I need a request that works, a note that I am allowed to enter, and somebody who checks the answer.</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<p>Open the template "Lab 04 deliverable" now, and write your answers straight into it.</p>
+<div class="t"><table><tr><th>File
+</th><th>What it holds
+</th><th>Open it in
+</th></tr>
+<tr><td><code>s04-policy.txt</code>
+</td><td>Four data classes, rules R1 to R6 and four notes
+</td><td>Task 1
+</td></tr>
+<tr><td><code>s04-poor-request.txt</code>
+</td><td>Yousef's first request, and what he needs
+</td><td>Task 1
+</td></tr>
+<tr><td><code>s04-incident-note.txt</code>
+</td><td>The raw note, with lines N1 to N14
+</td><td>Task 2
+</td></tr>
+<tr><td><code>s04-ai-summary.txt</code>
+</td><td>A recorded AI answer, with statements A1 to A10
+</td><td>Task 3, <strong>not before</strong>
+</td></tr>
+</table></div>
+<ul><li>The policy file is the only rule set for this lab.
+</li>
+<li>People, accounts and the password are invented. Treat them as real.
+</li>
+<li>In the note, an MFA "prompt" is a message on the phone that asks whether it is you. It is not a prompt for an AI tool.
+</li>
+<li>This AI answer was made for this course and may contain errors. It does not come from a real product.
+</li>
+</ul>
+<h2 id="tasks">Tasks</h2>
+<h3 id="task-1-write-a-better-request-27-minutes">Task 1. Write a better request (27 minutes)</h3>
+<p>Read the policy and <code>s04-poor-request.txt</code>.</p>
+<ol><li>Name one thing that an assistant cannot know from the first request.
+</li>
+<li>Write <strong>version 1</strong>, in 80 to 130 words, with five labelled parts: role, task, context, limits and output format. Write "[masked note goes here]" for the note. You may name the kind of incident, phishing. Put in no name, time, account or address of this incident.
+</li>
+<li>A colleague reads the result and says: "I want to see which step comes first in time." Make <strong>one</strong> change to version 1. Write only the changed line, the reason, and how you will see in the next answer that it worked.
+</li>
+</ol>
+<h3 id="task-2-mask-the-note-27-minutes">Task 2. Mask the note (27 minutes)</h3>
+<p>AnhAssist is approved for Public and Internal data. The raw note is Confidential.</p>
+<ol><li>The template holds a worked start: the header and line N1, already masked, with their placeholders in the table. Use it as your pattern.
+</li>
+<li>Copy N2 to N14 under it. Find every item that R2 and R3 do not allow.
+</li>
+<li>Replace each item with a placeholder that shows its kind. Continue the numbers of the worked start. Use "find and replace", and the longest form first: a whole e-mail address before the account name alone, a full name before the first name alone.
+</li>
+<li>A person and their account may share one placeholder. In N2 it then stands twice. That is normal.
+</li>
+<li>One item needs a different treatment. Do it, and name the rule.
+</li>
+<li>Complete the table: placeholder and real value. At work it stays in the case record. Here you submit it, because the values are invented.
+</li>
+<li>Search the masked note for <code>@</code> and for each real value in your table. None may be left.
+</li>
+<li>Name one detail that you left in, and say why the policy allows it.
+</li>
+</ol>
+<h3 id="task-3-check-the-answer-and-correct-it-43-minutes">Task 3. Check the answer and correct it (43 minutes)</h3>
+<p>Now open <code>s04-ai-summary.txt</code>. From here on, use the placeholders at the top of that file.</p>
+<ol><li>Give each statement A1 to A10 a verdict, with the line of the note as evidence. If it is not "supported", add a few words that show why.
+</li>
+</ol>
+<div class="t"><table><tr><th>Verdict
+</th><th>Use it when
+</th></tr>
+<tr><td>Supported
+</td><td>The note says it, or it follows from the note, for example by a calculation
+</td></tr>
+<tr><td>Wrong
+</td><td>The note or the policy says something else
+</td></tr>
+<tr><td>Not supported
+</td><td>No file shows it, or it sounds more certain than the note
+</td></tr>
+</table></div>
+<p>"Wrong" and "not supported" can both fit one statement. Your evidence earns the mark. Rejecting a correct statement costs marks.</p>
+<ol start="2"><li>Write a <strong>corrected summary</strong> for the morning shift, in at most 180 words. Headings, bullets and list numbers do not count. Correct every error, add what the answer left out, and make everything that is not known stand out.
+</li>
+</ol>
+<h3 id="task-4-record-the-use-of-ai-9-minutes">Task 4. Record the use of AI (9 minutes)</h3>
+<p>Yousef used AnhAssist at 22:40 on 6 April 2027 with a masked note, and you checked the answer. Yousef uses the summary, so Yousef is responsible for it under rule R4.</p>
+<ol><li>Write the record for rule R6, one line for each of its five parts. Name real points from Task 3.
+</li>
+<li>Write one sentence for the reader, to stand under the summary: what AI did, what was checked, and who is responsible.
+</li>
+</ol>
+<h2 id="what-to-submit">What to submit</h2>
+<p>Submit the filled template. It ends with a note about your own use of AI in this lab. "None" is a full answer and costs nothing. The limit is 18,000 characters, without an attachment.</p>
+<h2 id="if-you-have-an-ai-assistant">If you have an AI assistant</h2>
+<p>Never enter real data. Use only the made-up text from this lesson, and only a tool that you are allowed to use.</p>
+<p>This is practice without marks. Finish your own answers first. Then enter your improved request with <strong>your masked copy</strong>, and check the answer in the same way.</p>
+<h2 id="references">References</h2>
+<ul><li><em>ChatGPT and large language models: what's the risk?</em>, National Cyber Security Centre (UK), March 2023: <a href="https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk">https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S04-L05.html">← S04-L05 — Say what the AI did, and what you did</a><a href="S05-L01.html">S05-L01 — Who may say yes? →</a></nav></main></body></html>

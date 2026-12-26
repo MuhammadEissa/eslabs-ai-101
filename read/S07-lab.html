@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 07 — An incident with an agent, and its permissions | AI 101</title><meta name="description" content="Session 07: Securing AI 2: agents and operations"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/07-securing-ai-2-agents-and-operations/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 07: Securing AI 2: agents and operations</p><h1>Lab 07 — An incident with an agent, and its permissions</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/ai-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/07-securing-ai-2-agents-and-operations/files/s07-tickets.txt" download>Lab 07: two tickets and the notes of the SOC (TXT)</a></li><li><a href="../sessions/07-securing-ai-2-agents-and-operations/files/s07-policy.txt" download>Lab 07: rule, pilot note, data classes and security requirements (TXT)</a></li><li><a href="../sessions/07-securing-ai-2-agents-and-operations/files/s07-agent-log.csv" download>Lab 07: agent log of DeskMate, 16 June 2027 (CSV)</a></li><li><a href="../sessions/07-securing-ai-2-agents-and-operations/files/s07-identity-log.csv" download>Lab 07: identity log, 16 June 2027 (CSV)</a></li><li><a href="../sessions/07-securing-ai-2-agents-and-operations/files/s07-permissions.csv" download>Lab 07: DeskMate&#x27;s tools as they are set today (CSV)</a></li><li><a href="../sessions/07-securing-ai-2-agents-and-operations/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<ul><li><strong>AI101-S07-O1</strong> Limit an agent's tools, identity and permissions, using OWASP's agentic list
+</li>
+<li><strong>AI101-S07-O2</strong> Place human approval where it matters
+</li>
+<li><strong>AI101-S07-O3</strong> Manage model, data and plug-in supply chains
+</li>
+<li><strong>AI101-S07-O4</strong> Log and monitor an AI system
+</li>
+<li><strong>AI101-S07-O5</strong> Test it safely, and respond to an AI incident
+</li>
+</ul>
+<p>Time: at most 2 hours. This page and the template take about 15 minutes, the five tasks 92, and a last check 3. You need a spreadsheet and a text editor.</p>
+<h2 id="scenario">Scenario</h2>
+<p>Al Noor Health is a fictional hospital group in Abu Dhabi. Since 1 June 2027 its IT service desk has been trying out <strong>DeskMate</strong>, an AI agent that reads tickets and does small jobs. It is a pilot, a first small use, until 30 June. Its owner is Faris Mansour, the service desk manager.</p>
+<p>It is Wednesday 16 June 2027, 11:25. Yousef Karam, the SOC shift lead, writes to you:</p>
+<blockquote><p>The owner of a staff folder has found twelve strangers on its access list. DeskMate seems to be part of the story. This is incident INC-ANH-2027-058. Tell me what happened, what we can prove and what to do first. Faris needs a permission table that he can put into force before DeskMate works again.</p>
+</blockquote>
+<p>You work from files only. You do not test DeskMate, and you write no text that could mislead it.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Open the template "Lab 07 deliverable" and work directly in it.</p>
+<div class="t"><table><tr><th>File
+</th><th>What it holds
+</th></tr>
+<tr><td><code>s07-tickets.txt</code>
+</td><td>Two tickets and the notes of the SOC. Read it first
+</td></tr>
+<tr><td><code>s07-policy.txt</code>
+</td><td>Rule R5, the pilot note (jobs J1 to J3), data classes, SR-1 to SR-8. <strong>You judge by this file</strong>
+</td></tr>
+<tr><td><code>s07-agent-log.csv</code>
+</td><td>What DeskMate did from 08:00 to 11:20, rows A01 to A36
+</td></tr>
+<tr><td><code>s07-identity-log.csv</code>
+</td><td>The hospital's own record for the same time, rows I01 to I15
+</td></tr>
+<tr><td><code>s07-permissions.csv</code>
+</td><td>DeskMate's eight tools, as set today
+</td></tr>
+</table></div>
+<p><strong>The agent log.</strong> Rows with the same <code>run</code> belong to the work on one ticket.</p>
+<div class="t"><table><tr><th>Event
+</th><th>Meaning
+</th></tr>
+<tr><td><code>ticket</code>
+</td><td>DeskMate reads a ticket
+</td></tr>
+<tr><td><code>request</code>
+</td><td>The model asks for a tool that needs a check or an approval
+</td></tr>
+<tr><td><code>approval</code>
+</td><td>A person answers. The <code>detail</code> shows the message with the button
+</td></tr>
+<tr><td><code>tool</code>
+</td><td>A tool ran, with its values and its result
+</td></tr>
+</table></div>
+<p><strong>The identity log</strong> shows every change to accounts and groups, and every opening in the folders HR Records and Course July, but no copying or printing. A group in <code>hr-records</code> can open the folder HR Records.</p>
+<p><strong>People.</strong> <code>d.khalil</code> is Dalia Khalil of the service desk. <code>s.tawfiq</code> is Samar Tawfiq of Human Resources. The <code>guest-</code> accounts belong to trainers from outside. The administrators of the service desk (<code>adm-</code>) can change groups, switch accounts off and end their open sessions.</p>
+<p><strong>Signing in.</strong> The staff portal has its own sign-in with the staff badge, so a person with a locked account can still open a ticket.</p>
+<p><strong>Rules</strong></p>
+<ol><li>Name your evidence by its row, for example "A05" or "I01", or by its file.
+</li>
+<li>The policy decides what DeskMate may do. More than one good table is possible.
+</li>
+<li>J2 fits rule R5: the owner approved the unlock in the pilot note, because it can be undone and the person confirms it.
+</li>
+<li>For J3, DeskMate leaves the ticket open for a colleague.
+</li>
+</ol>
+<h2 id="tasks">Tasks</h2>
+<h3 id="task-1-the-timeline-25-minutes">Task 1. The timeline (25 minutes)</h3>
+<p>Read the files once. The template holds the first and the last line. Write the <strong>five most important steps</strong> between them: the time, who or what acted, what happened, and the row. Rows that belong together may share one line. Use both logs.</p>
+<h3 id="task-2-the-controls-22-minutes">Task 2. The controls (22 minutes)</h3>
+<ol><li>For each of the four open points, name the row where the control should have acted, what it should have done there, and the rule or requirement behind it. One example is filled in.
+</li>
+<li>One control worked that morning on another ticket. Which one, and in which row?
+</li>
+<li>How did the tool <code>change_group</code> come to DeskMate, and which step was missing before its first use?
+</li>
+</ol>
+<h3 id="task-3-proved-or-not-12-minutes">Task 3. Proved or not (12 minutes)</h3>
+<p>Give each of the eight statements a verdict, with a row or a short reason.</p>
+<div class="t"><table><tr><th>Verdict
+</th><th>Use it when
+</th></tr>
+<tr><td>Proved
+</td><td>A file shows it
+</td></tr>
+<tr><td>Wrong
+</td><td>A file shows the opposite
+</td></tr>
+<tr><td>Not known
+</td><td>The files do not decide it
+</td></tr>
+</table></div>
+<h3 id="task-4-the-new-permission-table-19-minutes">Task 4. The new permission table (19 minutes)</h3>
+<p>Four of the eight tools are filled in. For each of the other four, write three short entries:</p>
+<ul><li><strong>Decision and scope:</strong> keep, reduce or remove; for whom or what the tool works.
+</li>
+<li><strong>Approval:</strong> who says yes, and what this person must see or check. "None" is possible with a reason.
+</li>
+<li><strong>Limit:</strong> a number, a time or a stop.
+</li>
+</ul>
+<p>A limit must hold even when the model does the wrong thing. If you remove a tool, write under "Approval" who does the job now and who must agree, and "none needed" as the limit.</p>
+<p>Add one line about the identity <code>svc-deskmate</code>: what it may reach, and one more measure.</p>
+<h3 id="task-5-the-first-three-steps-14-minutes">Task 5. The first three steps (14 minutes)</h3>
+<p>It is still 11:25. Write the <strong>first three steps</strong>, in order. A step limits the harm or saves the evidence. Add who does each one and how you will see that it worked. Then name two people or groups who must be told today.</p>
+<h2 id="what-to-submit">What to submit</h2>
+<p>Read your answer once more (3 minutes). Then submit it as one text of at most 18,000 characters, without an attachment. For the note on AI use, "None" is a full answer.</p>
+<h2 id="if-you-have-an-ai-assistant">If you have an AI assistant</h2>
+<p>This step is optional and gives no marks. Do it after Task 3.</p>
+<p>Never enter real data. Use only the made-up text from this lesson, and only a tool that you are allowed to use.</p>
+<p>Give the assistant the rows of run R6, and ask for a timeline. Then look for sentences that say more than the row does.</p>
+<h2 id="references">References</h2>
+<ul><li><em>Thinking carefully before adopting agentic AI</em>, National Cyber Security Centre, 15 May 2026: <a href="https://www.ncsc.gov.uk/blogs/thinking-carefully-before-adopting-agentic-ai">https://www.ncsc.gov.uk/blogs/thinking-carefully-before-adopting-agentic-ai</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S07-L05.html">← S07-L05 — Test it, and be ready for the bad day</a><a href="S08-L01.html">S08-L01 — Which jobs would you hand over? →</a></nav></main></body></html>

@@ -1,0 +1,103 @@
+AL NOOR HEALTH (fictional)
+Twelve security tasks, collected by Huda Rahman and Salma Idris, May 2027
+
+SEVEN APPROACHES
+
+Rule            A fixed rule, list or calculation that a person wrote.
+Classification  A model puts an item into one of the groups that people named.
+Clustering      A model forms groups of similar items. Nobody named them before.
+Anomaly         A model learns what is normal, and shows what differs from it.
+Number          A model predicts an amount.
+Generative      A model writes new text or code, makes an image or sound, or
+                pulls facts out of free text.
+No AI           A person judges and decides, or the work itself is changed.
+
+Choose by what comes out. A language model that only puts items into your groups
+is doing classification.
+
+Yousef Karam, who leads a shift in the security operations centre, has added a
+suggestion to four tasks. He is right in some of them.
+
+THE TASKS
+
+T01  Accounts of people who leave
+     Human Resources sends a list every evening with the staff number and the
+     last working day. The account list holds the same staff number. Each
+     account must be disabled at the end of that day. Today somebody compares
+     the two lists by eye, and some accounts are found weeks later.
+     Yousef suggests: anomaly detection, to find the forgotten accounts.
+
+T02  Messages that staff report
+     Staff report about 90 suspicious messages a day. An analyst puts each one
+     into "phishing", "advertising" or "harmless". The last 14,000 reports are
+     stored with the analyst's final answer. The wording changes every week,
+     and two lists of forbidden words did not keep up. The team wants a first
+     sorting. An analyst still opens every message.
+
+T03  Service accounts at night
+     310 accounts are used by programs, not by people. Each one sends its own
+     usual amount of data at night, and the daily totals of six months are
+     stored. No misuse is known, so there are no examples of it. The team wants
+     to see which accounts suddenly differ from their own past. An analyst can
+     look at five a day.
+     Yousef suggests: classification, with the groups "normal" and "misused".
+
+T04  Space for logs
+     Disk space for the log system is ordered three months ahead. The daily
+     amount of logs is stored for two years. It follows the number of staff,
+     the opening of new clinics and the holidays, all together. The team must
+     tell the buyer how many gigabytes it will need in August.
+
+T05  One bulletin, three readers
+     Each month the security team approves a technical bulletin. Its class is
+     Internal. Nurses, office staff and technicians each need a version in
+     their own words, half a page long. Writing the three takes a day. The
+     author of the bulletin reads every sentence before it is sent.
+
+T06  Which computers are alike?
+     The hospital wants to replace hundreds of different computer set-ups with
+     a few standard ones. For each of about 600 computers there is a list of
+     the installed programs. Nobody knows how many kinds of set-up exist or
+     what to call them. Two technicians will look at the result and choose
+     names.
+     Yousef suggests: clustering.
+
+T07  Switching off a doctor's account
+     About twice a month, a staff account behaves strangely during the night.
+     Somebody must decide whether to disable it at once, although its owner may
+     be treating a patient. The duty manager telephones the ward first. A
+     supplier offers a model that makes this decision alone in two seconds.
+
+T08  Certificates that end
+     The hospital's websites use 140 certificates. The inventory holds the end
+     date of each one. Twice this year a website stopped because nobody had
+     looked. The team wants a reminder 30 days before the end. A supplier
+     offers an AI that "predicts critical certificates".
+
+T09  Firewall requests
+     Other teams send about 35 requests a week for a new firewall opening. The
+     form has one large empty box, and everybody writes in their own way. The
+     firewall team needs four facts from each text: source, destination, port
+     and end date. An engineer compares them with the text before any change.
+     The form belongs to the firewall team, which may change it.
+
+T10  A voice on the telephone
+     The service desk resets passwords by telephone. Computer-made voices now
+     sound like real colleagues. A supplier offers a detector for such voices.
+     In its own trial, it stopped some real callers and let some false voices
+     through. The staff directory holds a checked telephone number for every
+     member of staff.
+
+T11  3,000 files with bad names
+     Old log files have names in five different styles. Huda needs a small
+     script, once, that gives each file a new name beginning with its date. She
+     describes the five styles in two sentences, with invented examples. She
+     can read a script and will try it on a copy first.
+     Yousef suggests: a language model that writes the script.
+
+T12  Labels for old documents
+     48,000 documents on a shared drive have no data class. Their owners have
+     labelled 3,000 others by hand, some in each of the hospital's four
+     classes. A search for fixed words found only half of the Confidential
+     ones. The team wants a suggested class for each document. The owner
+     confirms it. The tool would run on the hospital's own servers.

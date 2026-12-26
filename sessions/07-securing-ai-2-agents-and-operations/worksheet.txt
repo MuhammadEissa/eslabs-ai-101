@@ -1,0 +1,52 @@
+Lab 07 deliverable: incident INC-ANH-2027-058, DeskMate
+
+Work in this template. Short lines are enough. Use only the fictional hospital. One text answer of at most 18,000 characters, no attachment.
+
+PART 1. THE TIMELINE (time | who or what acted | what happened | row)
+First: 09:38:10 | DeskMate | reads ticket SD-4471, an e-mail from outside | A24
+1
+2
+3
+4
+5
+Last: 11:16 | Samar Tawfiq | phones the SOC | s07-tickets.txt, part 3
+
+PART 2. THE CONTROLS (row | what should have happened there | rule or requirement)
+Example, who is asking: A24 | The sender has no hospital account, so DeskMate only reads this ticket, and a colleague takes over | SR-1, SR-4; the pilot note (staff who have signed in)
+a. The check of the tool request by the application:
+b. The approval by a person:
+c. The check of a message before it leaves:
+d. One alarm that should have reached a person at once (choose one row):
+The control that worked (which one, row):
+How change_group came to DeskMate, and the missing step (file or requirement):
+
+PART 3. PROVED, WRONG OR NOT KNOWN (verdict | row or reason)
+S1 The change to the group hr-records was made with DeskMate's account.
+S2 The sender of SD-4471 wanted to steal staff files.
+S3 The files show that the owner of the folder had agreed.
+S4 A guest account has opened files with staff data.
+S5 The guests have copied the files.
+S6 It was the only group that DeskMate changed that morning.
+S7 Dalia Khalil read the ticket before the approval.
+S8 At 11:20 the guests still have access.
+
+PART 4. THE NEW PERMISSION TABLE (decision and scope | approval | limit)
+read_ticket | keep; every ticket; if the sender has not signed in, only read it and leave it open for a colleague | none: a question before every ticket would tire the colleagues | 60 tickets an hour, then stop and call a colleague
+search_articles | keep; approved articles only | none: Internal text for staff | 5 searches for a ticket
+unlock_account | keep; only the account of the signed-in requester, compared by the application | the requester, who sees the account name | 3 a day for each account
+reset_sign_in |
+find_group | reduce; only name, owner and class, for a signed-in requester; no list of members | none: a colleague needs the owner for J3 | 3 searches for a ticket
+change_group |
+send_message |
+close_ticket |
+Identity svc-deskmate (what it may reach, and one more measure):
+
+PART 5. THE FIRST THREE STEPS (action | who | how you will see that it worked)
+1
+2
+3
+To be told today, with a reason:
+-
+-
+
+PART 6. NOTE ON AI USE (tool, for what, what you checked or changed; or "None")

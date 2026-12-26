@@ -1,0 +1,227 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S03-L05 — When the answer becomes an action | AI 101</title><meta name="description" content="Session 03: How LLMs work"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/03-how-llms-work/S03-L05-when-the-answer-becomes-an-action.md">View on GitHub</a></div></div><main><p class="ses">Session 03: How LLMs work</p><h1>S03-L05 — When the answer becomes an action</h1><h2 id="overview">Overview</h2>
+<p>So far, the assistant has only written text. Now it is connected to a calendar, a ticket system or a form, and it can do something. This lesson shows who really carries out the action, what makes a system an agent, and which questions to ask before you call something "smart".</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S03-O5</strong> Explain tools and agents
+</li>
+</ul>
+<h2 id="1-i-have-opened-a-repair-job">1. "I have opened a repair job"</h2>
+<p>A customer writes to the chat of Falaj Water, our fictional water company:</p>
+<blockquote><p>There is water coming out of the street in front of 12 Garden Road.</p>
+</blockquote>
+<p>The assistant answers: "Thank you. I have opened a repair job, and a team will come today between 14:00 and 16:00."</p>
+<p><strong>Before you read on:</strong> Lesson S03-L01 says that a model produces text. How can a text open a repair job? Write down two possible explanations for this answer.</p>
+<p>The first explanation is the good one. There is a program around the model that can open jobs, and it did. The second one is worrying. Nothing was opened at all. "I have opened a repair job" is simply a likely sentence at this place in such a conversation. From the chat window, you cannot see the difference. The proof is in the job system: is there a job for 12 Garden Road?</p>
+<p>This lesson is about the first explanation. Keep the second one in mind.</p>
+<h2 id="2-a-tool-the-model-asks-the-application-does">2. A tool: the model asks, the application does</h2>
+<p>A <strong>tool</strong> is a function that the application runs when the model asks for it. Examples are "look up this address", "read the calendar", "calculate" or "open a job". The makers also call this "function calling". In everyday speech, "AI tool" means the whole assistant. In this lesson, a tool is one function that the assistant can ask for.</p>
+<p>The developers describe each tool to the model in words. The description stands in the context, like everything else:</p>
+<pre><code>Tool:  find_jobs     Finds open repair jobs. Needs: street, house number.
+Tool:  open_job      Opens a repair job. Needs: street, house number, problem.</code></pre>
+<p>Here is what really happened in Garden Road, step by step:</p>
+<div class="t"><table><tr><th>Step
+</th><th>Who
+</th><th>What
+</th></tr>
+<tr><td>1
+</td><td>Customer
+</td><td>"There is water coming out of the street in front of 12 Garden Road."
+</td></tr>
+<tr><td>2
+</td><td>Application
+</td><td>Sends the model the instructions, the two descriptions and the message
+</td></tr>
+<tr><td>3
+</td><td>Model
+</td><td>Writes a request: <code>find_jobs</code>, Garden Road, 12
+</td></tr>
+<tr><td>4
+</td><td>Application
+</td><td>Runs the search in the job system, and puts the result into the context: "no open job"
+</td></tr>
+<tr><td>5
+</td><td>Model
+</td><td>Writes a second request: <code>open_job</code>, Garden Road, 12, "water on the street"
+</td></tr>
+<tr><td>6
+</td><td>Application
+</td><td>Opens job 8841, and puts the result into the context: "job 8841, today 14:00 to 16:00"
+</td></tr>
+<tr><td>7
+</td><td>Model
+</td><td>Writes the answer for the customer
+</td></tr>
+</table></div>
+<p>Look at the column "Who". The model wrote three pieces of text. The two actions were carried out by the application, which is a normal program. The model cannot reach the job system. It can only write a request in a form that the application recognises.</p>
+<p>Three things follow.</p>
+<p><strong>The application decides what is possible.</strong> If there is no tool <code>cancel_job</code>, no sentence in the world cancels a job. If there is one, the application can still refuse a request. This is good news, because the limits can be set in a normal program.</p>
+<p><strong>The result comes back as context.</strong> The job number in the last answer rests on step 6. It is as good as the result of the tool. With a tool for the current time or for a calculation, the assistant no longer has to produce such things from patterns alone.</p>
+<p><strong>The choice of the tool is generated, too.</strong> The model can ask for the wrong tool, or for the right tool with a wrong house number. It can also ask for no tool and write an answer anyway. A tool repairs many weaknesses of a language model. It does not repair this one.</p>
+<h3 id="is-retrieval-a-tool">Is retrieval a tool?</h3>
+<p>It can be. In Lesson S03-L04, the program searched for <em>every</em> question, before the model wrote anything. The model did not ask for it. In other systems the search is one of the tools, and the model asks for it when a search seems to be the next step. Both exist. If you want to know which one you have, ask: "Who starts the search?"</p>
+<h2 id="3-from-one-step-to-a-chain">3. From one step to a chain</h2>
+<p>A single tool request is easy to follow. Now think of a job with many steps: compare ten complaints, find the streets, look at the job list, write a summary for the engineers. Who decides about the order of the steps? There are two ways to build this.</p>
+<p><strong>A workflow.</strong> The developers write down the steps: first this, then that, and at this point the model writes a text. The order is fixed in the program. A <strong>workflow</strong> in this sense is a chain of steps that people have laid down in advance, in which a model does some of the steps.</p>
+<p><strong>An agent.</strong> The developers give a goal and some tools. The model chooses the next step, sees the result, chooses again, and continues until the goal is reached or a limit stops it. An <strong>agent</strong> is a system in which a model chooses its own next steps and uses tools, in a loop, to reach a goal.</p>
+<div class="t"><table><tr><th>
+</th><th>Workflow
+</th><th>Agent
+</th></tr>
+<tr><td>Who sets the order of the steps
+</td><td>people, in advance
+</td><td>the model, while it runs
+</td></tr>
+<tr><td>Same task on two days
+</td><td>the same steps
+</td><td>the steps can differ
+</td></tr>
+<tr><td>Good for
+</td><td>jobs that you can describe step by step
+</td><td>jobs in which the next step depends on what is found
+</td></tr>
+<tr><td>Easy to test
+</td><td>rather yes
+</td><td>harder
+</td></tr>
+<tr><td>When something surprising happens
+</td><td>it stops or takes the planned way
+</td><td>it may find a way, but it may be a wrong one
+</td></tr>
+</table></div>
+<p>The word "agent" is used in many ways in advertising. Some sellers use it for every chat window. One maker of models advises to look for the simplest solution, and to add such complexity only when it is needed. So do not ask whether something "is an agent". Ask <strong>who chooses the next step, and what the system can do without a person.</strong></p>
+<p><strong>Before you read on:</strong> decide for each one: chat only, a tool, a workflow or an agent? (a) Every night, a program sends the new customer messages to a model, which gives each one a category. Another program sorts them into folders. (b) An assistant answers questions about water quality from what it has learned in training. (c) A system gets the goal "find out why the pressure falls in the north", reads sensor data, chooses the next measurement itself, and goes on until it has a report.</p>
+<p>(a) is a workflow: the steps are fixed, and the model does one of them. (b) is chat only. (c) is an agent, because the model chooses the next step from what it has found.</p>
+<h2 id="4-an-agent-at-work-line-by-line">4. An agent at work, line by line</h2>
+<p>This is the record of case (c), made shorter. "Model" lines are text from the model. "Tool" lines come from the application.</p>
+<pre><code>GOAL   Find out why the water pressure falls in the north. Write a report. You may
+       read sensors and jobs. At most 10 steps.
+
+1  Model  I will look at the pressure of the last seven days.   -&gt; read_sensor N1
+   Tool   N1: normal until Tuesday 02:00, then 30 per cent lower
+2  Model  Something changed on Tuesday. I will look at the jobs. -&gt; find_jobs north
+   Tool   Job 8790, Monday: "valve 14 replaced". Job 8802, Wednesday: "paint fence"
+3  Model  The valve may be partly closed. I will compare the sensor behind it.
+                                                                -&gt; read_sensor N4
+   Tool   N4: no data since Monday 18:00
+4  Model  Report: The pressure has been 30 per cent lower since Tuesday 02:00.
+          Cause: valve 14 was not fully opened after the work on Monday.</code></pre>
+<p><strong>Before you read on:</strong> steps 1 to 3 look sensible. What is wrong with the report? Look at what the tools really returned.</p>
+<p>The first sentence of the report rests on step 1. The second one does not rest on anything that was measured. In step 3 the model wrote that the valve <em>may</em> be partly closed. The sensor that could have shown it had no data. One line later, "may" has become "was". The engineers should look at the valve, but nobody has shown that it is the cause.</p>
+<p>The report has the same problem as the three names in Lesson S03-L03: a missing fact was filled with a likely one. In a chain, one more thing is added: <strong>an early error travels.</strong> Each step rests on the ones before it. If step 1 had read the wrong sensor, the other three would have been built on it, and the report would look just as tidy.</p>
+<p>The record also shows the good side. Because every request and every result was written down, you could find the weak place in one minute. An agent without such a record would have given you only the report.</p>
+<h2 id="5-five-questions-before-you-connect-anything">5. Five questions before you connect anything</h2>
+<p>When someone proposes a tool or an agent, these five questions tell you what kind of thing it is.</p>
+<ol><li><strong>What can it read?</strong> Which documents, systems and messages come into the context?
+</li>
+<li><strong>What can it change?</strong> Reading a calendar and deleting an entry are very different.
+</li>
+<li><strong>Who chooses the next step?</strong> A program with a fixed order, or the model?
+</li>
+<li><strong>Where does a person come in?</strong> Before an action, after it, or never?
+</li>
+<li><strong>What is written down?</strong> Can you see each request, each result and who approved it?
+</li>
+</ol>
+<p>The answers let you put a system on a simple scale:</p>
+<div class="t"><table><tr><th>Level
+</th><th>It can
+</th><th>If the text is wrong, then …
+</th></tr>
+<tr><td>Writes
+</td><td>produce text for a person
+</td><td>somebody may believe it
+</td></tr>
+<tr><td>Reads
+</td><td>fetch facts and use them
+</td><td>the same, with a source that can be opened
+</td></tr>
+<tr><td>Prepares
+</td><td>fill in an action that a person confirms
+</td><td>the person can stop it, if they look
+</td></tr>
+<tr><td>Acts
+</td><td>carry out an action itself
+</td><td>it has already happened
+</td></tr>
+</table></div>
+<p>With every level, a wrong text costs more. In the first row you correct a sentence. In the last row a team is on its way to the wrong street. That is why the choice of the level is a decision for people, and why more is not automatically better.</p>
+<p>How to protect such a system is a subject of its own. Which rights should an agent have? Where must a person approve? What if somebody tries to steer it? Sessions 6 and 7 answer these questions. For today it is enough that you can describe the system exactly.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>The head of operations at Falaj Water has seen a presentation: "Our agent handles leaks from the first message to the repair." Maha and Karim must say by Thursday which kind of system the company needs for messages about leaks. About 20 come in on a normal day, and up to 300 after a storm.</p>
+<h3 id="input">Input</h3>
+<p>They look at one week of leak messages, 140 in total, without names or telephone numbers, and write down what the support staff did with each one. They do the counting by hand, without an assistant.</p>
+<h3 id="answer">Answer</h3>
+<p>In 131 of the 140 cases the steps were the same: read the message, find the address, look for an open job at this address, open a job if there is none, answer the customer. In the other 9, something unusual happened. The address was missing, two streets had the same name, or the "leak" was a fire hydrant that was being tested.</p>
+<h3 id="check">Check</h3>
+<p>They go through the five questions for the system in the presentation.</p>
+<div class="t"><table><tr><th>Question
+</th><th>The offered agent
+</th><th>What the company needs
+</th></tr>
+<tr><td>What can it read?
+</td><td>messages, jobs, all customer data
+</td><td>messages and jobs
+</td></tr>
+<tr><td>What can it change?
+</td><td>open, move and close jobs
+</td><td>open jobs
+</td></tr>
+<tr><td>Who chooses the next step?
+</td><td>the model
+</td><td>the order is known: a program
+</td></tr>
+<tr><td>Where does a person come in?
+</td><td>"not necessary"
+</td><td>for the unusual cases, and to confirm each job
+</td></tr>
+<tr><td>What is written down?
+</td><td>"a summary"
+</td><td>each request and each result
+</td></tr>
+</table></div>
+<p>The steps are known in advance, and nearly all messages follow them. Nothing in the week shows that a model must choose the order. The model is useful at two places: it finds the address in a free text, and it drafts the answer.</p>
+<h3 id="decision">Decision</h3>
+<p>They recommend a workflow with two model steps. The program looks for the address in the official street list. If the address is not there or not clear, the message goes to a person. The job is opened only after a colleague from support has confirmed it. After three months they will look at the figures again. The head of operations decides. Karim files the table of the 140 messages with the recommendation, so that the next person can see on what it rests.</p>
+<p>"Agent" would have sounded more modern in the annual report. The workflow can be tested with the 140 messages before the first customer sees it.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>An assistant writes: "I have changed your appointment." How do you find out whether it is true, and why is the sentence not enough?
+</li>
+</ol>
+<p>Answer: Look in the appointment system, or in the record of the tool requests. The sentence is generated text. It can appear although no tool ran, or although the request was refused.</p>
+<ol start="2"><li>A security team gives its assistant a tool that counts the failed sign-ins of an account. Which weakness does this reduce, and which one stays?
+</li>
+</ol>
+<p>Answer: The number no longer has to be produced from patterns, because the tool counts in the real log. But the model still writes the request. It can ask for the wrong day, or write a number without asking the tool at all. So look at the request and the result in the record.</p>
+<ol start="3"><li>A program sends each new invoice to a model, which reads the amount. The program then writes the amount into a table. A seller calls this an agent. Do you agree?
+</li>
+</ol>
+<p>Answer: No. The order of the steps is fixed, and the model does one of them. It is a workflow. In an agent, the model would choose the next step itself.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Agent</strong> — A system in which a model chooses its own next steps and uses tools, in a loop, to reach a goal.
+</li>
+<li><strong>Tool</strong> — A function that the application runs when the model asks for it, for example to look something up or to change an entry. In "AI tool", the word means a whole product.
+</li>
+<li><strong>Workflow</strong> — A chain of steps that people have laid down in advance, in which a model does some of the steps.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>The model writes a request, and the application carries it out. The result comes back as context.
+</li>
+<li>"I have done it" is a sentence. The record of the tool or the business system shows what was done.
+</li>
+<li>In a workflow, people fix the order. In an agent, the model chooses the next step.
+</li>
+<li>In a chain, an early error travels, and a "may" can turn into a "was".
+</li>
+<li><strong>At work this week:</strong> take one product that is called "smart" or "agent", and answer the five questions for it. Write "not known" where you cannot find an answer.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Tool use</em>, Anthropic: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview</a>
+</li>
+<li><em>Function calling</em>, OpenAI: <a href="https://developers.openai.com/api/docs/guides/function-calling">https://developers.openai.com/api/docs/guides/function-calling</a>
+</li>
+<li><em>Building effective agents</em>, Anthropic, December 2024: <a href="https://www.anthropic.com/research/building-effective-agents">https://www.anthropic.com/research/building-effective-agents</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S03-L04.html">← S03-L04 — An open book, and what can still go wrong</a><a href="S03-lab.html">Lab 03 — Ten recorded answers and their problems →</a></nav></main></body></html>

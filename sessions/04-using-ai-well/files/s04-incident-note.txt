@@ -1,0 +1,44 @@
+INCIDENT NOTE, RAW                                   Data class: Confidential
+
+Incident:    INC-ANH-2027-041
+Subject:     phishing message, one stolen staff sign-in
+Written by:  Yousef Karam, SOC shift lead, Tuesday 6 April 2027, 22:15
+Severity:    not rated yet; the day shift lead rates it on Wednesday
+Times:       6 April 2027, Gulf Standard Time, unless a line says otherwise
+
+N1   16:42  The mail gateway delivered a message, "Updated shift roster", to
+            14 staff accounts. Sender: roster@staff-rota.example.net, from
+            198.51.100.252. The link opens a copy of our sign-in page on
+            staff-rota.example.net.
+N2   17:05  Nadine Odeh in Finance (n.odeh@anh.example.org) opened the link on
+            anh-wks-auh-241, 10.16.7.43, and typed her password.
+N3   17:12  Sign-in to n.odeh@anh.example.org from 203.0.113.214. MFA was on.
+            Nadine approved the prompt on her phone, because she thought
+            that it belonged to the roster page.
+N4   17:16  New mail rule in the n.odeh mailbox, made from 203.0.113.214:
+            messages with the word "invoice" go to the Archive folder.
+N5   17:48  Nadine phoned the service desk. The ticket says: "User gave
+            password Jasmine-Kettle-58, please reset."
+N6   18:04  n.odeh disabled and all its sessions ended. Approved by the duty
+            manager.
+N7   18:20  Mail rule deleted. 203.0.113.214 and staff-rota.example.net
+            blocked.
+N8   18:45  Two more people opened the link: s.hadid@anh.example.org and
+            k.najjar@anh.example.org. Both say that they typed nothing.
+            Sign-in log read up to 22:00: nothing from 203.0.113.214 on
+            either account.
+N9   19:10  Message removed from 13 of the 14 mailboxes. It failed for
+            r.barakat@anh.example.org. We will try again.
+N10  19:30  Quick scan of anh-wks-auh-241: nothing found. The full scan has
+            not run. The computer stays off the network until it has.
+N11         Patient records: n.odeh has no access to that system, and its log
+            shows no attempt. As far as the evidence shows, no patient record
+            was opened.
+N12         NOT CONFIRMED: whether the attacker copied or forwarded any mail.
+            The mailbox audit log is late. It should be here at 08:00 on
+            Wednesday 7 April.
+N13         OPEN QUESTION: did mail go from this mailbox to a supplier between
+            17:12 and 18:04? Finance can tell us from 08:30 on Wednesday.
+N14         NEXT: read the mailbox audit log, ask Finance, remove the last
+            message, run the full scan. n.odeh stays disabled until the first
+            two are done. Then the duty manager decides.

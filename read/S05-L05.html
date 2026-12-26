@@ -1,0 +1,255 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S05-L05 — Read what the supplier really promises | AI 101</title><meta name="description" content="Session 05: AI governance"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/05-ai-governance/S05-L05-read-what-the-supplier-really-promises.md">View on GitHub</a></div></div><main><p class="ses">Session 05: AI governance</p><h1>S05-L05 — Read what the supplier really promises</h1><h2 id="overview">Overview</h2>
+<p>The brochure says "enterprise-grade security". The contract says something else, in smaller letters. With most AI tools, a supplier runs the model, stores the data and can change the product without asking you. This lesson shows what to ask, which contract terms matter, and how to answer when one of them does not fit.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S05-O5</strong> Assess an AI supplier and its contract terms
+</li>
+</ul>
+<h2 id="1-three-sentences-from-one-supplier">1. Three sentences from one supplier</h2>
+<p>Sadeem Couriers is a fictional delivery company with 700 staff. It gets 900 e-mails from customers a day. The supplier Tidewell, also fictional, offers a tool that reads each e-mail, puts it into a group such as "late parcel" or "damaged", and drafts an answer. In May 2027 Sadeem has three texts from Tidewell on the desk:</p>
+<blockquote><p><strong>The brochure:</strong> "Your data is always yours. Enterprise-grade security, trusted by leading brands."</p>
+</blockquote>
+<blockquote><p><strong>The answer to a question by e-mail:</strong> "We take privacy very seriously, and we do not share your data with anybody."</p>
+</blockquote>
+<blockquote><p><strong>The contract, section 11:</strong> "Tidewell may use Customer Content in de-identified form to improve its products, and may engage other companies to provide the service."</p>
+</blockquote>
+<p>"De-identified" means that names and similar details have been taken out.</p>
+<p><strong>Before you read on:</strong> underline the words in each text that leave a door open for the supplier.</p>
+<p>"Always yours" is a door: your data can be yours while Tidewell also uses it. "Share" and "anybody" are doors too. In the contract, "may" stands twice.</p>
+<p>Tidewell need not have lied: the contract says "may", and Tidewell may not count its server companies as "anybody". But the e-mail and the contract do not fit together, and only one of them will carry your signature. The signed contract is the text to start from. Your legal team can say what else counts.</p>
+<p>So there are two pieces of work. Find out what the supplier <strong>does,</strong> with precise questions. Then make sure that the contract <strong>says</strong> it.</p>
+<h2 id="2-what-is-special-about-an-ai-supplier">2. What is special about an AI supplier</h2>
+<p>Your organisation may already check suppliers. The course <a href="https://eslabs.academy/courses/grc-101">GRC 101</a> covers the general method in Session 8: how to sort suppliers by importance and how to examine them. Keep that method. For AI, five points come on top.</p>
+<ol><li><strong>Your data can become material.</strong> What you type may be used to improve a model. After that, it can hardly be taken out again.
+</li>
+<li><strong>There is often a chain.</strong> The company that sells the tool may rent the model from a second company, which runs on the servers of a third. A company behind your supplier that also handles your data is called a <strong>sub-supplier</strong>.
+</li>
+<li><strong>The product changes without a delivery.</strong> The supplier exchanges the model on a Tuesday, and your well-tested use gives different answers on Wednesday.
+</li>
+<li><strong>Nobody can promise that the output is right.</strong> A serious supplier says this openly. The question is what they do about it, and what is left for you.
+</li>
+<li><strong>Leaving can be hard.</strong> After two years, your examples, settings and history are inside the tool.
+</li>
+</ol>
+<p>NIST's profile for generative AI gives similar advice about suppliers. It mentions, for example, unauthorised data collection by suppliers ("secondary data use"), notice of serious incidents, and changes of the system over time.</p>
+<h2 id="3-ask-so-that-the-answer-can-be-checked">3. Ask so that the answer can be checked</h2>
+<p>"Is your product secure?" is easy to answer with yes. Ask for a fact, a number, a place or a document.</p>
+<div class="t"><table><tr><th>Weak question
+</th><th>Better question
+</th><th>What a good answer holds
+</th></tr>
+<tr><td>Is our data safe?
+</td><td>Which of our data do you store, where, and for how long?
+</td><td>Kinds of data, countries, days
+</td></tr>
+<tr><td>Do you share data?
+</td><td>Which other companies receive any part of it, and what for?
+</td><td>A list with names
+</td></tr>
+<tr><td>Do you use our data for training?
+</td><td>Do you use our input, our output, or anything made from them, to train or improve anything?
+</td><td>"No", with the section of the contract
+</td></tr>
+<tr><td>Is the AI accurate?
+</td><td>How did you test it, on which kind of text, and where was it weak?
+</td><td>A test that resembles your use, with weak points
+</td></tr>
+<tr><td>Is it fair?
+</td><td>For which groups did you compare results?
+</td><td>Groups and numbers, or an honest "not tested"
+</td></tr>
+<tr><td>What about updates?
+</td><td>How do we learn about a new model or a new function, and can we wait?
+</td><td>A notice period, and a switch
+</td></tr>
+<tr><td>Are you certified?
+</td><td>For which standard, which scope, until when?
+</td><td>The certificate itself
+</td></tr>
+</table></div>
+<p>Look at the third row. The weak form lets the supplier say "no" while "only" statistics or anonymised texts are used. The better form closes this gap.</p>
+<p>Give each answer a verdict, as you did with claims in Session 4:</p>
+<ul><li><strong>Shown:</strong> there is a document, a contract section or a test that you have opened.
+</li>
+<li><strong>Said:</strong> somebody wrote it in an e-mail or a questionnaire.
+</li>
+<li><strong>Open:</strong> no answer, or an answer to another question.
+</li>
+</ul>
+<p>A "said" can be enough for the colour of the screen. For data, incidents and deletion you want "shown". An open point is not proof of a bad supplier. Small companies often answer slowly and honestly, and large ones quickly and vaguely. Keep an open point on the list until you have an answer.</p>
+<h2 id="4-the-terms-that-matter">4. The terms that matter</h2>
+<p>Sadeem's security team wants a second tool, which sorts the suspicious e-mails that staff report. Three clauses from the offer:</p>
+<blockquote><p><strong>A.</strong> "We may replace the model at any time in order to offer the best quality."</p>
+<p><strong>B.</strong> "If the service stops for more than four hours on a working day, we telephone the customer's contact. The customer gets the cause in writing within five days."</p>
+<p><strong>C.</strong> "Reported e-mails are made anonymous before we use them for research."</p>
+</blockquote>
+<p><strong>Before you read on:</strong> one clause is good, and two are not. Find the good one, and say what is wrong with the others.</p>
+<p>B is the good one. A supplier that writes about its own failures may make a reader nervous. But the clause says when it starts, who does what, and by which day. You can hold the supplier to it. Whether four hours are short enough is a question for the analysts who read the reports.</p>
+<p>A allows a change overnight. Your tests of last month then say nothing about today. Ask for notice, and for the right to test the new model first.</p>
+<p>C uses your data for a purpose of the supplier. "Anonymous" sounds like protection. But you know from Session 4 how a rare detail can point to one person. An e-mail to "the only night driver in Al Ain" names nobody, and every colleague knows who it is. The people who wrote these e-mails also never heard of the research.</p>
+<p>These were three of eight subjects. If a contract is silent on one of them, that is a finding. The table is there to look things up. You do not need to learn it.</p>
+<div class="t"><table><tr><th>Subject
+</th><th>The question to the text
+</th><th>Weak wording
+</th><th>Useful wording
+</th></tr>
+<tr><td><strong>Use of our data</strong>
+</td><td>May they use it for anything except our service?
+</td><td>"may use content to improve our products"
+</td><td>"uses content only to provide the service"
+</td></tr>
+<tr><td><strong>Place and access</strong>
+</td><td>Where is it stored, and who can open it from where?
+</td><td>"in secure data centres worldwide"
+</td><td>names the countries, and says who may open it and when
+</td></tr>
+<tr><td><strong>Sub-suppliers</strong>
+</td><td>Who else handles it?
+</td><td>"may engage partners"
+</td><td>a list, and notice before a change
+</td></tr>
+<tr><td><strong>Incidents</strong>
+</td><td>When do they tell us?
+</td><td>"without unreasonable delay"
+</td><td>a number of hours after they learn of it
+</td></tr>
+<tr><td><strong>Changes</strong>
+</td><td>What happens with a new model or function?
+</td><td>"we constantly improve"
+</td><td>notice in days, and new functions stay off at first
+</td></tr>
+<tr><td><strong>Quality</strong>
+</td><td>What do they promise, and what must we check?
+</td><td>"industry-leading accuracy"
+</td><td>says what the tool can get wrong
+</td></tr>
+<tr><td><strong>Proof</strong>
+</td><td>How can we see that this is true?
+</td><td>"documents on request, if possible"
+</td><td>a yearly report, or the right to ask questions and get answers
+</td></tr>
+<tr><td><strong>The end</strong>
+</td><td>How do we get our data out, and what happens to every copy?
+</td><td>"in accordance with our policies"
+</td><td>a format, a number of days, and a written confirmation
+</td></tr>
+</table></div>
+<p>Three kinds of words need a second look:</p>
+<ul><li><strong>Open words:</strong> "reasonable", "where possible", "suitable". Each of them moves the decision to the supplier.
+</li>
+<li><strong>A promise about today.</strong> "We do not currently sell customer data" says nothing about next month. A term should hold until the end of the contract.
+</li>
+<li><strong>A link.</strong> "See our current policies at …" means that the page can change after your signature. Ask for the text of today as an attachment, or for a notice before each change.
+</li>
+</ul>
+<h2 id="5-answer-with-new-wording">5. Answer with new wording</h2>
+<p>You found a term that does not fit. What now? "We do not like section 11" gives the supplier nothing to work with. A useful answer has three parts:</p>
+<ol><li><strong>The clause,</strong> with its number.
+</li>
+<li><strong>The reason,</strong> in one sentence, with your own rule behind it.
+</li>
+<li><strong>The new wording,</strong> ready to be copied.
+</li>
+</ol>
+<p>For Sadeem it looks like this:</p>
+<pre><code>Section 11, other companies. Our policy says that we must know who handles customers'
+texts. Please replace "may engage other companies to provide the service" by:
+"The companies in annex 3 handle Customer Content. Tidewell tells the Customer 30 days
+before a company is added or changed."</code></pre>
+<p>Your legal team turns this into the final text. But you know the tool and the data, so the point must come from you.</p>
+<p>Put your points in order before you talk. Which are conditions for a signature, and which are wishes? If you send 22 changes, the supplier may accept the 18 small ones and refuse the four that matter. Two or three points with good reasons are hard to ignore.</p>
+<h3 id="when-the-supplier-says-no">When the supplier says no</h3>
+<p>"These are our standard terms for everybody." This happens often, above all with large suppliers and small customers. You still have choices:</p>
+<ul><li><strong>Another plan.</strong> The business version may have other terms than the free one. Compare the texts, because the name of a plan proves nothing.
+</li>
+<li><strong>Less data.</strong> If only masked or public text goes in, several terms lose their weight.
+</li>
+<li><strong>Another supplier,</strong> or no AI for this job.
+</li>
+<li><strong>Accept the risk,</strong> if somebody with the right to do so signs for it, knows what it means, and sets a date for a new look.
+</li>
+</ul>
+<p>What you should not do is sign, and hope that nobody ever uses the clause.</p>
+<h3 id="a-good-contract-approves-nothing">A good contract approves nothing</h3>
+<p>A contract says what the supplier must do. It does not say that your use is a good idea. A perfect contract does not turn a harmful use into a harmless one, and a use with little risk may live with a simple contract. You need both: the assessment of the use from Lesson S05-L03, and terms that fit its result.</p>
+<p>The work goes on after the signature. Put four dates into the calendar: the end of the contract with its notice period, the yearly look at the certificate and the reports, the next comparison of the list of sub-suppliers, and a small test of the output after each new model.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>On Wednesday 19 May 2027 the head of customer service at Sadeem Couriers wants to sign with Tidewell before the summer. Samir Lahoud, who looks after suppliers, has two days to say what must be settled first.</p>
+<h3 id="input">Input</h3>
+<p>Samir has the contract of 14 pages, the brochure and the e-mail from section 1, and a certificate. The use is already assessed. The risk will be medium, because a person reads each draft before it is sent. That holds only once a signed contract covers the customers' names and addresses. Samir sends no real customer e-mail to Tidewell for a test. A colleague writes 30 invented ones.</p>
+<h3 id="answer">Answer</h3>
+<p>Samir asks seven questions. Four answers from Tidewell matter most:</p>
+<pre><code>1. Sub-suppliers: "We work only with first-class partners."
+2. New models: "We inform customers 14 days before. You can stay on the old
+   model for 60 days." (contract, section 9)
+3. Incidents: "We would of course call you at once."
+4. Certificate: ISO/IEC 42001, scope "development of the Tidewell shop
+   software", valid until March 2028.</code></pre>
+<h3 id="check">Check</h3>
+<div class="t"><table><tr><th>Point
+</th><th>Evidence
+</th><th>Verdict
+</th></tr>
+<tr><td>Sub-suppliers
+</td><td>No name is given
+</td><td>Open
+</td></tr>
+<tr><td>New models
+</td><td>Section 9 says the same as the answer
+</td><td>Shown
+</td></tr>
+<tr><td>Incidents
+</td><td>The contract is silent. The promise stands only in the e-mail
+</td><td>Said
+</td></tr>
+<tr><td>Certificate
+</td><td>Samir checked it with the body that issued it. Its scope is another product of Tidewell
+</td><td>Shown, for something else
+</td></tr>
+<tr><td>Use of content
+</td><td>Section 11, "in de-identified form to improve its products"
+</td><td>Shown, and against Sadeem's rule
+</td></tr>
+</table></div>
+<p>In the test with the 30 invented e-mails, the tool put 27 into the right group. All three errors were e-mails in a mix of Arabic and English. Tidewell had said nothing about this.</p>
+<h3 id="decision">Decision</h3>
+<p>Samir recommends: do not sign yet. Three points are conditions: in section 11, no use of customers' texts for Tidewell's own products; in the same section, the companies by name; and a number of hours for incidents. The certificate is no reason to refuse, and it proves nothing for this tool, so it leaves the list of arguments. The weak result for mixed e-mails goes to the head of customer service as a condition for the use: such e-mails go directly to a person.</p>
+<p>The head of customer service owns the use, and so decides: no signature yet. Tidewell accepts both changes to section 11 on 25 May, and offers "48 hours" for incidents. Samir records the version of the contract, the open points with their answers, and a date in November for the next look.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A supplier writes: "Customer data is not used for training unless the customer has agreed. By using the service, the customer agrees." What is the problem?
+</li>
+</ol>
+<p>Answer: The second sentence takes back the first. The agreement happens through normal use, so the data can be used without a decision by anybody. Ask for wording in which use for training needs a separate written agreement beforehand.</p>
+<ol start="2"><li>A contract says: "The companies that handle customer data are listed on our website." The list on the website is complete and gives names and countries. Is the point settled?
+</li>
+</ol>
+<p>Answer: Only for today. The supplier can change the page after the signature, and nobody has to tell you. Ask for the list of today as an attachment, and for notice in days before a company is added.</p>
+<ol start="3"><li>You sent a questionnaire with 60 questions, and the supplier answered "yes" to all of them within an hour. How much do you know now?
+</li>
+</ol>
+<p>Answer: Little. Sixty times "yes" is sixty times "said". Choose the five answers that matter most for your use, and ask for the section of the contract, the document or the test behind each of them.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Contract term (clause)</strong> — One numbered rule in a contract that says what a party must do or may do.
+</li>
+<li><strong>Notice period</strong> — The time between telling the other side about a change and the day when it happens.
+</li>
+<li><strong>Sub-supplier</strong> — A company behind your supplier that also handles your data or provides a part of the service.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Find out what the supplier does, and make sure that the contract says it. A brochure does not count for either.
+</li>
+<li>Ask for facts: names, countries, days, tests. Mark each answer as shown, said or open.
+</li>
+<li>Look for eight subjects: data use, place, sub-suppliers, incidents, changes, quality, proof and the end.
+</li>
+<li>Answer a weak clause with the number, the reason and new wording.
+</li>
+<li><strong>At work this week:</strong> take one AI tool that your team already uses. Open its terms and look for the sentence about "improving" the service. Note what it allows.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</em>, NIST AI 600-1, actions GV-6.1 and GV-6.2, National Institute of Standards and Technology, July 2024: <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S05-L04.html">← S05-L04 — Who wrote it, and for whom?</a><a href="S05-lab.html">Lab 05 — An inventory, three uses and a contract →</a></nav></main></body></html>

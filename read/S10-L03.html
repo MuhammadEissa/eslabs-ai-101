@@ -1,0 +1,248 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S10-L03 — One set of controls | AI 101</title><meta name="description" content="Session 10: Adopting AI safely"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/10-adopting-ai-safely/S10-L03-one-set-of-controls.md">View on GitHub</a></div></div><main><p class="ses">Session 10: Adopting AI safely</p><h1>S10-L03 — One set of controls</h1><h2 id="overview">Overview</h2>
+<p>By now you know many controls: approvals, contract lines, permission tables, logs, checks by people. A real system needs only some of them, and they have to fit together. This lesson shows how to choose one set from three sides, how to judge each control, and how to see what the set leaves open.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S10-O3</strong> Build the control set from governance, security and operations
+</li>
+</ul>
+<h2 id="1-fourteen-wishes">1. Fourteen wishes</h2>
+<p>Before the pilot starts at Rimal Cold Stores, the fictional company from this session, Zeina Habib collects ideas. Everybody helps. After two days she has fourteen lines. Here are six of them:</p>
+<blockquote><ul><li>All staff do an AI training.
+</li>
+<li>The supplier signs that it will not train on our data.
+</li>
+<li>The prompt tells the tool to be careful.
+</li>
+<li>Multi-factor sign-in (MFA).
+</li>
+<li>Somebody checks the results.
+</li>
+<li>Everything is logged.
+</li>
+</ul>
+</blockquote>
+<p><strong>Before you read on:</strong> choose the two lines that you would trust least, and write down why.</p>
+<p>Many people choose the third and the fifth. An instruction to the model is a request, and the tool may not follow it. "Somebody" names no person, and "checks" does not say what against what. The first line deserves a doubt as well: only two people will use the tool. And "everything is logged" helps only if somebody reads it.</p>
+<p>The list is not bad. It has the usual fault: it began with controls. Nobody wrote down what they are for. So nobody can say which of them can go, or whether one is missing.</p>
+<p>A <strong>control set</strong> is the group of controls that you choose for one use, so that together they answer its main risks. "Together" is the important word. No single line has to do everything, and no risk should be left without a line by accident.</p>
+<h2 id="2-three-sides">2. Three sides</h2>
+<p>You have met the controls of this course in three places. Each side does something that the others cannot.</p>
+<div class="t"><table><tr><th>Side
+</th><th>What it does
+</th><th>Examples
+</th><th>Its weak point
+</th></tr>
+<tr><td><strong>Governance</strong>
+</td><td>Decides and agrees: who may use what, for which purpose, on which terms
+</td><td>Owner, approval with an end date, contract, policy, risk accepted in writing
+</td><td>A rule on paper does not stop an action
+</td></tr>
+<tr><td><strong>Security</strong>
+</td><td>Enforces: a program or a setting allows or refuses
+</td><td>Sign-in, small rights, fixed list of receivers, limits on number and size, logs
+</td><td>It does not know whether an allowed answer is wrong
+</td></tr>
+<tr><td><strong>Operations</strong>
+</td><td>Does the daily work: people look, decide, react
+</td><td>Check against the source, weekly count, alert with a receiver, the switch, the old way as a reserve
+</td><td>People get tired, go on holiday, and get used to things
+</td></tr>
+</table></div>
+<p>An easy way to sort a control is to ask: what would be missing if it failed? A signature or a decision: governance. A refusal by a program: security. An action by a person on a certain day: operations.</p>
+<p>Many good controls need two sides. "The tool may only mark" is a decision (governance) and a setting (security). Without the setting, the decision is only a wish. Without the decision, the next administrator may change the setting.</p>
+<p>In a large organisation, three different teams hold these sides, and somebody has to bring them to one table. That is a good job for a GRC analyst.</p>
+<h2 id="3-from-the-risk-to-the-control">3. From the risk to the control</h2>
+<p>Begin with what can go wrong. For NoticeFinch, four lines are enough. Zeina takes them from the assessment and the threat model, which you know from Session 5 and Session 6.</p>
+<div class="t"><table><tr><th>No.
+</th><th>Risk
+</th></tr>
+<tr><td>K1
+</td><td>The supplier or a thief gets the equipment list and learns which old versions Rimal runs
+</td></tr>
+<tr><td>K2
+</td><td>The tool marks an important notice "not relevant", and nobody sees it
+</td></tr>
+<tr><td>K3
+</td><td>A criminal sends a false notice in the name of a maker, with a link to a harmful "update". The tool marks it as urgent, and somebody installs it
+</td></tr>
+<tr><td>K4
+</td><td>The supplier changes the model, and the results change with it
+</td></tr>
+</table></div>
+<p>Now ask three questions of each risk. They come from daily security work and need no AI:</p>
+<ol><li><strong>What makes it less likely, or smaller?</strong>
+</li>
+<li><strong>How do we notice it?</strong>
+</li>
+<li><strong>What do we do then?</strong>
+</li>
+</ol>
+<p><strong>Before you read on:</strong> take K3, the false notice. Find one answer to each question. It is allowed to use controls that Rimal would need without any AI.</p>
+<p>Zeina's answers for K3:</p>
+<ul><li><em>Less likely, smaller:</em> The tool only receives notices from a fixed list of addresses, and the mail system checks that the mail really comes from the sender's domain. Technicians get updates only from the maker's own site, which they open themselves, and never through a link in a notice.
+</li>
+<li><em>Notice:</em> Fadi sees a notice about a product with a strange sender or a link to an unknown address, and reports it.
+</li>
+<li><em>Then:</em> Nobody installs anything. If somebody has already done so, the normal incident process begins.
+</li>
+</ul>
+<p>The strongest line here has nothing to do with the model: updates come from the maker's own site. It works even if the tool is completely fooled. This is the rule from Session 6: a control must work even when the model does the wrong thing. Look for such lines first.</p>
+<p>Here is the whole table in short form. The letters show the side, and the names show who does the work.</p>
+<div class="t"><table><tr><th>Risk
+</th><th>Less likely, smaller
+</th><th>Notice
+</th><th>Then
+</th></tr>
+<tr><td>K1 list gets out
+</td><td>Contract: no training, deletion (G). List without places and addresses (S). Own account for each user, with a second factor (S)
+</td><td>Alert for a sign-in from an unknown place (O, Zeina)
+</td><td>End accounts and open sessions, ask the supplier, tell the director (O, Zeina)
+</td></tr>
+<tr><td>K2 notice missed
+</td><td>Fadi reads first during the pilot (O, Fadi)
+</td><td>Friday count of what only one of them found (O, Fadi)
+</td><td>Stop rule (O, Fadi)
+</td></tr>
+<tr><td>K3 false notice
+</td><td>Fixed list of senders (S). Updates only from the maker's own site (O, Fadi)
+</td><td>Report button for strange notices (O, Fadi)
+</td><td>Nobody installs; incident process (O, Zeina)
+</td></tr>
+<tr><td>K4 change of model
+</td><td>Contract: notice before a change (G)
+</td><td>A set of 40 old notices is run again after each change (O, Fadi)
+</td><td>The tool stays off until the result is as before (O, Zeina)
+</td></tr>
+</table></div>
+<p>You see at once that operations carries a lot. That is normal for a small tool in a small company. But Zeina counts the names behind the O's: Fadi stands in six of ten places. If he is ill, half of the set is ill too. So Joanna learns the Friday count and the switch.</p>
+<h2 id="4-is-this-a-good-control">4. Is this a good control?</h2>
+<p>Four questions sort strong lines from decoration:</p>
+<div class="t"><table><tr><th>Question
+</th><th>Weak
+</th><th>Strong
+</th></tr>
+<tr><td><strong>Which risk does it answer?</strong>
+</td><td>"Encryption, because it is best practice"
+</td><td>"Second factor, for K1: a stolen password alone does not open the list"
+</td></tr>
+<tr><td><strong>Does it work when the model is wrong?</strong>
+</td><td>"The prompt says: never miss a notice"
+</td><td>"Fadi reads first"
+</td></tr>
+<tr><td><strong>Who does it, and can they?</strong>
+</td><td>"The team checks regularly"
+</td><td>"Joanna, on Fridays, 20 minutes"
+</td></tr>
+<tr><td><strong>How can another person see it?</strong>
+</td><td>"We are careful"
+</td><td>"The two lists of each Friday are in the folder"
+</td></tr>
+</table></div>
+<p>The third question is about the right as well as the time. A person who should stop a tool needs the switch, the permission to use it, and a chief who will not complain afterwards.</p>
+<p>The fourth prepares the audit. In Session 9 you learned to ask whether a record shows a wish, a thing or a result. When you write a control, choose its record at once. It costs one line now. In a year it cannot be made any more.</p>
+<p>Written out in full, one line of Zeina's set looks like this:</p>
+<pre><code>Risk      K1, the equipment list gets out
+Control   own account for each user, with a second factor
+Side      security, with the decision in the approval of 9 September
+Who       Zeina Habib, before 27 September
+Proof     a sign-in with the password alone is refused; the test and its date are
+          in the folder
+Remains   somebody who gets both the password and the second factor</code></pre>
+<p>It takes a few minutes to write. A new colleague can read it, repeat the test and see what the control does not do. A line that you cannot fill in shows you where to ask.</p>
+<h3 id="too-many">Too many</h3>
+<p>Each control has a price. It takes time, it slows people down, and if nobody follows one control, people take the others less seriously. Take a control out if</p>
+<ul><li>it answers no risk on your list,
+</li>
+<li>another one does the same job better, or
+</li>
+<li>nobody can name the person who will do it.
+</li>
+</ul>
+<p>"All staff do an AI training" goes out of this set. For this tool, two people need half an hour on the marks, the switch and false notices.</p>
+<h2 id="5-the-whole-set">5. The whole set</h2>
+<p>Single lines can all be good, and the set can still have a hole. Look at it from above with five questions:</p>
+<ol><li><strong>Does each risk have at least one line that makes it less likely or smaller, and one that notices it?</strong> With a contract line alone, you depend on a promise.
+</li>
+<li><strong>Does one person or one part carry too much?</strong> Think of holidays, and of the tool's own supplier.
+</li>
+<li><strong>Does a line depend on another?</strong> The Friday count needs Fadi's list from before. If he forgets to save it, two controls fail together.
+</li>
+<li><strong>What must be there before the first real case?</strong> Mark these lines. The others get a date.
+</li>
+<li><strong>What remains?</strong> Write it down, with the name of the person who accepts it.
+</li>
+</ol>
+<p><strong>Before you read on:</strong> Zeina wants to start on 27 September. Which of these can wait until October, and which cannot?</p>
+<blockquote><p>a. The supplier signs that it will not train on Rimal's list b. The report button for strange notices c. The tool can only mark d. The set of 40 old notices for the test after a change</p>
+</blockquote>
+<p><strong>a</strong> and <strong>c</strong> cannot wait. Data that has been given away does not come back, and a right that is there can be used on the first day. <strong>b</strong> can wait for a week if Fadi and Joanna know whom to call in the meantime. <strong>d</strong> can wait too, as long as the supplier has signed that no change comes in the six weeks. Otherwise it belongs at the start.</p>
+<p>The reason is simple: what cannot be taken back must be ready first.</p>
+<p>At Rimal, this remains: a new kind of notice that both Fadi and the tool overlook. Zeina writes: "Not solved. In the old way it is the same. Accepted by Imad Farra, 23 September 2027."</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>Zeina wants a second view. She asks the office assistant, which is approved for Internal data at Rimal, for a short control set for K2, the missed notice.</p>
+<h3 id="input">Input</h3>
+<p>She enters the text of K2, the fact that two people work on the pilot, and this request: "Suggest five controls. For each one say who does it and how another person can see it."</p>
+<h3 id="answer">Answer</h3>
+<pre><code>1 Instruct NoticeFinch to mark a notice when in doubt. Zeina. Visible in the prompt.
+2 The supplier guarantees 99 per cent accuracy. Supplier. Visible in the contract.
+3 A second AI tool checks the first. IT team. Visible in its report.
+4 Someone reads ten unmarked notices each week and notes the result. Joanna. List in the folder.
+5 A monthly AI risk committee discusses the results. Management. Minutes.</code></pre>
+<h3 id="check">Check</h3>
+<div class="t"><table><tr><th>No.
+</th><th>Judgement
+</th></tr>
+<tr><td>1
+</td><td>Useful, because more marks mean fewer misses. But it is an instruction to the model. It cannot be the only line, and it costs reading time
+</td></tr>
+<tr><td>2
+</td><td>Nobody has offered this. A promise also does not show a single miss. And accuracy hides misses, as in Lesson S10-L02
+</td></tr>
+<tr><td>3
+</td><td>A new tool with the same list brings K1 a second time. Two tools can also miss the same notice
+</td></tr>
+<tr><td>4
+</td><td>Strong. It looks exactly where nobody looks: at the unmarked ones. It has a name, a day and a record. It also goes on after the pilot, when Fadi no longer reads everything
+</td></tr>
+<tr><td>5
+</td><td>Three people run this tool. The Friday count does the same job, and sooner
+</td></tr>
+</table></div>
+<p>She also asks what is missing. The answer has nothing about "then". What happens when Joanna finds a missed notice among her ten?</p>
+<h3 id="decision">Decision</h3>
+<p>Zeina takes number 4 for the time after the pilot, and adds the missing half: "If one of the ten concerns us, she opens a ticket at once, and we read all the unmarked notices of that week." She takes number 1 as a small help and writes behind it "not counted as a control". She refuses 2, 3 and 5, each with half a sentence in the record, because the same ideas will come back.</p>
+<p>The final set fits on one page. Each line has a risk, a name and a record. The lines for what cannot be taken back are ready before 27 September.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A company's set for an AI writing tool has these three lines: a policy, a contract with the supplier, and an approval by the head of the department. What is missing?
+</li>
+</ol>
+<p>Answer: All three are governance. No program enforces anything, and no person looks at the results. Ask for one line that refuses something, such as a sign-in or a block on certain files, and one that is done on a certain day, such as a weekly look at a sample.</p>
+<ol start="2"><li>A security engineer says: "Every action of the AI agent is logged. So we are safe." What do you answer?
+</li>
+</ol>
+<p>Answer: A log makes nothing less likely. It helps to notice and to find out later, if somebody reads it or an alert goes to a person who can react. Ask who reads it, how quickly, what they may do, and which control makes the harmful action less likely in the first place.</p>
+<ol start="3"><li>Two controls answer the same risk: a person approves each payment, and the tool cannot pay more than 500 dirhams. Is one of them unnecessary?
+</li>
+</ol>
+<p>Answer: Not by itself. They fail in different ways. The person can be tired and click too quickly, and the limit does not see whether a small payment is wrong. If the harm of one mistake is large, two different lines are worth their price.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Control set</strong> — The group of controls that are chosen for one use, so that together they answer its main risks.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Begin with the risks. A control that answers none of them can go.
+</li>
+<li>Governance decides, security enforces, operations does the daily work. A good set has all three.
+</li>
+<li>Ask three questions of each risk: what makes it less likely or smaller, how do we notice it, what do we do then?
+</li>
+<li>What cannot be taken back must be ready before the first real case. Write down what remains, and who accepts it.
+</li>
+<li><strong>At work this week:</strong> take the controls of one system and write behind each of them the name of the person who does it. Look at the lines without a name first.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>, NIST AI 100-1, MANAGE 1 and MANAGE 2, National Institute of Standards and Technology, January 2023: <a href="https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf">https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S10-L02.html">← S10-L02 — Small on purpose</a><a href="S10-L04.html">S10-L04 — One set of facts, three readers →</a></nav></main></body></html>

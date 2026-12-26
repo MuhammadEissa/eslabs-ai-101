@@ -1,0 +1,227 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S08-L04 — What the next shift must know | AI 101</title><meta name="description" content="Session 08: AI in the SOC"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/08-ai-in-the-soc/S08-L04-what-the-next-shift-must-know.md">View on GitHub</a></div></div><main><p class="ses">Session 08: AI in the SOC</p><h1>S08-L04 — What the next shift must know</h1><h2 id="overview">Overview</h2>
+<p>At three in the afternoon, one team goes home and another one takes over. All that the second team knows is what the first team has written down. If an assistant writes the note, it sounds finished even where the work is not. This lesson shows how to keep the open points visible, and how to write a next step that somebody can carry out.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S08-O4</strong> Write incident summaries and handovers
+</li>
+</ul>
+<h2 id="1-the-incident-is-contained">1. "The incident is contained"</h2>
+<p>It is Monday 12 July 2027 at Gulf Meridian Bank. Ziad Harb's shift has worked on incident IR-2027-032 since the morning: a browser add-on that nobody approved. These are the notes of his team.</p>
+<pre><code>M1  09:10  Alert: unknown add-on in the browser on GMB-WKS-B05-017.
+M2  09:25  The same add-on is on GMB-WKS-B05-021 and GMB-WKS-B05-030.
+           Branches 1 to 8 searched, nothing more found. Branches 9 to 14 are
+           still open.
+M3  09:40  Shift lead: cut off all three computers. Done at 09:52 for 017 and
+           021. 030 is switched off.
+M4  10:15  A security company writes that this add-on can read what people type
+           into web pages. We have not tested our copy.
+M5  10:50  Users of 017 and 021 reached by phone. Both had typed their password
+           into a web page since Friday. Passwords changed, sessions ended.
+M6  11:00  The user of 030 is on leave until Thursday.</code></pre>
+<p>Ziad asks TriageAid, the bank's assistant, for a summary for the evening shift:</p>
+<pre><code>On 12 July at 09:10, a malicious browser add-on was detected on three branch
+computers. All three computers were isolated from the network. The add-on steals
+passwords. The affected users were contacted, and their passwords were changed.
+The incident is contained.</code></pre>
+<p><strong>Before you read on:</strong> compare the summary with M1 to M6. Which sentence could lead the evening shift to do nothing when it should do something? Take three minutes.</p>
+<p>Several sentences go too far, and one time is wrong: at 09:10 the add-on was known on one computer, not on three.</p>
+<ul><li><strong>"All three computers were isolated."</strong> Computer 030 is only switched off. When its user comes back on Thursday, it will be on the network with the add-on.
+</li>
+<li><strong>"The add-on steals passwords."</strong> M4 says that it <strong>can</strong> read what people type, and that the bank has not tested its copy.
+</li>
+<li><strong>"The affected users were contacted."</strong> Two were. The third is on leave.
+</li>
+<li><strong>"The incident is contained."</strong> Branches 9 to 14 have not been searched. No note uses the word "contained".
+</li>
+</ul>
+<p>The last sentence is the most dangerous, because it gives permission to stop. It sounds like a fact from the notes. The assistant has added it, since many incident summaries end like this.</p>
+<h2 id="2-four-boxes">2. Four boxes</h2>
+<p>A handover answers four questions. Put them down as headings, and the text cannot hide a gap so easily.</p>
+<div class="t"><table><tr><th>Heading
+</th><th>Question
+</th><th>Usual error in a draft
+</th></tr>
+<tr><td><strong>What happened</strong>
+</td><td>What do we know, with times?
+</td><td>A step is missing, or a guess is told like a fact
+</td></tr>
+<tr><td><strong>Done</strong>
+</td><td>What has really been carried out?
+</td><td>"Ordered" becomes "done", and "two of three" becomes "all"
+</td></tr>
+<tr><td><strong>Not known</strong>
+</td><td>What is open, and until when?
+</td><td>The box is empty, or missing
+</td></tr>
+<tr><td><strong>Next</strong>
+</td><td>Who does what, and when?
+</td><td>"Continue to monitor the situation"
+</td></tr>
+</table></div>
+<p>The third box is the one to fill first. If you begin with it, you write the rest more carefully. An empty box "Not known" is itself a statement: "We know everything." This is rarely true on the first day.</p>
+<p>For the add-on, the four boxes look like this:</p>
+<pre><code>WHAT HAPPENED
+- 09:10: an unapproved browser add-on was found on 017, at 09:25 also on 021 and
+  030. All three stand in branch 5.
+- A security company reports that it can read what people type into web pages.
+
+DONE
+- 09:52: 017 and 021 cut off from the network.
+- 10:50: passwords of their two users changed, sessions ended.
+
+NOT KNOWN
+- Whether the add-on is on computers in branches 9 to 14. Not searched yet.
+- What our copy does. Not tested.
+- 030 is switched off and NOT cut off. Its user is on leave until Thursday. We do
+  not know what was typed there since Friday.
+
+NEXT
+1. Now, evening shift: tell the shift lead that the password of 030's user may be
+   known. The shift lead decides; the identity team changes it and ends the
+   sessions today.
+2. By 20:00, evening shift: search branches 9 to 14. If the add-on is found, call
+   the shift lead at once.
+3. Today: block 030, so that it cannot join the network when it starts. The shift
+   lead decides; the endpoint team does it.
+4. Thursday, day shift: phone the user of 030 on the number in the staff
+   directory. What was typed into web pages since Friday?</code></pre>
+<p>It is longer than the summary and quicker to use. A person who arrives at three o'clock knows what to do at five past three.</p>
+<h2 id="3-seen-concluded-not-known">3. Seen, concluded, not known</h2>
+<p>Under pressure, words slide. "Can read" becomes "reads", "reads" becomes "steals". So keep three kinds of sentences apart, and give each its own words.</p>
+<div class="t"><table><tr><th>Kind
+</th><th>What it means
+</th><th>Words that show it
+</th></tr>
+<tr><td><strong>Seen</strong>
+</td><td>A log, a record or a person shows it
+</td><td>"The log shows", "the user says", with time and source
+</td></tr>
+<tr><td><strong>Concluded</strong>
+</td><td>We think so, because of what we saw
+</td><td>"probably", "this fits", with the reason
+</td></tr>
+<tr><td><strong>Not known</strong>
+</td><td>Nobody has looked, or the result is not there yet
+</td><td>"not searched", "result expected on Friday"
+</td></tr>
+</table></div>
+<p>"The user says" belongs to the first kind, and it needs its words. You have seen that the user said it. You have not seen that it is so.</p>
+<p>Two pairs are mixed up again and again:</p>
+<ul><li><strong>"We found nothing" and "there is nothing."</strong> The first one is honest if you add where you looked and up to what time.
+</li>
+<li><strong>"Requested" and "carried out."</strong> A command was sent. Did the computer receive it?
+</li>
+</ul>
+<p>An assistant can easily make these slides, because it shortens. The small words that carry doubt look like the words that one can do without.</p>
+<h2 id="4-facts-first-then-the-text">4. Facts first, then the text</h2>
+<p>You can ask for a better draft. In Session 4 you learned to split a big job, and here it helps twice. Ask for the facts first, and check them while they still stand in a list.</p>
+<p><strong>Step 1.</strong> "List each event in the notes: time, what happened, state (done, ordered, open), and the number of the note. Do not add anything. If a time is missing, write 'no time'."</p>
+<pre><code>09:10 | add-on found on 017                      | done    | M1
+09:25 | add-on found on 021 and 030              | done    | M2
+09:25 | search of branches 9 to 14               | open    | M2
+09:52 | 017 and 021 cut off                      | done    | M3
+09:40 | 030 cut off                              | ordered | M3</code></pre>
+<p>These are only the first five lines. M4 to M6 follow in the same way.</p>
+<p><strong>Step 2.</strong> You compare the list with the notes. Here it takes one minute, because each line names its note.</p>
+<p><strong>Step 3.</strong> "Write a handover with four headings from this list only. Put each line with the state 'open' or 'ordered' under Not known or Next. Do not use the words contained, resolved or secure."</p>
+<p><strong>Step 4.</strong> You read the result once as the person who arrives at three. What would you do first? If you cannot tell, the text is not ready.</p>
+<p>Keep the words in step 3 on a short list. "Contained", "resolved", "secure" and "no impact" are decisions. The person who leads the incident says them.</p>
+<p>The US standards institute NIST recommends that a team tracks for each incident a summary, the state of each assigned action, and "next steps to be taken". An assistant can keep such a list tidy. It cannot know that somebody forgot to write down a telephone call. So each action still needs a person who notes it when it happens.</p>
+<h2 id="5-a-different-reader-needs-a-different-text">5. A different reader needs a different text</h2>
+<p>The evening shift wants the names of computers. The head of the branches does not. She needs to know whether branch 5 can work, and what she must decide. From the same checked list, Ziad makes a second text:</p>
+<blockquote><p>This morning we found an unapproved browser add-on on three computers in branch 5. Two are cut off from the network. The third is switched off, and we are making sure that it cannot connect. The add-on may have read passwords; two have been changed, and the third is being changed today. We have not yet searched branches 9 to 14. You will hear the result this evening. Please ask the branches not to install browser add-ons themselves.</p>
+</blockquote>
+<p>It is short, it has no names of computers, and it still says what is not known. <strong>Shorter for a manager means fewer details. It does not mean fewer doubts.</strong> If the open search disappears from this text, she will be surprised tonight, and she will trust the next message less.</p>
+<p>An assistant is good at this change of style. Check two points each time: did a doubt get lost, and does the text promise something that nobody has decided?</p>
+<p>A text for customers, for the press or for an authority is a different matter. At the bank, the shift does not send one. Communication, Legal and the data protection officer decide about it.</p>
+<h2 id="6-the-summary-is-not-the-evidence">6. The summary is not the evidence</h2>
+<p>After a week, many people read only the summary. That is why it must be right. It is also why the notes behind it must stay.</p>
+<ul><li><strong>Keep the original notes and logs unchanged.</strong> NIST asks that the records of an investigation are kept so that their "integrity and provenance are preserved": nobody has changed them, and everybody can see where they came from.
+</li>
+<li><strong>Do not make a summary from a summary.</strong> Each round drops small words. On the third day, go back to the notes.
+</li>
+<li><strong>Correct openly.</strong> If a handover was wrong, write a new version with the time and the change. The people who read the first one must hear about it.
+</li>
+<li><strong>Watch the data class.</strong> The notes of an open incident are Confidential, and TriageAid is approved for them. Customer data is not allowed there. If customers' names are in the notes, leave them out or write that part by hand.
+</li>
+<li><strong>Record the use of AI.</strong> Rule B6 asks for the tool, the date, the purpose, what was checked and what was changed. For a handover, one line in the ticket is enough.
+</li>
+</ul>
+<p>Who answers for the text? Rule B4 says it: the person who uses the answer. If Ziad sends the handover, it is Ziad's handover.</p>
+<h2 id="case">Case</h2>
+<p>On Thursday 15 July 2027 a colleague has worked on a new incident, IR-2027-033, and has to leave. Here are the notes, and a handover that TriageAid has drafted from them. All of it is invented.</p>
+<pre><code>C1  14:20  risk.analyst07 phones: the work laptop was left in a taxi at about
+           13:30. The lid was closed, and the user was still signed in.
+C2  14:35  Laptops of this model encrypt their disk. The console last confirmed
+           this for the lost one on 2 June.
+C3  14:45  Command sent: lock the laptop and wipe it. It runs when the laptop
+           next has a network. No answer from the laptop by 15:00.
+C4  14:50  Shift lead decided: account's sessions ended, password changed. Done.
+C5  14:55  Taxi company called. They will call back by 18:00.
+C6  15:00  The user remembers a folder with about 20 letters from customers,
+           copied to the laptop on Monday.</code></pre>
+<blockquote><p>The laptop of risk.analyst07 was left in a taxi at about 13:30. The disk is encrypted, so no data is at risk. The laptop was wiped at 14:45. The user's sessions were ended and the password was changed. Next step: wait for the call from the taxi company.</p>
+</blockquote>
+<ol><li>Which two statements go further than the notes? Correct each one.
+</li>
+<li>What is missing? Write the box "Next", with who and when.
+</li>
+<li>The head of the risk department asks for one sentence: "No customer data was lost." May you write it?
+</li>
+</ol>
+<p><strong>This Case is practice. You do not submit it.</strong> Write your own answers before you read on.</p>
+<h3 id="model-answers">Model answers</h3>
+<p><strong>1. Two statements.</strong> "The laptop was wiped at 14:45": at that time the command was sent. By 15:00 the laptop had not answered. Better: "The command to lock and wipe it was sent at 14:45 and had not run by 15:00." And "the disk is encrypted, so no data is at risk": the console confirmed the encryption on 2 June, six weeks ago. The user was also still signed in, so a person who opens the lid may get past the encryption. Better: "The disk was encrypted on 2 June. The user was signed in when the laptop was lost. A risk to the data is not excluded."</p>
+<p><strong>2. What is missing.</strong> The letters from customers are missing completely, and they are the most important fact for the next hours. A good box "Next":</p>
+<ul><li>Now: the shift lead tells the data protection officer about the 20 letters.
+</li>
+<li>Every hour: the evening shift looks whether the laptop has answered. If the wipe has run, note the time.
+</li>
+<li>18:00: if the taxi company has not called, the evening shift calls it, on the number from its official website or a receipt.
+</li>
+<li>Friday morning: the shift lead decides with the user's manager which data was on the laptop, and whether other passwords must be changed.
+</li>
+</ul>
+<p>Other times are fine. Each line needs a person and a moment.</p>
+<p><strong>3. The sentence.</strong> No. About 20 letters from customers were on the laptop, and nobody knows where it is. An honest sentence is: "About 20 letters from customers are on a laptop that was lost today; we do not know whether anybody has seen them, and the data protection officer decides about the next steps." An assistant would write the wanted sentence at once, and it would sound very good.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A draft says: "The team will continue to monitor the situation closely." Why is this not a next step? Improve it with an example.
+</li>
+</ol>
+<p>Answer: It names no person, no action and no time, so nobody can carry it out or see that it was forgotten. For example: "At 20:00 the evening shift searches the VPN log for sign-ins of this account since 15:00 and calls the shift lead if there is one."</p>
+<ol start="2"><li>The night shift summarises the handover of the evening shift, which was a summary of the day shift's notes. What can happen, and what do you suggest?
+</li>
+</ol>
+<p>Answer: Each summary drops small words, so a "probably" can become a fact by the morning. Go back to the original notes for each new summary, and keep the box "Not known" until somebody has closed each point with evidence.</p>
+<ol start="3"><li>For a manager's version, the assistant has left out the sentence "Two servers have not been checked yet", because the text should be short. Do you agree?
+</li>
+</ol>
+<p>Answer: No. Leave out names and technical details. An open point that may change the manager's decision stays, in plain words and with the time when the answer is expected.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Contained</strong> — Said of an incident when the harm can no longer grow or spread; the person who leads the incident decides this.
+</li>
+<li><strong>Handover</strong> — A text or talk that gives the next team what happened, what was done, what is not known and what comes next.
+</li>
+<li><strong>Incident summary</strong> — A short text about an incident for a named reader, made from checked facts.
+</li>
+<li><strong>Provenance of a record</strong> — Where a record comes from and who has handled it since.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Four boxes: what happened, done, not known, next. Fill "not known" first.
+</li>
+<li>Keep seen, concluded and not known apart. Watch for "ordered" that became "done".
+</li>
+<li>Let the assistant list the facts first, check the list, and only then ask for the text.
+</li>
+<li>"Contained" and "no impact" are decisions of a person.
+</li>
+<li><strong>At work this week:</strong> take your last handover and underline each open point. Then ask the reader which ones they noticed.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Incident Response Recommendations and Considerations for Cybersecurity Risk Management</em> (NIST SP 800-61, revision 3), National Institute of Standards and Technology, April 2025: <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">https://csrc.nist.gov/pubs/sp/800/61/r3/final</a>
+</li>
+<li><em>LLM07:2026 Misinformation</em>, OWASP: <a href="https://genai.owasp.org/llm2026/llm072026-misinformation/">https://genai.owasp.org/llm2026/llm072026-misinformation/</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S08-L03.html">← S08-L03 — It runs, but does it find?</a><a href="S08-L05.html">S08-L05 — Did it help? →</a></nav></main></body></html>

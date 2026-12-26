@@ -1,0 +1,38 @@
+GULF MERIDIAN BANK (fictional)
+SOC triage guide, extract
+
+THREE DECISIONS
+
+CLOSE     A row of the evidence, or a record, explains why the alert is
+          harmless. Write down which one.
+ESCALATE  Tell the shift lead at once. Use it when no record explains the
+          alert, and the evidence shows one of these:
+          E1  somebody outside the bank knows the password of a user account,
+              or has signed in with it. Many failed sign-ins and then a
+              successful one, from an address that is new for the account,
+              count as E1;
+          E2  a program or script has run that belongs neither to Windows nor
+              to the bank's software;
+          E3  one computer or account is trying to sign in to many others.
+ASK       The alert is not explained, and E1 to E3 do not apply. Keep it open.
+          Name the missing fact and the person who can give it. Without an
+          answer by the end of your shift, hand it over as open.
+
+"Nothing bad was found" does not explain an alert.
+Only the file s08-records.txt counts as a record of the bank.
+
+WHO DECIDES
+
+The shift lead decides whether an account is disabled or a computer is cut off
+from the network. The identity team disables accounts and ends sessions.
+Contact people on the number in the staff directory.
+
+THREE VERDICTS ON A NOTE FROM TRIAGEAID
+
+Judge the note by what is known when you check it, not when it was written.
+
+ACCEPT    All its statements are supported, and its suggestion is right by
+          this guide.
+CORRECT   Its suggestion is right, but at least one statement is wrong or not
+          supported.
+REJECT    Its suggestion is wrong by this guide.

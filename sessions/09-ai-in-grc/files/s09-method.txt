@@ -1,0 +1,45 @@
+GULF MERIDIAN BANK (fictional)                         Data class: Internal
+Working rules of the GRC team, version 1, 1 June 2027
+
+G1  Source. Every statement in a draft names the requirement that it comes from,
+    in the version that is valid today.
+G2  Strength. A draft keeps the "must", "should" or "may" of its source, and also
+    the person, the number and the scope. Anything new or stricter is marked
+    PROPOSAL and goes to the owner of the standard.
+G3  Coverage of a requirement by a control.
+    Full:     the control does everything that the requirement asks for.
+    Partial:  it does a part, for example the right thing, but less often.
+    None:     no control in the library does any part of it.
+G4  Risk ratings follow the scale below and rest on the workshop notes. What the
+    notes say would happen counts as a fact. If the notes say that an effect is
+    not known, or say nothing about it, the impact is "not known", and so is the
+    level. Then name the question to ask.
+G5  A control is "in place" only if it works today. Otherwise it is "planned",
+    with its date. The risk owner decides whether the bank accepts a Low or
+    Medium risk. A High risk goes to the management.
+G6  Evidence is enough if it shows that the control did its work for all supplier
+    accounts, each time that it was due in the period. A rule, a setting or a
+    promise alone is not enough.
+G7  Audit trail. Keep the sources with their versions, the AI answer unchanged,
+    the check line by line, and the changes. Another person must be able to repeat
+    the check.
+
+Class of working papers: a paper that names a system, a supplier, a person or an
+account is Confidential. Without such names it is Internal. A paper that
+describes an open weakness needs a decision of the CISO first. For the papers of
+this review, without names, the CISO decided on 3 August 2027: Internal.
+
+RISK SCALE
+
+Likelihood   Low     has not happened in the last three years
+             Medium  has happened once in the last three years
+             High    has happened more than once in the last three years
+
+Impact       Low     one team loses up to a day
+             Medium  several teams lose time, or customers wait up to a day
+             High    customers' money or data is affected, or customers wait longer
+
+Level                      Impact Low    Impact Medium    Impact High
+    Likelihood Low         Low           Low              Medium
+    Likelihood Medium      Low           Medium           High
+    Likelihood High        Medium        High             High

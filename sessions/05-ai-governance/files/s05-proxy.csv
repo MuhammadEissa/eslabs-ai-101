@@ -1,0 +1,14 @@
+row_id,website,proxy_label,department,accounts,uploaded_mb
+P01,anhassist.example.com,AI tools,All departments,640,310
+P02,minuteheron.example.com,Office tools,Human Resources,5,2100
+P03,minuteheron.example.com,Office tools,Clinical Coding,9,3900
+P04,wordferry.example.net,Reference,Patient Services,23,64
+P05,wordferry.example.net,Reference,Nursing Al Ain,11,18
+P06,posterpalm.example.com,Design,Communications,2,35
+P07,askcurlew.example.net,AI tools,Finance,6,41
+P08,askcurlew.example.net,AI tools,Physiotherapy,4,12
+P09,rotagenius.example.com,AI tools,Ward Management,18,22
+P10,hiremarlin.example.org,Business,Human Resources,7,150
+P11,wardvoice.example.com,Health,Clinical Services,210,8700
+P12,photolibrary.example.com,Design,Communications,3,1
+P13,modelnews.example.org,AI tools,IT,2,0

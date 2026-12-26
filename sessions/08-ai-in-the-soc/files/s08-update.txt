@@ -1,0 +1,22 @@
+UPDATE ON AL-8 FROM THE DAY SHIFT, TUESDAY 6 JULY 2027, 14:50
+Times: Gulf Standard Time
+
+AL-8 was escalated. Leave other escalated alerts out of your handover.
+
+U1  14:28  The shift lead was told. Incident IR-2027-031 was opened.
+U2  14:34  The shift lead decided to disable callcentre.agent13, and the identity
+           team did it.
+U3  14:36  The session on GMB-RDS01 was ended. It had been open since 13:21.
+U4  13:29  In this session, the program for customer records was opened. We do
+           not know which records were read. The log of the program is expected
+           at 17:00. The shift lead has told the data protection officer that
+           customer records may have been read.
+U5  14:40  We phoned the user on the number in the staff directory. The user was
+           at lunch from 13:00 to 14:00 and did not sign in. The user thinks
+           that a private website has the same password.
+U6  14:41  198.51.100.108 was blocked at the firewall. We searched the log for
+           other accounts used from this address. The search covers the time up
+           to 14:00 and found none.
+U7  NEXT   Read the log of the program. Search again for the time after 14:00.
+           The shift lead tells the data protection officer the result at once.
+           The account stays disabled until the shift lead decides.

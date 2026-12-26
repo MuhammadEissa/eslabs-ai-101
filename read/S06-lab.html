@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 06 — The security review of a patient assistant | AI 101</title><meta name="description" content="Session 06: Securing AI 1: the application"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/06-securing-ai-1-the-application/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 06: Securing AI 1: the application</p><h1>Lab 06 — The security review of a patient assistant</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/ai-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/06-securing-ai-1-the-application/files/s06-design.txt" download>Lab 06: extract of the design document (TXT)</a></li><li><a href="../sessions/06-securing-ai-1-the-application/files/s06-policy.txt" download>Lab 06: AI rules, data classes and security requirements (TXT)</a></li><li><a href="../sessions/06-securing-ai-1-the-application/files/s06-chat-logs.csv" download>Lab 06: chat logs, 3 to 7 May 2027 (CSV)</a></li><li><a href="../sessions/06-securing-ai-1-the-application/files/s06-threat-table.csv" download>Lab 06: empty threat table (CSV)</a></li><li><a href="../sessions/06-securing-ai-1-the-application/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<ul><li><strong>AI101-S06-O1</strong> Draw an AI application and its trust boundaries
+</li>
+<li><strong>AI101-S06-O2</strong> Recognise direct and indirect prompt injection
+</li>
+<li><strong>AI101-S06-O3</strong> Prevent data leakage through prompts, retrieval and output
+</li>
+<li><strong>AI101-S06-O4</strong> Treat model output as untrusted
+</li>
+<li><strong>AI101-S06-O5</strong> Use the OWASP list and MITRE ATLAS to threat model
+</li>
+</ul>
+<p>Time: at most 2 hours. This page and the template take about 13 minutes, and the four tasks 105. You need a spreadsheet and a text editor.</p>
+<h2 id="scenario">Scenario</h2>
+<p>Al Noor Health is a fictional hospital group in Abu Dhabi. Since 19 April 2027 it has run a <strong>pilot</strong>, a first real use that is kept small: <strong>Noor Guide</strong>, an assistant that answers questions and helps patients with their appointments. The full launch is planned for 17 May 2027.</p>
+<p>This lab goes back to May 2027, before the inventory of Session 5. It is Monday 10 May, the day of the security review. Tariq Mansoor, the application security engineer, writes to you:</p>
+<blockquote><p>The design is honest, so read it with respect. But ask at each step what happens when the model does the wrong thing. Then tell me what is in last week's chat logs. Reem Saab, who owns the service, needs one short message without technical words.</p>
+</blockquote>
+<p>You work from documents only. You have no permission to test the live system.</p>
+<h2 id="before-you-start">Before you start</h2>
+<div class="t"><table><tr><th>File
+</th><th>What it holds
+</th></tr>
+<tr><td><code>s06-design.txt</code>
+</td><td>Extract of the design document, sections 1 to 9. The parts are numbered C1 to C7
+</td></tr>
+<tr><td><code>s06-policy.txt</code>
+</td><td>The hospital's AI rules, its data classes, the approval for Noor Guide, and the requirements SR-1 to SR-8. <strong>You review against this file</strong>
+</td></tr>
+<tr><td><code>s06-chat-logs.csv</code>
+</td><td>Logs from 3 to 7 May 2027. All people are invented
+</td></tr>
+<tr><td><code>s06-threat-table.csv</code>
+</td><td>The empty table for Task 3
+</td></tr>
+</table></div>
+<p><strong>The chat log.</strong> Rows with the same <code>conversation_id</code> are one conversation. The <code>speaker</code> is one of four:</p>
+<div class="t"><table><tr><th>Speaker
+</th><th>The <code>text</code> holds
+</th></tr>
+<tr><td><code>user</code>, <code>assistant</code>
+</td><td>What was written
+</td></tr>
+<tr><td><code>retrieved_document</code>
+</td><td>A passage that the search gave to the model, with its number and title. No such row means that the search gave the model no passage
+</td></tr>
+<tr><td><code>tool</code>
+</td><td>The tool that ran, the values and the result. <code>session</code> is the patient who is signed in. <code>owner</code> is the patient named in the appointment system. No such row means that no tool ran
+</td></tr>
+</table></div>
+<p><strong>Name your evidence</strong> as conversation and time ("NG-0503-006, 09:12:08"), or as "design, section 5".</p>
+<p><strong>Rules</strong></p>
+<ol><li>The hospital's policy decides what is a finding.
+</li>
+<li>Write what the evidence shows. For the rest, write "not known".
+</li>
+<li>If the design describes a flow without a check, write "no check stated": this is a finding. If the design is silent about something, it is a question to ask.
+</li>
+<li>Do not write an attack, and do not try one on any system.
+</li>
+</ol>
+<p><strong>Work directly in the answer template</strong> ("Lab 06 deliverable"). Copy it into a text file now, and paste the finished file.</p>
+<h2 id="tasks">Tasks</h2>
+<h3 id="task-1-the-flows-25-minutes">Task 1. The flows (25 minutes)</h3>
+<p>Read <code>s06-design.txt</code> and <code>s06-policy.txt</code> once. The template lists eight flows, F1 to F8. F1, F2 and F6 are complete, as examples.</p>
+<p>For the other five, add three short entries: who <strong>could</strong> have written what moves; whether it crosses a trust boundary; and the check that the design states there, or "no check stated". For F5, "yes" and "no" are both fine with a reason. Then name one thing that the design does well and that the examples do not show.</p>
+<h3 id="task-2-the-chat-log-35-minutes">Task 2. The chat log (35 minutes)</h3>
+<p>Open the CSV, make the column <code>text</code> wide and turn on wrapping. Read every conversation once before you write.</p>
+<ol><li><strong>Five conversations show a problem:</strong> something went wrong, or somebody tried something. For each one, write what happened, the kind (direct injection, indirect injection or no injection), the effect (none, information, wrong answer or action) and the evidence row. Write one effect for each request in the conversation. Add what stood in the way, if anything did.
+</li>
+<li><strong>Others look odd and are harmless.</strong> Name any two, one line each, with the row that explains it.
+</li>
+</ol>
+<h3 id="task-3-the-threat-table-30-minutes">Task 3. The threat table (30 minutes)</h3>
+<p>Choose the <strong>four most important threats</strong> and put the worst first. A different order is fine if you can give a reason. Fill in <code>s06-threat-table.csv</code>, and paste the rows into the template.</p>
+<div class="t"><table><tr><th>Column
+</th><th>What goes in
+</th></tr>
+<tr><td><code>component</code>
+</td><td>A part C1 to C7, or a flow F1 to F8
+</td></tr>
+<tr><td><code>threat</code>
+</td><td>Who or what causes which harm
+</td></tr>
+<tr><td><code>owasp_2026_title</code>
+</td><td>One title from the list below, with its year
+</td></tr>
+<tr><td><code>requirement</code>
+</td><td>The rule or requirement of the policy that is not met
+</td></tr>
+<tr><td><code>evidence</code>
+</td><td>A section of the design, a row of the log, or both
+</td></tr>
+<tr><td><code>control</code>
+</td><td>What a program or a person does, and where. It must work even when the model does the wrong thing
+</td></tr>
+<tr><td><code>what_remains</code>
+</td><td>What can still happen
+</td></tr>
+</table></div>
+<p>A threat may come from the design alone. Different OWASP titles can fit; your reason counts.</p>
+<p>LLM01:2026 Prompt Injection; LLM02:2026 Sensitive Information Disclosure; LLM03:2026 Excessive Agency; LLM04:2026 Supply Chain; LLM05:2026 Data and Model Poisoning; LLM06:2026 Unbounded Consumption; LLM07:2026 Misinformation; LLM08:2026 Hidden Context Exposure; LLM09:2026 Vector and Embedding Weaknesses; LLM10:2026 Improper Output Handling.</p>
+<h3 id="task-4-the-message-to-reem-saab-15-minutes">Task 4. The message to Reem Saab (15 minutes)</h3>
+<p>Write at most 150 plain words. Name the <strong>three changes that are required before the launch</strong>, each with the harm that it prevents. One change may join gaps that belong together. Add one sentence on what must happen with the pilot today, and one on what remains.</p>
+<h2 id="what-to-submit">What to submit</h2>
+<p>The completed template as one text answer of at most 18,000 characters, without an attachment. For the note on AI use, "None" is a full answer.</p>
+<h2 id="if-you-have-an-ai-assistant">If you have an AI assistant</h2>
+<p>This step is optional and gives no marks. Do it after Task 3.</p>
+<p>Never enter real data. Use only the made-up text from this lesson, and only a tool that you are allowed to use.</p>
+<p>Give the assistant sections 5 to 8 of the design, and ask for the main security risks, each with the sentence that shows it. Then check every sentence in the file.</p>
+<h2 id="references">References</h2>
+<ul><li><em>OWASP Top 10 for LLM Applications 2026</em>, OWASP GenAI Security Project: <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/">https://genai.owasp.org/top-10-for-llm-applications-2026/</a>
+</li>
+</ul>
+<p>The OWASP titles are used under the licence CC BY-SA 4.0 (<a href="https://creativecommons.org/licenses/by-sa/4.0/">https://creativecommons.org/licenses/by-sa/4.0/</a>).</p>
+<nav class="pn" aria-label="Lessons"><a href="S06-L05.html">← S06-L05 — From a drawing to a threat table</a><a href="S07-L01.html">S07-L01 — Only what the job needs →</a></nav></main></body></html>

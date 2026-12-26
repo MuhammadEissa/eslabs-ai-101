@@ -1,0 +1,261 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S08-L01 — Which jobs would you hand over? | AI 101</title><meta name="description" content="Session 08: AI in the SOC"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/08-ai-in-the-soc/S08-L01-which-jobs-would-you-hand-over.md">View on GitHub</a></div></div><main><p class="ses">Session 08: AI in the SOC</p><h1>S08-L01 — Which jobs would you hand over?</h1><h2 id="overview">Overview</h2>
+<p>A security team gets an AI assistant, and everybody has a different idea of what it should do. Some ideas could save time every day. One of them could hide an attack. This lesson gives you four questions that separate them, and a clear line between a suggestion and a decision. If you work in governance, risk and compliance (GRC), you will approve such tools and ask for proof. Here you see the work that your rules must fit.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S08-O1</strong> Find the SOC tasks where AI helps, and those where it must not decide
+</li>
+</ul>
+<h2 id="1-eight-wishes-on-a-whiteboard">1. Eight wishes on a whiteboard</h2>
+<p>It is Monday 5 July 2027 at Gulf Meridian Bank, a fictional bank in Abu Dhabi and Dubai. The bank has a <strong>SOC</strong>, a security operations centre: the team that watches for attacks and reacts to them. Its main tool is a <strong>SIEM</strong>, a system that collects logs from many sources, searches them and raises alerts. After a <strong>trial</strong> in June, a limited test of how well it does its job, the whole team may use TriageAid from today. It is an assistant built on a large language model (LLM). TriageAid reads an alert with its evidence and writes text about it. It cannot change anything.</p>
+<p>Ziad Harb leads the shift. He asks his team: "What should it do for us?" After five minutes, eight wishes stand on the whiteboard:</p>
+<div class="t"><table><tr><th>
+</th><th>Wish
+</th></tr>
+<tr><td>A
+</td><td>Say in plain words what a long command line does
+</td></tr>
+<tr><td>B
+</td><td>Close alerts that are obviously harmless
+</td></tr>
+<tr><td>C
+</td><td>Put 60 reports of the same phishing message into one group
+</td></tr>
+<tr><td>D
+</td><td>Tell us when a sign-in comes from a country on our blocked list
+</td></tr>
+<tr><td>E
+</td><td>Draft the summary of an incident for the next shift
+</td></tr>
+<tr><td>F
+</td><td>Disable an account when an attack is clear
+</td></tr>
+<tr><td>G
+</td><td>Suggest the next three questions for an alert
+</td></tr>
+<tr><td>H
+</td><td>Tell an employee's manager that the employee broke a rule
+</td></tr>
+</table></div>
+<p><strong>Before you read on:</strong> sort the wishes into three groups. "Yes, a person checks it", "No, a person must do this", and "We do not need AI for this". Take three minutes, and write one reason for each group.</p>
+<p>This is how the team sorted them. A, C, E and G are drafts and suggestions, and a person can check them. B, F and H are decisions with consequences for a customer, a colleague or a system. D is a plain rule: a list and a comparison. The SIEM has done this for years, and it gives the same answer every time.</p>
+<p>Perhaps you had B in the first group. Many people do, because "obviously harmless" sounds small. We come back to B in section 4. It is the most important one of the eight.</p>
+<h2 id="2-four-questions-for-each-job">2. Four questions for each job</h2>
+<p>You can sort the jobs of your own team with four questions. Ask them in this order.</p>
+<p><strong>1. Does a simple rule do it already?</strong> If the answer is a list, a limit or an exact match, use the rule. It is quick, and you can read it. An LLM may give two answers to the same question.</p>
+<p><strong>2. Can I check the result against evidence, and faster than doing the job myself?</strong> A summary of 20 log lines can be laid beside the 20 lines. A sentence such as "this looks like a well-known group of attackers" cannot be checked against the log at all.</p>
+<p><strong>3. What happens if it is wrong and nobody notices?</strong> Think of the quiet case. A clumsy title in a ticket hurts nobody. An attack that was called harmless goes on.</p>
+<p><strong>4. Does it change something?</strong> "Change" means more than you may think. A changed account, a blocked address, a deleted file. But also a closed alert, a lower severity and a message that has left the building. If the answer is yes, a person decides.</p>
+<p>Here are the four questions for three of the wishes.</p>
+<div class="t"><table><tr><th>
+</th><th>A: explain a command line
+</th><th>C: group 60 reports
+</th><th>F: disable an account
+</th></tr>
+<tr><td>A rule does it?
+</td><td>no, each command is different
+</td><td>partly: the same subject and sender
+</td><td>no
+</td></tr>
+<tr><td>Can I check it?
+</td><td>yes, part by part
+</td><td>yes, open a few from the group and look at the odd ones
+</td><td>yes, but the time is short
+</td></tr>
+<tr><td>Wrong, and nobody notices?
+</td><td>the analyst follows a false idea
+</td><td>a second campaign hides in the group
+</td><td>a colleague cannot work, or a payment stops
+</td></tr>
+<tr><td>Does it change something?
+</td><td>no
+</td><td>no
+</td><td><strong>yes</strong>
+</td></tr>
+<tr><td>Result
+</td><td>AI drafts, a person checks
+</td><td>rule first, AI for the rest, a person checks
+</td><td>a person decides
+</td></tr>
+</table></div>
+<p>Notice C. The best answer is often a mixture. A rule groups the messages with the same subject and sender. The assistant helps with the twelve that are worded differently. A person opens the ones that do not fit.</p>
+<h2 id="3-where-it-helps">3. Where it helps</h2>
+<p>In August 2026 the cyber security centres of Australia, Canada, New Zealand and the United Kingdom published joint guidance on AI in cyber defence. It names jobs like these: put alerts and logs together into one explanation, reduce searching by hand, and draft incident updates. Responders check such a draft before it goes out. The guidance also asks that output is checked against evidence before anybody acts on it. In daily SOC work, the useful jobs fall into four families.</p>
+<p><strong>Translate.</strong> Turn a command line, an error or a strange log line into words. For a new analyst this is a great help. Here is a command from an alert:</p>
+<pre><code>powershell -WindowStyle Hidden -Command "Start-Sleep 10; Invoke-Item $env:TEMP\list.txt"</code></pre>
+<p>PowerShell is a program that runs commands on Windows. The assistant says: "This starts PowerShell in a hidden window, waits ten <strong>minutes</strong> and opens the file list.txt from the temporary folder." <strong>Before you read on:</strong> which part would you check?</p>
+<p>"Start-Sleep 10" means ten seconds. You can look up each word of the line, so this is a good job for an assistant.</p>
+<p><strong>Shorten.</strong> Make ten lines out of two hundred. The result shows you where to look. It does not replace the two hundred lines when somebody has to prove something.</p>
+<p><strong>Suggest.</strong> Name possible reasons and the next questions. "Is there a change record? Has this account used this computer before?" A list like this helps a tired person at four in the morning, because it costs little to ignore a poor idea on it.</p>
+<p><strong>Draft.</strong> Write the first version of a ticket, a search, a summary or a rule description. You will practise this in Lessons S08-L03 and S08-L04.</p>
+<p>The four families have two things in common. The evidence is on the table, so a person can check. And nothing changes in the world until a person acts.</p>
+<h3 id="where-it-disappoints">Where it disappoints</h3>
+<p>Three jobs look suitable and often are not.</p>
+<ul><li><strong>Counting and calculating over many events.</strong> Let the SIEM count. An LLM produces a likely number, and a likely number can be wrong.
+</li>
+<li><strong>Knowing your organisation.</strong> Unless somebody gives it the records, the assistant does not know that your backup server is noisy on Fridays. It may fill the gap with what is usual elsewhere.
+</li>
+<li><strong>Naming the attacker.</strong> "This is typical of group X" sounds expert. The evidence in one alert is almost never enough for it.
+</li>
+</ul>
+<h2 id="4-where-it-must-not-decide">4. Where it must not decide</h2>
+<p>The bank has written this down. Rule B5 of its AI policy says:</p>
+<blockquote><p>AI may suggest, never decide, an action that affects a customer, an account or a system.</p>
+</blockquote>
+<p>Two of the notes under the rules matter here. "Account" means a user account and also a customer's bank account. And closing an alert counts as an action, just like lowering its severity.</p>
+<p>Why does closing belong here? Nothing breaks when you close an alert. That is exactly the difficulty. Compare the two mistakes that a triage assistant can make:</p>
+<div class="t"><table><tr><th>
+</th><th>It calls a harmless alert dangerous
+</th><th>It calls a dangerous alert harmless
+</th></tr>
+<tr><td>What happens next
+</td><td>an analyst looks and finds the reason
+</td><td>nobody looks
+</td></tr>
+<tr><td>Who notices
+</td><td>the analyst, within minutes
+</td><td>perhaps nobody, perhaps a customer weeks later
+</td></tr>
+<tr><td>Cost
+</td><td>some minutes
+</td><td>the time that the attacker gains
+</td></tr>
+</table></div>
+<p>In Session 2 you met these as the false positive and the false negative. A false alarm usually corrects itself, because it brings a person to the alert. A wrong closing sends the person away. <strong>An assistant that closes alerts removes the very look that would find its mistakes.</strong></p>
+<p>At the bank, these decisions stay with people, unless a tested rule was approved for exactly this case:</p>
+<ul><li>closing an alert, or lowering its severity;
+</li>
+<li>disabling an account, ending a session, cutting off a computer, blocking an address;
+</li>
+<li>deleting or changing anything that may be evidence;
+</li>
+<li>telling a customer, an authority, the press or an employee's manager;
+</li>
+<li>saying that a named person did something wrong.
+</li>
+</ul>
+<p>For each one, the assistant may prepare the ground. It can list the evidence for and against. It can draft the message to the customer. The name under the decision belongs to a person.</p>
+<h3 id="and-the-automatic-actions-that-we-already-have">And the automatic actions that we already have?</h3>
+<p>Someone in Ziad's team objects. "Our mail filter deletes messages without asking anybody. Our endpoint tool stops programs. Where is the difference?"</p>
+<p>It is a good objection. The bank does allow automatic actions. The joint guidance gives a useful test for them: limit them to those that are "narrowly scoped, preapproved and reversible". The mail filter fits. It does one thing, somebody approved the rule after a test, and a message can be brought back for 30 days. "Do what seems right with this alert" fits none of the three.</p>
+<p>So the line does not run between people and machines. It runs between a small, tested action that somebody has approved in advance, and a free judgement about a new case.</p>
+<p>The bank's policy says it in a further note. A fixed action that a named person has approved in advance, started by a fixed condition, is that person's decision. An AI tool's judgement about a single case never starts an action. So the mail filter may act when a message matches its rule. A suggestion from TriageAid may not start anything until a person has agreed.</p>
+<h2 id="5-how-a-suggestion-turns-into-a-decision">5. How a suggestion turns into a decision</h2>
+<p>Suppose that everything is set up correctly. TriageAid suggests, and a person closes. Six weeks later, Ziad looks at the numbers for one analyst: 90 alerts with the suggestion "close", 90 closed, on average 11 seconds for each.</p>
+<p><strong>Before you read on:</strong> who decided about these alerts, the analyst or the tool? What would you ask before you judge the analyst?</p>
+<p>On paper it was the analyst. In fact it was probably the tool, because nobody checks an alert against its evidence in 11 seconds. But ask first. Perhaps the 90 alerts were copies of one known false alarm, and the analyst had checked the first one with care. Or perhaps the queue was so long that there was no time for more. Then the problem is the staffing or a noisy rule, and the analyst is only the place where you see it.</p>
+<p>In Session 4 you learned the term automation bias: people trust the result of a machine more than the evidence allows. It grows when a tool is usually right. After fifty good notes, the fifty-first gets less attention.</p>
+<p>These habits help against this:</p>
+<ul><li><strong>The person writes the reason.</strong> "Closed: agreed with note" is not a reason. "Closed: change record explains the restart" is one.
+</li>
+<li><strong>The tool shows its evidence before its suggestion.</strong> If the first thing on the screen is a green word, the eye stops there.
+</li>
+<li><strong>There is no button for closing many alerts at once</strong> on the word of the tool.
+</li>
+<li><strong>Somebody checks a sample.</strong> A second analyst reads ten closed alerts a week, chosen by chance, without seeing the note first.
+</li>
+<li><strong>"I do not agree" is easy.</strong> If it takes one click to agree and six fields to disagree, people will agree.
+</li>
+</ul>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>On Wednesday 7 July 2027 Mona Aswad, a SOC analyst, makes a proposal. Every day about 70 employees press the button "Report phishing". Each report creates a ticket. She wants to use TriageAid to sort them, and Ziad wants to know which part of the job it may do.</p>
+<h3 id="input">Input</h3>
+<p>Mona writes down the steps of the job as it is today:</p>
+<pre><code>1  Open the reported message.
+2  Look for other reports of the same message.
+3  Judge it: phishing, advertising or harmless.
+4  If it is phishing: have it removed from all mailboxes.
+5  Answer the employee.
+6  Close the ticket.</code></pre>
+<p>She leaves out all tickets that contain letters from customers. TriageAid is not approved for Customer data.</p>
+<h3 id="answer">Answer</h3>
+<p>Mona asks TriageAid itself which steps it can take over. It answers: "I can support all six steps and close about 80 per cent of the tickets without human work."</p>
+<h3 id="check">Check</h3>
+<p>She does not use the answer. "80 per cent" has no source, and the tool has no function that closes a ticket. So she asks the four questions for each step.</p>
+<div class="t"><table><tr><th>Step
+</th><th>Rule enough?
+</th><th>Check possible?
+</th><th>Changes something?
+</th><th>Who
+</th></tr>
+<tr><td>1
+</td><td>no
+</td><td>yes
+</td><td>no
+</td><td>AI marks what is unusual, analyst reads
+</td></tr>
+<tr><td>2
+</td><td>yes: same sender, subject or link
+</td><td>yes
+</td><td>no
+</td><td>a rule in the ticket system
+</td></tr>
+<tr><td>3
+</td><td>no
+</td><td>yes
+</td><td>no, but steps 4 to 6 follow from it
+</td><td>AI suggests, analyst judges
+</td></tr>
+<tr><td>4
+</td><td>no
+</td><td>yes
+</td><td><strong>yes</strong>
+</td><td>analyst decides
+</td></tr>
+<tr><td>5
+</td><td>partly
+</td><td>yes
+</td><td>yes, a message goes out
+</td><td>standard text, chosen by the analyst
+</td></tr>
+<tr><td>6
+</td><td>no
+</td><td>yes
+</td><td><strong>yes</strong>
+</td><td>analyst
+</td></tr>
+</table></div>
+<p>Step 2 is the surprise. It costs the most time today, and it needs no AI at all.</p>
+<h3 id="decision">Decision</h3>
+<p>Ziad accepts the table with one addition: a report that TriageAid calls harmless is read by an analyst like all the others. The reason stands in his note: "A wrong 'harmless' ends the search for everybody who got the same message." Mona sets up the rule for step 2 first. She will look at step 3 again after four weeks, with numbers. The record says that TriageAid was asked, that its figure of 80 per cent had no source, and that it was not used.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A colleague says: "The assistant only lowers the severity from high to low. It does not close anything, so B5 is not touched." What do you answer?
+</li>
+</ol>
+<p>Answer: A lower severity decides who looks at the alert, and when. At the end of a busy night, "low" can mean that nobody looks at all. By the bank's note to B5 it is an action, so a person decides. The assistant may suggest the lower severity and name the row that speaks for it.</p>
+<ol start="2"><li>Which of these two needs an LLM: "warn us when a server has sent no logs for one hour", or "tell us in two sentences what happened in these 40 lines"?
+</li>
+</ol>
+<p>Answer: The second. The first is a clock and a limit, so a rule does it the same way every time. The second asks for text about material that is different each day, and a person can compare the two sentences with the 40 lines.</p>
+<ol start="3"><li>A script restarts a log collector by itself when no logs have arrived for ten minutes. Now somebody proposes that TriageAid should restart it "when this seems useful". Is there a difference at the bank?
+</li>
+</ol>
+<p>Answer: Yes. The script does one small action on a fixed condition, and a responsible person can approve it in advance. A restart can also be repeated without much harm. In the proposal, the assistant judges each case and chooses the moment. By B5 and its note, it may suggest the restart, and a person decides.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Automatic action</strong> — A step that a system carries out without asking a person each time; it should be small, approved in advance and easy to undo.
+</li>
+<li><strong>SIEM</strong> — A system that collects logs from many sources, searches them and raises alerts.
+</li>
+<li><strong>SOC (security operations centre)</strong> — The team that watches an organisation for attacks and reacts to them.
+</li>
+<li><strong>Triage</strong> — The first look at an alert: is it harmless, does it need a question, or must somebody act now?
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Four questions for each job: does a rule do it, can I check it, what if it is wrong and nobody notices, does it change something?
+</li>
+<li>AI helps to translate, shorten, suggest and draft, as long as the evidence is on the table.
+</li>
+<li>Closing an alert is a decision. A wrong closing removes the look that would have found the mistake.
+</li>
+<li>A suggestion can turn into a decision when people only agree. Reasons, samples and an easy "no" work against it.
+</li>
+<li><strong>At work this week:</strong> write down eight jobs of your team and sort them with the four questions. Look for the one that needs only a rule.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Opportunities for AI in cyber defence</em>, joint guidance of the cyber security centres of Australia, Canada, New Zealand and the United Kingdom, August 2026: <a href="https://www.ncsc.govt.nz/protect-your-organisation/opportunities-for-ai-in-cyber-defence/">https://www.ncsc.govt.nz/protect-your-organisation/opportunities-for-ai-in-cyber-defence/</a>
+</li>
+<li><em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</em> (NIST AI 600-1), National Institute of Standards and Technology: <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S07-lab.html">← Lab 07 — An incident with an agent, and its permissions</a><a href="S08-L02.html">S08-L02 — Evidence first, note second →</a></nav></main></body></html>

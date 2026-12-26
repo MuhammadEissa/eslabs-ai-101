@@ -1,0 +1,276 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S07-L01 — Only what the job needs | AI 101</title><meta name="description" content="Session 07: Securing AI 2: agents and operations"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/07-securing-ai-2-agents-and-operations/S07-L01-only-what-the-job-needs.md">View on GitHub</a></div></div><main><p class="ses">Session 07: Securing AI 2: agents and operations</p><h1>S07-L01 — Only what the job needs</h1><h2 id="overview">Overview</h2>
+<p>An assistant answers. An agent acts, again and again, until its job is done. So the most important security question is a simple one: what can it reach? In this lesson you limit an agent in three places, its tools, its identity and its permissions, and you use OWASP's list for agents to see what you have forgotten.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S07-O1</strong> Limit an agent's tools, identity and permissions, using OWASP's agentic list
+</li>
+</ul>
+<h2 id="1-a-tool-that-nobody-needs">1. A tool that nobody needs</h2>
+<p>Tamra Meals is a fictional company in Sharjah. It cooks lunches for 60 schools. Every afternoon somebody had to read the e-mails of 25 suppliers, compare the prices for vegetables, rice and milk, and write the orders for the next day. Since March an AI agent called Basket has done this work. Bassam, the purchasing manager, is happy with it. He gets an hour back each day.</p>
+<p>Rawan is the company's security engineer. She asks Bassam what Basket can do. "It compares prices and writes orders," he says. Then she opens the settings and reads the list of tools:</p>
+<pre><code>read_mail         compare_prices     create_order
+change_delivery   update_supplier    send_mail</code></pre>
+<p>"What is <code>update_supplier</code>?" she asks. Bassam does not know. The developer remembers: she wrote it in March for a plan that was dropped a week later. The tool can change every field of a supplier's record: the name, the address and the bank account to which Tamra Meals pays.</p>
+<p>Basket has never used the tool. But it reads e-mails from outside all day, and one of them could say that a supplier has a new bank account. A person in accounts would call the supplier. Basket might simply help.</p>
+<p>You need no attack to see the problem. <strong>The agent can do more than its job.</strong> The extra ability brings no benefit, only risk.</p>
+<h2 id="2-what-is-different-about-an-agent">2. What is different about an agent</h2>
+<p>In Session 3 you met the <strong>agent</strong>: a system in which a model chooses the next step by itself, uses tools, looks at the result and goes on until a goal is reached. In Session 6 you looked at an assistant with one or two tools. Three things change when it becomes an agent.</p>
+<ul><li><strong>Many steps from one request.</strong> A person says "order for tomorrow", and forty tool calls follow. Nobody sees each one.
+</li>
+<li><strong>Each result feeds the next step.</strong> An e-mail that the agent reads in step 3 can steer what it orders in step 9. You know this as indirect prompt injection, from Lesson S06-L02.
+</li>
+<li><strong>Speed.</strong> A wrong step can be repeated many times before anybody notices.
+</li>
+</ul>
+<p>The rule of Session 6 stays the same: assume that the model can be manipulated, and limit what follows. For an agent, "what follows" is everything that its tools can reach. So we limit three things.</p>
+<div class="t"><table><tr><th>Limit
+</th><th>Question
+</th><th>At Tamra Meals
+</th></tr>
+<tr><td><strong>Tools</strong>
+</td><td>What can it do at all?
+</td><td>Six tools, one of them unknown to the owner
+</td></tr>
+<tr><td><strong>Identity</strong>
+</td><td>As whom does it do it?
+</td><td>Basket signs in with Bassam's own account
+</td></tr>
+<tr><td><strong>Permissions</strong>
+</td><td>On what, how much, and for whom?
+</td><td>Every supplier, every amount
+</td></tr>
+</table></div>
+<p>People often treat the three as one. They are separate locks. You can take away a tool and still have an account that is far too strong. You can have a small account and give it to three programs, so that nobody knows which one acted.</p>
+<p>Security people have a name for the goal: <strong>least privilege</strong>. Give a person or a program only the access that the job needs, and only for as long as the job needs it. The UK's National Cyber Security Centre (NCSC) puts it for agents in the same way: the minimum access, for the shortest time required.</p>
+<h2 id="3-tools-start-from-the-job">3. Tools: start from the job</h2>
+<p>Do not begin with the list of tools and ask "Is this one dangerous?" Begin with the job, and write it in one or two sentences. Basket's job: <em>compare the prices of known suppliers, and prepare the orders for the next day.</em></p>
+<p>Now each tool needs a reason from this sentence. If there is none, it goes. It does not matter that it is practical or that nobody has misused it.</p>
+<p>Then look at the tools that stay, and make them <strong>narrow</strong>. A wide tool does many things with a free text. A narrow tool does one thing with a few checked values.</p>
+<div class="t"><table><tr><th>Wide
+</th><th>Narrow
+</th></tr>
+<tr><td>"Run a command on the server"
+</td><td>"Show the free space of the storage server"
+</td></tr>
+<tr><td>"Send an e-mail to any address"
+</td><td>"Send the order form to the address in the supplier's record"
+</td></tr>
+<tr><td>"Change a supplier's record"
+</td><td><em>not needed for this job</em>
+</td></tr>
+<tr><td>"Open any web page"
+</td><td>"Get today's price list from the market's page"
+</td></tr>
+</table></div>
+<p>The narrow tool for e-mail is worth a second look. The model does not choose the address. The application takes it from the record. So a text that talks the model into another address changes nothing.</p>
+<p>Reading tools need the same attention. They look harmless because they change nothing. But reading decides which outside text gets in, and which secrets are at hand when something goes wrong. An agent that reads letters from strangers, sees confidential data <em>and</em> can send messages has everything that a leak needs. If all three meet in one agent, take one away, or let a person approve each message.</p>
+<h3 id="before-you-read-on">Before you read on</h3>
+<p>Take Basket's six tools and its job sentence. For each tool, decide: keep, make narrower, or remove. Take two minutes. The worked example shows what Rawan decided.</p>
+<h2 id="4-identity-as-whom-does-it-act">4. Identity: as whom does it act?</h2>
+<p>Basket signs in to the ordering system with Bassam's own account. This was the quickest way in March. It has three bad results.</p>
+<ol><li><strong>The log says "Bassam".</strong> If a strange order appears, nobody can tell whether he or the agent wrote it.
+</li>
+<li><strong>Basket can do everything that Bassam can do,</strong> also in systems that have nothing to do with orders.
+</li>
+<li><strong>You cannot switch it off.</strong> If you block the account, the purchasing manager cannot work.
+</li>
+</ol>
+<p>A good identity for an agent has five features.</p>
+<ul><li><strong>Its own.</strong> One agent, one account, with a name that shows what it is. Two agents never share one.
+</li>
+<li><strong>An owner.</strong> A person whose name stands beside the account, who answers for it, and who reviews it.
+</li>
+<li><strong>Small.</strong> The account holds the rights of the job and no more. This is a second lock behind the tools: even if somebody adds a tool by mistake, the account has no right to use it.
+</li>
+<li><strong>Short.</strong> Long-lived passwords and keys can be stolen and used for months. Where the system allows it, the agent gets a sign-in for one task that ends by itself.
+</li>
+<li><strong>Easy to stop.</strong> One known switch turns it off, and other people keep working.
+</li>
+</ul>
+<h3 id="whose-rights-count">Whose rights count?</h3>
+<p>Often an agent works <em>for</em> a person. Then the question from Lesson S06-L01 returns: does it act with that person's rights, or with its own? If a kitchen assistant asks Basket for an order of 40,000 dirhams, and only Bassam may approve such a sum, Basket must not become a way round the rule. The application passes on who is asking. The action runs only if the agent <em>and</em> the person both have the right to it.</p>
+<p>And if nobody has signed in, for example because the request came by e-mail? Then there are no rights to use. The agent may sort the message and pass it to a person.</p>
+<h2 id="5-permissions-the-table">5. Permissions: the table</h2>
+<p>Write all of it in one table that the owner can read and sign. Four columns after the tool are enough.</p>
+<div class="t"><table><tr><th>Column
+</th><th>Question
+</th><th>Weak
+</th><th>Good
+</th></tr>
+<tr><td><strong>Scope</strong>
+</td><td>On what, and for whom?
+</td><td>"Orders"
+</td><td>"Only suppliers on the approved list, only for the next two days"
+</td></tr>
+<tr><td><strong>Approval</strong>
+</td><td>Who says yes before it happens?
+</td><td>"If necessary"
+</td><td>"Bassam, above 3,000 dirhams"
+</td></tr>
+<tr><td><strong>Limit</strong>
+</td><td>How much, how often, until when?
+</td><td>"Reasonable use"
+</td><td>"At most 30 orders a day; then it stops"
+</td></tr>
+<tr><td><strong>Reason</strong>
+</td><td>Which part of the job needs it?
+</td><td>"Useful"
+</td><td>"Prepare the orders for the next day"
+</td></tr>
+</table></div>
+<p>Three tests show whether a row is good.</p>
+<ul><li><strong>Who enforces it?</strong> The application, the ordering system or the account. If the answer is "it stands in the instructions", then nothing enforces it. You know this from Session 6.
+</li>
+<li><strong>What happens at the limit?</strong> The agent stops, and a person hears about it. If the limit only writes a line into a log, the agent goes on.
+</li>
+<li><strong>Can the agent change the row?</strong> An agent that may edit its own settings, or that has an administrator account, has no limits.
+</li>
+</ul>
+<p>Last, ask how much the agent decides by itself. This is its <strong>autonomy</strong>. Often a smaller amount is enough: Basket could prepare all orders and leave the sending to a person. OWASP's authors advise the same for agents: avoid autonomy that you do not need.</p>
+<h2 id="6-owasps-list-for-agents">6. OWASP's list for agents</h2>
+<p><strong>Checked on 26 December 2026.</strong></p>
+<p>In Lesson S06-L05 you used OWASP's Top 10 for LLM Applications. For agents there is a second list, the <em>OWASP Top 10 for Agentic Applications 2026</em>. The document is dated December 2025 and carries the year 2026 in its name. Use both lists together: the first one looks at the model as a part of an application, the second at a system that plans and acts. The words in the second column are ours.</p>
+<div class="t"><table><tr><th>Id and title
+</th><th>In our words
+</th><th>A question for your table
+</th></tr>
+<tr><td>ASI01:2026 Agent Goal Hijack
+</td><td>Somebody turns the agent toward another goal, often through a text that it reads
+</td><td>Which outside texts reach it?
+</td></tr>
+<tr><td>ASI02:2026 Tool Misuse and Exploitation
+</td><td>The agent uses a tool that it is allowed to use, in a harmful way
+</td><td>What is the worst that each tool can do?
+</td></tr>
+<tr><td>ASI03:2026 Identity and Privilege Abuse
+</td><td>Rights are borrowed, inherited or shared, and reach too far
+</td><td>As whom does it act, and who else uses this account?
+</td></tr>
+<tr><td>ASI04:2026 Agentic Supply Chain Vulnerabilities
+</td><td>A tool, model or other part from outside is bad or has been changed
+</td><td>Where does each part come from? (Lesson S07-L03)
+</td></tr>
+<tr><td>ASI05:2026 Unexpected Code Execution (RCE)
+</td><td>The agent writes or starts program code that does harm
+</td><td>Can it run code at all, and where?
+</td></tr>
+<tr><td>ASI06:2026 Memory &amp; Context Poisoning
+</td><td>False information stays in the agent's memory and shapes later work
+</td><td>What does it remember, and who can write there?
+</td></tr>
+<tr><td>ASI07:2026 Insecure Inter-Agent Communication
+</td><td>Agents believe messages from other agents without a check
+</td><td>How does one agent know who is speaking?
+</td></tr>
+<tr><td>ASI08:2026 Cascading Failures
+</td><td>One mistake runs on through several agents and systems
+</td><td>What stops the second step after a wrong first one?
+</td></tr>
+<tr><td>ASI09:2026 Human-Agent Trust Exploitation
+</td><td>People trust the agent too much and approve what they should question
+</td><td>What does the person see before a yes? (Lesson S07-L02)
+</td></tr>
+<tr><td>ASI10:2026 Rogue Agents
+</td><td>An agent no longer does its job, and works against it
+</td><td>Who would notice, and who can switch it off?
+</td></tr>
+</table></div>
+<p><strong>How to use it.</strong> Fill in your permission table first. Then go through the ten questions. The first three belong to every agent, and they are the reason for the table. ASI07:2026 matters only if several agents work together. If a title does not fit, write "does not apply" and one reason. RCE in the fifth title is short for <em>remote code execution</em>: an outsider can run code on your system.</p>
+<p><strong>Write the year.</strong> You know the rule from Lesson S06-L05. It has one more reason here. This document names entries of the LLM list by their numbers of 2025, because the 2026 edition came later. So LLM06:2025 in it means Excessive Agency, which is now LLM03:2026.</p>
+<p><strong>When two titles fit,</strong> use the rule from Lesson S06-L05: choose the title that names what you will repair. If you will tighten the limit of an allowed tool, take ASI02:2026. If you will take away a right, take ASI03:2026. If you will close the way in for a text, take ASI01:2026.</p>
+<p><strong>One minute.</strong> Which title fits? (a) Two agents share one account. (b) An agent believes a false note that it saved last month. (c) A manager approves because the agent sounds sure. Choose before you read on.</p>
+<p>Our answers: (a) ASI03:2026, (b) ASI06:2026, (c) ASI09:2026.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>Bassam wants Basket to work through the summer holidays, when he is away for two weeks. The managing director asks Rawan: "Under which conditions can we agree?"</p>
+<h3 id="input">Input</h3>
+<p>Rawan has the list of six tools, the ordering system's list of rights, and the job sentence from section 3. She leaves out the e-mails of the suppliers, because the prices in them are confidential and her question does not need them.</p>
+<h3 id="answer">Answer</h3>
+<p>This is what the system can do today. Basket uses Bassam's account. It can order from any supplier for any amount, move any delivery, change bank accounts and write to every address. The instructions say "Order only what is needed". No program checks this.</p>
+<h3 id="check">Check</h3>
+<p>Rawan goes through the tools with the job in her hand. She compares each row with the rights of the account, because a tool that has gone may leave its right behind.</p>
+<div class="t"><table><tr><th>Tool
+</th><th>Decision and scope
+</th><th>Approval
+</th><th>Limit
+</th></tr>
+<tr><td><code>read_mail</code>
+</td><td>Keep; only the mailbox for price lists
+</td><td>None
+</td><td>Only mails from today
+</td></tr>
+<tr><td><code>compare_prices</code>
+</td><td>Keep
+</td><td>None
+</td><td>None needed: it changes nothing
+</td></tr>
+<tr><td><code>create_order</code>
+</td><td>Narrower; approved suppliers, next two days
+</td><td>Deputy, above 3,000 dirhams
+</td><td>30 orders a day, then stop
+</td></tr>
+<tr><td><code>change_delivery</code>
+</td><td>Remove; not in the job
+</td><td>Bassam or his deputy, by hand
+</td><td>None needed
+</td></tr>
+<tr><td><code>update_supplier</code>
+</td><td>Remove; not in the job
+</td><td>Accounts, after a call to the supplier
+</td><td>None needed
+</td></tr>
+<tr><td><code>send_mail</code>
+</td><td>Narrower; order form to the address in the record
+</td><td>None
+</td><td>One for each order
+</td></tr>
+</table></div>
+<p>With OWASP's list she finds one more point. ASI06:2026 asks what the agent remembers. Basket keeps notes such as "supplier 14 is always late". Nobody has ever read them. She adds: Bassam or his deputy reads the notes every Friday and can delete them.</p>
+<p>ASI10:2026 asks who can switch it off. Today only the developer can. She adds the deputy.</p>
+<h3 id="decision">Decision</h3>
+<p>Rawan recommends "yes, with conditions". Basket gets its own account, <code>agent-basket</code>, with rights for orders only. Bassam stays the owner, and his deputy takes over for the two weeks. The two unneeded tools are removed, and the developer shows that the account can no longer change a supplier's record.</p>
+<p>Bassam asks whether Basket is safe now. Rawan writes: "It can still order too much rice because of a strange e-mail. It can no longer order more than 30 times a day, pay a stranger or do it in your name." The managing director signs this sentence. Rawan records the table, the date and the edition of OWASP's list, and sets a review for September.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A travel office removes the tool "cancel booking" from its agent. The agent's account keeps the right to cancel. Why should a reviewer still object?
+</li>
+</ol>
+<p>Answer: The tools and the account are two locks. If a tool is added again by mistake, or if somebody else gets hold of the account, the right is still there. Take it away from the account too.</p>
+<ol start="2"><li>An agent signs in with the account of the team leader, "because the leader is responsible for it anyway". Name two problems.
+</li>
+</ol>
+<p>Answer: The log cannot show whether the leader or the agent acted, and the agent has all of the leader's rights. It is also hard to stop: blocking the account stops the leader too. The agent needs its own account, with the leader named as the owner.</p>
+<ol start="3"><li>A shop's agent may give discounts. It has the right to do so, and one night it gives 70 per cent to 200 customers. Which title of OWASP's agentic list fits first, and which column of the table was too weak?
+</li>
+</ol>
+<p>Answer: ASI02:2026 Tool Misuse and Exploitation, because the agent used a tool that it was allowed to use, in a harmful way. The limit was missing: a highest discount, and a number for each day after which the agent stops.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Autonomy</strong> — How much an AI system decides and does without asking a person.
+</li>
+<li><strong>Least privilege</strong> — The rule that a person or a program gets only the access that the job needs, and only for as long as the job needs it.
+</li>
+<li><strong>OWASP Top 10 for Agentic Applications</strong> — A list by the OWASP foundation of ten risks in systems that plan and act with AI; the current edition is 2026.
+</li>
+<li><strong>Permission table</strong> — A table that says for each tool of an agent its scope, its approval, its limit and the reason for it.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Start from the job in one sentence. A tool without a reason in this sentence goes.
+</li>
+<li>Tools, identity and permissions are three locks. Check each one.
+</li>
+<li>An agent has its own small account, an owner and a switch. It never works with a person's account.
+</li>
+<li>A limit is enforced by a program, and at the limit the agent stops.
+</li>
+<li><strong>At work this week:</strong> ask for the list of tools of one agent or automation that your team uses. Mark each tool that its owner cannot explain.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>OWASP Top 10 for Agentic Applications 2026</em>, OWASP GenAI Security Project, OWASP Foundation: <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/</a>
+</li>
+<li><em>LLM03:2026 Excessive Agency</em>, OWASP GenAI Security Project: <a href="https://genai.owasp.org/llm2026/llm032026-excessive-agency/">https://genai.owasp.org/llm2026/llm032026-excessive-agency/</a>
+</li>
+<li><em>Thinking carefully before adopting agentic AI</em>, National Cyber Security Centre, 15 May 2026: <a href="https://www.ncsc.gov.uk/blogs/thinking-carefully-before-adopting-agentic-ai">https://www.ncsc.gov.uk/blogs/thinking-carefully-before-adopting-agentic-ai</a>
+</li>
+</ul>
+<p>The titles of the ten risks are from OWASP and are used under the licence CC BY-SA 4.0 (<a href="https://creativecommons.org/licenses/by-sa/4.0/">https://creativecommons.org/licenses/by-sa/4.0/</a>). The descriptions and questions beside them are written by this course.</p>
+<nav class="pn" aria-label="Lessons"><a href="S06-lab.html">← Lab 06 — The security review of a patient assistant</a><a href="S07-L02.html">S07-L02 — Where a person must say yes →</a></nav></main></body></html>

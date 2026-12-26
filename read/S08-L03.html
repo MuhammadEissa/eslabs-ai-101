@@ -1,0 +1,259 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S08-L03 — It runs, but does it find? | AI 101</title><meta name="description" content="Session 08: AI in the SOC"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/08-ai-in-the-soc/S08-L03-it-runs-but-does-it-find.md">View on GitHub</a></div></div><main><p class="ses">Session 08: AI in the SOC</p><h1>S08-L03 — It runs, but does it find?</h1><h2 id="overview">Overview</h2>
+<p>You run a new search, and the result is empty. No error, no hits. Is that good news? This lesson shows how to describe what you need, how to read a drafted search line by line, and how to test it with events whose answer you know.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S08-O3</strong> Draft and check queries and detections
+</li>
+</ul>
+<h2 id="1-twenty-five-accounts-one-address">1. Twenty-five accounts, one address</h2>
+<p>It is Thursday 8 July 2027 at Gulf Meridian Bank. Rana Saleh, the detection engineer, has read a warning from another bank. Somebody there tried one common password on many accounts, once on each. This is called <strong>password spraying</strong>. No account gets locked, because each one sees a single failure.</p>
+<p>Rana wants to see such attempts against the VPN, the protected way into the bank's network from outside. A <strong>query</strong> is a written question to a log system. In this course we also call it a search. She asks TriageAid, the bank's assistant:</p>
+<blockquote><p>Write a Splunk search that finds password spraying against our VPN.</p>
+</blockquote>
+<p>Splunk is the product that the bank uses to collect and search its logs. This comes back:</p>
+<pre><code>index=gmb_vpn action=failure earliest=-24h
+| bin _time span=10m
+| stats count AS failures BY _time, user, src
+| where failures &gt;= 20</code></pre>
+<p>You do not need to write searches. You need to follow what each line does, and the next line works on its result:</p>
+<div class="t"><table><tr><th>Line
+</th><th>In words
+</th></tr>
+<tr><td>1
+</td><td>Take the failed sign-ins from the VPN log of the last 24 hours
+</td></tr>
+<tr><td>2
+</td><td>Cut the time into boxes of ten minutes
+</td></tr>
+<tr><td>3
+</td><td>Count the failures for each box, each account (<code>user</code>) and each address (<code>src</code>)
+</td></tr>
+<tr><td>4
+</td><td>Show only the lines with 20 failures or more
+</td></tr>
+</table></div>
+<p>Here are three made-up mornings.</p>
+<div class="t"><table><tr><th>Case
+</th><th>What happened between 10:00 and 10:09
+</th></tr>
+<tr><td>1
+</td><td>One address tried 25 accounts, once each
+</td></tr>
+<tr><td>2
+</td><td>One employee mistyped the password 22 times
+</td></tr>
+<tr><td>3
+</td><td>One address tried 6 accounts, twice each
+</td></tr>
+</table></div>
+<p><strong>Before you read on:</strong> which cases does the search show? Which one does Rana want?</p>
+<p>The search shows only case 2, a person with a sticky keyboard. In case 1 it counts 25 separate lines with one failure each, and none of them reaches 20. That is the attack that Rana is looking for.</p>
+<p>The search is correct Splunk. It runs, and it answers a question: "Which account has failed very often from one address?" It is a good question. But it is not Rana's question.</p>
+<h2 id="2-repair-the-question-then-the-search">2. Repair the question, then the search</h2>
+<p>What went wrong began with the request. "Password spraying" is a name, and the assistant filled in what is usual for failed sign-ins: count them. Rana's second request describes the behaviour:</p>
+<pre><code>Task: a Splunk search for our VPN log, index gmb_vpn.
+Fields: _time, user (the account), src (the address), action (success or failure).
+What I look for: one address that fails on 20 or more DIFFERENT accounts within
+ten minutes. The number of failures for one account does not matter.
+Not wanted: one person who mistypes the password many times.
+Also give me: each line in plain words, and what this search will miss.</code></pre>
+<p>This is the draft that comes back:</p>
+<pre><code>index=gmb_vpn action=failure earliest=-24h
+| bin _time span=10m
+| stats dc(user) AS accounts, count AS failures BY _time, src
+| where accounts &gt;= 20</code></pre>
+<p>Two things have changed. <code>dc</code> stands for "distinct count": how many different values. And the account has left the end of line 3, so the counting is now done for each address and not for each account.</p>
+<p>Case 1 gives one line with 25 accounts, and it is shown. Case 2 gives one account, and it is not shown. Case 3 gives six accounts, and it is not shown either. Is case 3 harmless? The search cannot say. Rana chose the number 20, and she must know what lies below it.</p>
+<p>A good request for a search has five parts. They are the parts from Session 4, with other contents:</p>
+<ol><li><strong>The behaviour in words,</strong> with numbers: who does what, how often, in what time.
+</li>
+<li><strong>The log and its fields.</strong> If you do not name them, the assistant takes names that are common elsewhere.
+</li>
+<li><strong>What is not wanted.</strong> One harmless example says more than "avoid false alarms".
+</li>
+<li><strong>The product and its version,</strong> because the languages change.
+</li>
+<li><strong>An explanation in words, and the gaps.</strong> You will check both.
+</li>
+</ol>
+<p>What did Rana keep out? Real accounts, addresses and passwords. TriageAid is approved for them, but the task does not need them. The names of the fields are enough.</p>
+<h2 id="3-test-it-with-events-that-you-know">3. Test it with events that you know</h2>
+<p>An explanation from the assistant is useful for reading. It is no proof. If the model has misunderstood the task, the explanation may describe what you wanted, and not what the search does. In Session 4 you tested a spreadsheet formula with values whose result you knew. For a search you do the same with a few test events.</p>
+<p>You need four kinds:</p>
+<div class="t"><table><tr><th>Test event
+</th><th>Why
+</th></tr>
+<tr><td>One that <strong>must</strong> be found
+</td><td>shows that the search can find anything at all
+</td></tr>
+<tr><td>One that looks similar and must <strong>not</strong> be found
+</td><td>shows that it does not simply show everything
+</td></tr>
+<tr><td>One exactly <strong>on the limit</strong>
+</td><td>20 accounts: in or out?
+</td></tr>
+<tr><td>One that <strong>falls between two boxes</strong>
+</td><td>shows a gap that is easy to forget
+</td></tr>
+</table></div>
+<p>The fourth kind needs an explanation. Line 2 cuts the time into boxes: 10:00 to 10:10, 10:10 to 10:20, and so on. <strong>Before you read on:</strong> one address tries 24 accounts, 12 of them from 10:05 to 10:09 and 12 from 10:10 to 10:14. What does the second search show?</p>
+<p>Nothing. The first box holds 12 accounts, and the second box also holds 12. Together they are 24 in ten minutes, more than enough. But the search never puts them together.</p>
+<p>Is the search useless, then? No. It has a gap, and now somebody knows it. Rana can lower the number, let the search run with boxes that overlap, or accept the gap and write it down. All three are honest.</p>
+<h3 id="write-the-test-first">Write the test first</h3>
+<p>Decide which events must be found <strong>before</strong> you read the drafted search. If you write the test afterwards, you will test what the search does, and not what you need. An assistant can help you to invent test events. Ask for them in a separate step, and decide yourself what the right answer is for each.</p>
+<h2 id="4-where-errors-like-to-hide">4. Where errors like to hide</h2>
+<p>A search can go wrong in the grammar. That is the easy case, because the product complains. The dangerous errors are silent. Go through a draft with these questions:</p>
+<div class="t"><table><tr><th>Question
+</th><th>What can be wrong
+</th></tr>
+<tr><td><strong>Which log?</strong>
+</td><td>It searches a log that does not hold the event, or that covers only some of the computers
+</td></tr>
+<tr><td><strong>Which field?</strong>
+</td><td>The name exists elsewhere, but not in your log
+</td></tr>
+<tr><td><strong>What is counted, and for each what?</strong>
+</td><td>Failures in place of accounts, as in section 1
+</td></tr>
+<tr><td><strong>Which time?</strong>
+</td><td>The period, the clock of the log, the boxes
+</td></tr>
+<tr><td><strong>Who is left out?</strong>
+</td><td>A line that removes accounts or computers "to reduce noise"
+</td></tr>
+<tr><td><strong>How are AND and OR joined?</strong>
+</td><td>The groups are not the ones that you meant
+</td></tr>
+</table></div>
+<p>Three of them deserve a closer look.</p>
+<h3 id="the-clock-of-the-log">The clock of the log</h3>
+<p>Many logs write UTC, a common world time. The bank's time is four hours ahead. <strong>Before you read on:</strong> you want the sign-ins from 12:00 to 14:00 bank time. Which hours do you search in the log?</p>
+<p>From 08:00 to 10:00. If you forget it, the search runs and shows other people's sign-ins. Always write the zone beside a time.</p>
+<h3 id="the-wrong-field-and-the-empty-result">The wrong field, and the empty result</h3>
+<p>Suppose that the draft says <code>outcome=failure</code>, but the bank's field is called <code>action</code>. Splunk does not know that you made a mistake. It looks for events with this field, finds none and shows zero results. Zero results can mean three things:</p>
+<ul><li>nothing has happened;
+</li>
+<li>the search looks in the wrong place;
+</li>
+<li>the log has not arrived.
+</li>
+</ul>
+<p>So <strong>an empty result is not good news until the test event has been found.</strong> When a new search finds nothing, change one thing: search for something that is surely there, for example all failed sign-ins of yesterday. If that is empty too, the problem is the search or the log.</p>
+<h3 id="and-or-and-brackets">AND, OR and brackets</h3>
+<p>Rana wants failed sign-ins on the servers GMB-RDS01 or GMB-RDS02. The draft says:</p>
+<pre><code>computer A OR computer B AND failure</code></pre>
+<p>Does "failure" belong to both computers, or only to B? In Splunk, the answer depends on the command. The <code>search</code> command joins OR first and AND afterwards. The <code>where</code> command does it the other way round. Splunk's own manual points out the difference (read in version 10.9, December 2026). An assistant may mix them up, and a person may too.</p>
+<p>You need not remember which is which. Use brackets, and ask for them:</p>
+<pre><code>(computer A OR computer B) AND failure</code></pre>
+<h2 id="5-from-a-search-to-a-detection">5. From a search to a detection</h2>
+<p>Rana's search answers a question once. A <strong>detection</strong> is a search that runs again and again and raises an alert when it finds something. This makes its errors more expensive. A bad search wastes an afternoon. A bad detection wakes people every night, or it stays silent for a year while everybody feels safe.</p>
+<p>So a detection needs a page of text beside the search. An assistant can draft this page well, because the material is all there:</p>
+<div class="t"><table><tr><th>Part
+</th><th>For the spraying detection
+</th></tr>
+<tr><td>Goal
+</td><td>Show one address that fails on 20 or more accounts within ten minutes
+</td></tr>
+<tr><td>Data
+</td><td>VPN log: account, address, result
+</td></tr>
+<tr><td>What it misses
+</td><td>Slow attempts; many addresses; attempts across two boxes
+</td></tr>
+<tr><td>Known harmless reasons
+</td><td>A new device of a partner company with one shared address
+</td></tr>
+<tr><td>First steps for the analyst
+</td><td>Did one of the accounts sign in afterwards, from the same address?
+</td></tr>
+<tr><td>Test events
+</td><td>The four kinds from section 3
+</td></tr>
+</table></div>
+<p>Read the row "What it misses" twice. Assistants like to end with "This detection reliably identifies password spraying". Take out such words, and ask what an attacker would have to do to stay below the line. In the bank's log, 19 accounts in ten minutes are enough.</p>
+<h3 id="who-switches-it-on">Who switches it on?</h3>
+<p>Changing a detection changes a security system. By rule B5 of the bank's AI policy, AI may suggest such a step and never decide it. At the bank, a second analyst reads the search, the page and the tests. Then the detection runs for two weeks with its alerts on a separate list. Only after this does it reach the normal queue.</p>
+<p>This way is older than AI. It becomes more important with AI, because drafts are now cheap. If a team can produce ten detections in a morning, the slow part is the testing. Do not measure the team by the number of drafts.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>On Friday 9 July 2027 the bank's card department asks for a detection: tell us if one employee raises the spending limit of ten or more different cards within one hour. Rana has to deliver it, and the card department will act on the alerts.</p>
+<h3 id="input">Input</h3>
+<p>Rana gives TriageAid the behaviour in words and the names of the five fields: time, account, card, old limit, new limit. The log itself stays out. It is about identifiable customers, and TriageAid is not approved for Customer data. She also asks for a form that belongs to no product, so that the card department can read it.</p>
+<h3 id="answer">Answer</h3>
+<pre><code>1  read   card log, last 24 hours
+2  keep   new limit is not equal to old limit
+3  count  rows for each account and each hour
+4  show   accounts with a count of 10 or more</code></pre>
+<p>"This detection finds every employee who raises limits unusually often," says the text below it.</p>
+<h3 id="check">Check</h3>
+<p>Rana wrote four test events before she asked. All are invented.</p>
+<div class="t"><table><tr><th>Test event
+</th><th>Wanted?
+</th><th>Draft
+</th></tr>
+<tr><td>T1: 11 different cards raised, 10:05 to 10:40
+</td><td>yes
+</td><td>found
+</td></tr>
+<tr><td>T2: 14 different cards <strong>lowered</strong> after a warning about fraud
+</td><td>no
+</td><td>found
+</td></tr>
+<tr><td>T3: one card raised 10 times in small steps
+</td><td>no
+</td><td>found
+</td></tr>
+<tr><td>T4: 10 different cards raised, 10:50 to 11:15
+</td><td>yes
+</td><td>not found
+</td></tr>
+</table></div>
+<p>T2 shows that line 2 accepts every change, also a lower limit. T3 shows that line 3 counts rows and not cards. T4 is cut at 11:00, because line 3 counts for each clock hour.</p>
+<h3 id="decision">Decision</h3>
+<p>She corrects three lines:</p>
+<pre><code>1  read   card log, last 60 minutes
+2  keep   new limit is higher than old limit
+3  count  different cards for each account</code></pre>
+<p>Line 4 stays as it is. There is no clock hour in the detection any more. The detection runs every ten minutes, each time over the last 60. T1 is still found, T2 and T3 are not. At 11:20 the search reads from 10:20 to 11:20, and T4 is found.</p>
+<p>A gap remains. If somebody spreads ten cards over almost the whole hour, for example from 10:05 to 11:01, the run at 11:00 comes too early for the last card and the run at 11:10 no longer sees the first. Rana crosses out "every employee" and writes down what the detection misses: this case, nine cards in an hour, and two employees who share the work. A second analyst reads it, and for two weeks its alerts go to a separate list. The record says: "Draft by TriageAid, 9 July 2027. Checked with four test events. Changed: lines 1, 2 and 3, the schedule, the text about its limits."</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A new detection has raised no alert for three months. The team is pleased. What do you ask?
+</li>
+</ol>
+<p>Answer: Has it ever found a test event in the real system? If not, silence may mean that the log is missing, that a field name is wrong or that the limit is too high. Run a planned test, with the permission of the responsible person, and see whether the alert arrives.</p>
+<ol start="2"><li>An assistant explains its search line by line, and each explanation agrees with your request. Why do you still use test events?
+</li>
+</ol>
+<p>Answer: The explanation is text from the same source as the search. It may describe what you asked for and not what the line does. A test event with a known answer shows what the search really finds.</p>
+<ol start="3"><li>The first draft ends with an error message. You paste the message back, and the second draft runs. A colleague says: "Solved." What is still open?
+</li>
+</ol>
+<p>Answer: Only the grammar is solved. The product now understands the search, but nobody knows whether the search does what you need. The second draft may also have changed more than the error. Read each line again and run your test events.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Detection</strong> — A search that runs regularly and raises an alert when it finds the described behaviour.
+</li>
+<li><strong>Password spraying</strong> — Trying one or a few common passwords on many accounts, so that no single account shows many failures.
+</li>
+<li><strong>Query</strong> — A written question to a log system or database; in this course also called a search.
+</li>
+<li><strong>Test event</strong> — A made-up or planned event whose right result is known before the search runs.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Describe the behaviour, the log, the fields and what is not wanted. A name alone brings back the usual search.
+</li>
+<li>Read each line in words, and ask what is counted, for each what.
+</li>
+<li>Test with known events: one to find, one to leave out, one on the limit, one between two boxes.
+</li>
+<li>An empty result is not good news until a test event has been found.
+</li>
+<li><strong>At work this week:</strong> take one detection that never fires, and find out when it last found a test event. In GRC: choose one detection that an audit relies on, and ask for its last test.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>stats</em>, <em>bin</em>, <em>search</em> and <em>where</em>, Splunk Enterprise 10.9 SPL Search Reference, Splunk: <a href="https://help.splunk.com/en/splunk-enterprise/spl-search-reference/10.9/search-commands/stats">https://help.splunk.com/en/splunk-enterprise/spl-search-reference/10.9/search-commands/stats</a>
+</li>
+<li><em>LLM07:2026 Misinformation</em>, OWASP: <a href="https://genai.owasp.org/llm2026/llm072026-misinformation/">https://genai.owasp.org/llm2026/llm072026-misinformation/</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S08-L02.html">← S08-L02 — Evidence first, note second</a><a href="S08-L04.html">S08-L04 — What the next shift must know →</a></nav></main></body></html>

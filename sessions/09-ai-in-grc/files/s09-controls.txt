@@ -1,0 +1,23 @@
+GULF MERIDIAN BANK (fictional)                         Data class: Internal
+Control library, state of 2 August 2027. This extract holds every control for
+suppliers and for sign-in.
+
+C21  Access request. The IT Service Desk opens all supplier accounts, and only after
+     the contract owner has signed the form. The form cannot be sent without a
+     purpose and an end date.
+C22  Personal supplier accounts. Each supplier account is opened for one named
+     person. A daily report shows accounts that more than one person has used. The
+     Identity team closes them on the same day.
+C23  MFA from outside. Every sign-in from outside the bank needs MFA. The control
+     works on the account group STAFF. Supplier accounts are in the group EXTERNAL.
+C24  Automatic end. Every night at 01:00, a program disables all supplier accounts
+     whose end date was the day before.
+C25  Yearly account review. In January, each head of department goes through all
+     accounts that the department uses, staff and suppliers, and signs the list.
+C26  Session recording. The bank records every supplier session on a payment
+     system. It keeps the recordings for 90 days.
+C27  Incident clause. Every supplier contract, old or new, holds the same clause:
+     the supplier reports a security incident to the bank within 24 hours after it
+     learns of it. Procurement checks this before each signature.
+C28  Supplier questionnaire. Every two years, Procurement asks each supplier 20
+     questions about its security.

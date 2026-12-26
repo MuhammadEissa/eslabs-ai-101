@@ -1,0 +1,28 @@
+AL NOOR HEALTH (fictional)
+Fact sheet: how AnhAssist makes an answer
+Written by the AI programme lead, Thursday 20 May 2027
+
+F1  AnhAssist uses the LLM of a supplier. The supplier did the pre-training,
+    the fine-tuning and the training with human feedback. The hospital has
+    changed nothing in the model.
+
+F2  The training data ends on 30 June 2026. Public web pages were part of it,
+    among them the hospital's own website. No internal document was part of it.
+
+F3  The supplier does not train on what our staff type. Every new conversation
+    starts without the earlier ones.
+
+F4  For every question, the application first searches a copy of the staff
+    handbook. It puts up to three passages into the context. Only then does the
+    model write. The copy is made on the first day of each month. The last one
+    was made on 1 May 2027.
+
+F5  The context of an answer holds the hospital's instructions, the
+    conversation and the passages. Nothing else is in it. The application does
+    not add anything about the person who is asking.
+
+F6  AnhAssist has no connection to the rota program, the staff directory, the
+    HR system or the hospital's website.
+
+F7  The model returns text. It cannot send, book or change anything, and it
+    cannot start a second search.

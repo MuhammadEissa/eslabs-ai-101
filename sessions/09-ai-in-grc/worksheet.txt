@@ -1,0 +1,40 @@
+Lab 09 deliverable: four AI papers, checked against their sources
+
+Write straight into this template. Short lines are enough. Use only the fictional bank, and no data of a real employer. One text answer of at most 18,000 characters, no attachment.
+
+PART 1. THE RULES FOR CONTRACT OWNERS
+Statement | correct or wrong | requirement, and a few words if it is wrong
+D1 |
+(continue to D6)
+Corrections (statement | words that must stand there | source):
+A requirement that is left out:
+
+PART 2. THE CONTROL MAPPING
+Row | correct or wrong | lines of the standard and the library
+M1 |
+(continue to M7)
+Corrections (row | what should stand there | coverage):
+
+PART 3. THE RISK REGISTER
+Row | correct or wrong | evidence
+K1 |
+(continue to K4)
+Corrections (row | cell | new content):
+Who decides whether the bank accepts risk K2:
+Who may approve an exception to the standard:
+
+PART 4. THE EVIDENCE
+Item | enough or not enough | what it really shows
+E1 |
+(continue to E4)
+What I would ask for (item | record):
+
+PART 5. THE AUDIT TRAIL
+- Sources (already filled in): standard GMB-STD-022, version 2, 1 July 2027; control library, 2 August 2027; working rules, version 1, 1 June 2027; workshop notes, 3 August 2027; evidence about January to June 2027; AI policy, version 1, 1 June 2027.
+- Tool, date and purpose:
+- Checked:
+- Changed (three examples from different tasks):
+- The line for one row that I corrected:
+
+PART 6. YOUR OWN USE OF AI IN THIS LAB
+- Which tool, for what, and what did you check or change? ("None" is a full answer.)

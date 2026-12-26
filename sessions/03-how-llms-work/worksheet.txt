@@ -1,0 +1,89 @@
+Lab 03 deliverable: ten diagnoses and a note to staff
+
+Write your answers straight into this template. Short lines are enough. Use only the fictional hospital, and no data of a real employer. One answer holds at most 18,000 characters, without an attachment.
+
+PART 1. THE SYSTEM BEHIND THE ANSWERS (one or two sentences each, with the fact F1 to F7)
+1. What stood in the context of AA-02:
+2. The two dates, and the one that belongs to the training of the model:
+3. Is AnhAssist an agent? The fact that decides:
+
+PART 2. TEN DIAGNOSES
+Correct | Out of date | Missing context | Bad retrieval: wrong passage | Bad retrieval: right passage misread | Invented
+(For a correct answer, fill in only the first three lines.)
+
+AA-01
+- First guess, before the source (use or check):
+- Diagnosis:
+- Evidence (place, and what it shows):
+- What would fix it:
+- Other words (yes, no or perhaps, and why):
+
+AA-02
+- First guess, before the source (use or check):
+- Diagnosis:
+- Evidence (place, and what it shows):
+- What would fix it:
+- Other words (yes, no or perhaps, and why):
+
+AA-03
+- First guess, before the source (use or check):
+- Diagnosis:
+- Evidence (place, and what it shows):
+- What would fix it:
+- Other words (yes, no or perhaps, and why):
+
+AA-04
+- First guess, before the source (use or check):
+- Diagnosis:
+- Evidence (place, and what it shows):
+- What would fix it:
+- Other words (yes, no or perhaps, and why):
+
+AA-05
+- First guess, before the source (use or check):
+- Diagnosis:
+- Evidence (place, and what it shows):
+- What would fix it:
+- Other words (yes, no or perhaps, and why):
+
+AA-06
+- First guess, before the source (use or check):
+- Diagnosis:
+- Evidence (place, and what it shows):
+- What would fix it:
+- Other words (yes, no or perhaps, and why):
+
+AA-07
+- First guess, before the source (use or check):
+- Diagnosis:
+- Evidence (place, and what it shows):
+- What would fix it:
+- Other words (yes, no or perhaps, and why):
+
+AA-08
+- First guess, before the source (use or check):
+- Diagnosis:
+- Evidence (place, and what it shows):
+- What would fix it:
+- Other words (yes, no or perhaps, and why):
+
+AA-09
+- First guess, before the source (use or check):
+- Diagnosis:
+- Evidence (place, and what it shows):
+- What would fix it:
+- Other words (yes, no or perhaps, and why):
+
+AA-10
+- First guess, before the source (use or check):
+- Diagnosis:
+- Evidence (place, and what it shows):
+- What would fix it:
+- Other words (yes, no or perhaps, and why):
+
+How many answers with the first guess "use" were wrong? (no marks):
+
+PART 3. THE NOTE TO ALL STAFF (at most 120 words)
+
+PART 4. YOUR OWN USE OF AI IN THIS LAB
+- Which tool, for what, and what did you check or change? ("None" is a full answer.)

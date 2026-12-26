@@ -1,0 +1,57 @@
+Lab 04 deliverable: a better request, a masked note and a checked answer
+
+Write your answers straight into this template, from the start of the lab. Use only the fictional hospital, and no data of a real employer. One answer holds at most 18,000 characters, without an attachment.
+
+PART 1. THE REQUEST
+- One thing that an assistant cannot know from the first request:
+- Version 1 (80 to 130 words)
+  Role:
+  Task:
+  Context:
+  Limits:
+  Output format:
+- The changed line:
+- Why, and how you will see that it worked:
+
+PART 2. THE MASKED NOTE
+- The masked note. The header and N1 are done. Continue with N2:
+
+INCIDENT NOTE, MASKED                                Data class: Internal
+
+Incident:    INC-ANH-2027-041
+Subject:     phishing message, one stolen staff sign-in
+Written by:  [STAFF-1], SOC shift lead, Tuesday 6 April 2027, 22:15
+Severity:    not rated yet; the day shift lead rates it on Wednesday
+Times:       6 April 2027, Gulf Standard Time, unless a line says otherwise
+
+N1   16:42  The mail gateway delivered a message, "Updated shift roster", to
+            14 staff accounts. Sender: [SENDER-1], from
+            [ADDRESS-1]. The link opens a copy of our sign-in page on
+            [DOMAIN-1].
+N2
+
+- Placeholder | Real value (one line for each item)
+  [STAFF-1] | Yousef Karam
+  [SENDER-1] | roster@staff-rota.example.net
+  [ADDRESS-1] | 198.51.100.252
+  [DOMAIN-1] | staff-rota.example.net
+  (continue)
+- The item with a different treatment, and the rule:
+- One detail that you left in, and why:
+
+PART 3. THE CHECK
+- Statement | Verdict | Line (and a few words if it is not supported or wrong)
+  A1 |
+  (continue to A10)
+- Corrected summary (at most 180 words; headings, bullets and list numbers do not count):
+
+PART 4. THE AI USE RECORD
+- Tool:
+- Date:
+- Purpose:
+- Checked:
+- Changed:
+- The sentence for the reader:
+
+PART 5. YOUR OWN USE OF AI IN THIS LAB
+- Which tool, for what, and what did you check or change? ("None" is a full answer.)

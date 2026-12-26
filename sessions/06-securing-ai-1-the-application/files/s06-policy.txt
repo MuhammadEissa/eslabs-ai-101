@@ -1,0 +1,33 @@
+AL NOOR HEALTH
+Rules for the review of Noor Guide (ANH-AI-02)
+Extract from policy ANH-POL-AI, version 1, 1 March 2027, with the security requirements for AI systems
+
+PART 1. AI USE RULES (the rules that matter for this review)
+
+R1  Use only approved AI tools for work. AnhAssist is approved for Public and Internal data.
+R2  Never enter Confidential or Patient data. Replace it with a placeholder such as [USER-1] first. Passwords, keys and tokens are removed completely, not replaced by a numbered placeholder.
+R5  AI may suggest, never decide, an action that affects a patient, an account or a system.
+
+R1 to R3 are for people who type into an AI tool (R3 is not printed here). An AI system that the hospital builds needs its own approval for each kind of data.
+
+Approval for Noor Guide, 15 April 2027. The hospital's AI steering group approved the pilot, and Lina Aziz, privacy officer, agreed for the data: in the pilot, Noor Guide may handle the appointment data of the patient who is signed in, for that patient only. It may not handle any other Patient data, and no Confidential data.
+
+PART 2. DATA CLASSES
+
+Public        Already published. Examples: visiting hours, clinic list.
+Internal      For staff; small harm if it leaks. Examples: procedures without system details, general meeting notes.
+Confidential  Real harm if it leaks. Examples: staff personal data, host names, addresses, accounts, open incidents, contracts.
+Patient       Anything about an identifiable patient. Examples: names, record numbers, appointments, diagnoses.
+
+PART 3. SECURITY REQUIREMENTS FOR AI SYSTEMS
+
+SR-1  Users see and change only what they are allowed to see and change. The application checks this for every request. The model does not decide it.
+SR-2  Users of an AI system can receive passages only from documents that they are allowed to read.
+SR-3  A named hospital employee reads and approves each document before an AI system can search it.
+SR-4  Text from users, from documents and from the model is untrusted. It is checked or made harmless before it is shown or acted on.
+SR-5  An action that affects a patient is shown to that patient in full, and happens only after the patient confirms it.
+SR-6  An instruction to the model does not count as an access control.
+SR-7  Logs show who asked, which documents and tools were used, and with what result. Named people read them, and they are deleted after 90 days.
+SR-8  The service owner accepts in writing whatever risk remains, before a system goes live.
+
+A breach of any requirement is a finding. The reviewer says which findings must be closed before the launch, and why.

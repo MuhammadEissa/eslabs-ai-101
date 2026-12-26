@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capstone — An adoption pack for a system that is new to you | AI 101</title><meta name="description" content="Session 10: Adopting AI safely"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/10-adopting-ai-safely/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 10: Adopting AI safely</p><h1>Capstone — An adoption pack for a system that is new to you</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/ai-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/10-adopting-ai-safely/files/s10-policy.txt" download>Capstone: AI use policy of Gulf Meridian Bank (TXT)</a></li><li><a href="../sessions/10-adopting-ai-safely/files/s10-rules.txt" download>Capstone: approval, risk method, security and contract requirements (TXT)</a></li><li><a href="../sessions/10-adopting-ai-safely/files/s10-request.txt" download>Capstone: the request for LetterPlover (TXT)</a></li><li><a href="../sessions/10-adopting-ai-safely/files/s10-design.txt" download>Capstone: design note (TXT)</a></li><li><a href="../sessions/10-adopting-ai-safely/files/s10-supplier.txt" download>Capstone: the supplier&#x27;s terms (TXT)</a></li><li><a href="../sessions/10-adopting-ai-safely/files/s10-trial.csv" download>Capstone: results of the trial (CSV)</a></li><li><a href="../sessions/10-adopting-ai-safely/files/s10-notes.txt" download>Capstone: notes on the trial and from talks (TXT)</a></li><li><a href="../sessions/10-adopting-ai-safely/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<ul><li><strong>AI101-S10-O1</strong> Write a business case with success measures
+</li>
+<li><strong>AI101-S10-O2</strong> Plan a pilot with limits and a stop rule
+</li>
+<li><strong>AI101-S10-O3</strong> Build the control set from governance, security and operations
+</li>
+<li><strong>AI101-S10-O4</strong> Brief executives, staff and auditors
+</li>
+<li><strong>AI101-S10-O5</strong> Plan review, change and retirement
+</li>
+</ul>
+<p>Time: at most 6 hours. The parts below take about 5 hours; the rest is a reserve. Work in four sittings. Look things up in the older lessons; do not read them again:</p>
+<div class="t"><table><tr><th>Sitting
+</th><th>Work
+</th><th>Look back at
+</th><th>Minutes
+</th></tr>
+<tr><td>1
+</td><td>This page, the template, all files once, Task 1
+</td><td>S05-L03, S10-L01
+</td><td>88
+</td></tr>
+<tr><td>2
+</td><td>Tasks 2 and 3
+</td><td>S05-L03, S06-L05, S07-L01
+</td><td>72
+</td></tr>
+<tr><td>3
+</td><td>Tasks 4 and 5
+</td><td>S10-L03, S07-L04, S07-L05
+</td><td>70
+</td></tr>
+<tr><td>4
+</td><td>Task 6, and the last check
+</td><td>S10-L02, S10-L04
+</td><td>75
+</td></tr>
+</table></div>
+<p><strong>Before you stop after a sitting,</strong> save your work and write one sentence into Part 6: what must the group know from today?</p>
+<p>You need a text editor and a calculator, but no AI tool.</p>
+<h2 id="scenario">Scenario</h2>
+<p>Gulf Meridian Bank is a fictional bank in the UAE. Its Card Disputes team wants an AI system that is new to you: <strong>LetterPlover</strong>, GMB-AI-07. It reads the letters of customers who dispute a card payment, and it drafts the replies. It has had a trial with old cases.</p>
+<p>It is Monday 20 September 2027. Sana Qasim, who leads the bank's team for governance, risk and compliance (GRC), writes to you:</p>
+<blockquote><p>The AI steering group decides on Thursday 30 September. It has the request from Card Disputes and nothing else. Ghada Rizk, who wrote it, has a real problem: her customers wait too long. Please do not treat her as an opponent.</p>
+<p>I need one adoption pack in six parts: a short set of papers on which the group can decide. Read what people wrote, check it against the other files, and tell the group what you would do. I will defend your recommendation, whatever it is, if I can see where it comes from.</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<p>Open the template "Capstone deliverable" now, and write your answers straight into it. Read all files once before you write.</p>
+<div class="t"><table><tr><th>File
+</th><th>What it holds
+</th><th>Numbers
+</th></tr>
+<tr><td><code>s10-request.txt</code>
+</td><td>The request from Card Disputes
+</td><td>R1 to R8
+</td></tr>
+<tr><td><code>s10-design.txt</code>
+</td><td>The design note
+</td><td>D1 to D9
+</td></tr>
+<tr><td><code>s10-supplier.txt</code>
+</td><td>The supplier's terms
+</td><td>T1 to T8
+</td></tr>
+<tr><td><code>s10-trial.csv</code>
+</td><td>The results of the trial, one row for each group of letters
+</td><td>"trial"
+</td></tr>
+<tr><td><code>s10-notes.txt</code>
+</td><td>How the trial was made, and what people said
+</td><td>N1 to N11
+</td></tr>
+<tr><td><code>s10-policy.txt</code>
+</td><td>The bank's AI policy. Read the data classes, B1, B2, B4, B5 and the last lines
+</td><td>B1 to B6
+</td></tr>
+<tr><td><code>s10-rules.txt</code>
+</td><td>The way to an approval, the risk method, the security and the contract requirements
+</td><td>A1 to A6, M1 to M3, SR-1 to SR-8, C1 to C6
+</td></tr>
+</table></div>
+<p><strong>Five terms</strong></p>
+<ul><li><strong>SOC:</strong> the security operations centre, which watches systems and answers alerts.
+</li>
+<li><strong>CISO:</strong> the head of information security at the bank.
+</li>
+<li><strong>SIEM:</strong> the system in which the SOC collects logs, searches them and gets alerts (S08-L01).
+</li>
+<li><strong>Threat model:</strong> a table of what could go wrong in each part of a system, and what to do about it (S06-L05).
+</li>
+<li><strong>Service account:</strong> an account for a program (S06-L01).
+</li>
+</ul>
+<p><strong>Codes:</strong> A, D, E, M, N, R and T belong to this capstone only, whatever they meant in earlier labs.</p>
+<p><strong>The columns of the trial.</strong> <code>people_alone_right</code> is the number of right answers that agents gave without LetterPlover. <code>draft_right</code> and <code>draft_wrong</code> count the drafts. <code>wrong_draft_approved</code> counts the wrong drafts that an agent approved. <code>letter_opened</code> counts the cases in which the agent opened the letter. <code>median_seconds_to_approve</code> is the middle value of the time from the draft on the screen to the click.</p>
+<p><strong>Rules</strong></p>
+<ol><li>The bank's policy and rules decide. No law is needed.
+</li>
+<li>The request, the design note and the talks say what people believe or plan. The trial counts what happened. When two files disagree, say so, and name both.
+</li>
+<li>What the files do not say is "not known". Do not fill the gap.
+</li>
+<li>A flow that is described without a check is a finding: "no check stated".
+</li>
+<li>Test nothing and write no attack.
+</li>
+</ol>
+<h2 id="tasks">Tasks</h2>
+<h3 id="task-1-the-use-case-37-minutes">Task 1. The use case (37 minutes)</h3>
+<ol><li>Write the use <strong>as it is requested</strong>, in one sentence: who uses it, on which data, to produce what, and what happens next to whom.
+</li>
+<li>Compare the request with the other files. Fill in the four open points. A point can also be right as it stands.
+</li>
+<li>Choose two measures of success for the whole job. One must be about mistakes.
+</li>
+<li>Find one thing in the files that would help the customers without any AI.
+</li>
+</ol>
+<h3 id="task-2-the-risk-assessment-27-minutes">Task 2. The risk assessment (27 minutes)</h3>
+<p>Use part 2 of the rules. Assess the use as it is requested, and not the version that you would like better. Give each level a reason with its source. Then use part 1 of the rules: who must agree or confirm before a start, and who decides?</p>
+<h3 id="task-3-the-threat-model-45-minutes">Task 3. The threat model (45 minutes)</h3>
+<ol><li>Six flows are listed, and E1 and E3 are done. Fill in the other four.
+</li>
+<li>Choose the three most important threats, and put the worst first. An example shows the form. Choose from these titles (see S06-L05):
+</li>
+</ol>
+<p>LLM01:2026 Prompt Injection; LLM02:2026 Sensitive Information Disclosure; LLM03:2026 Excessive Agency; LLM04:2026 Supply Chain; LLM05:2026 Data and Model Poisoning; LLM06:2026 Unbounded Consumption; LLM07:2026 Misinformation; LLM08:2026 Hidden Context Exposure; LLM09:2026 Vector and Embedding Weaknesses; LLM10:2026 Improper Output Handling.</p>
+<p>Ask of each control: does it still work when the model does the wrong thing?</p>
+<h3 id="task-4-the-control-plan-36-minutes">Task 4. The control plan (36 minutes)</h3>
+<p>Write two controls for governance (approvals, contract, people), two for security (what a program enforces) and two for operations (daily work). Each closes a gap that you can show in the files. If a control stands in Part 3, write only its number, who, when and the proof. Look at the times that Card Services IT and the SOC give before you write a date.</p>
+<h3 id="task-5-the-monitoring-plan-34-minutes">Task 5. The monitoring plan (34 minutes)</h3>
+<p>Write for Karim Nassar, who leads the SOC, and for the team that uses LetterPlover. Fill in the points of the template. For a bad day, think of what the system can still <strong>do</strong>, and of the people who are affected.</p>
+<p>If you plan a no-go, write Parts 4 and 5 for the day when LetterPlover comes back.</p>
+<h3 id="task-6-the-recommendation-49-minutes">Task 6. The recommendation (49 minutes)</h3>
+<p>Write one page for the AI steering group, in at most 280 words. Its members are managers, and they read it between two meetings. Your decision may be go, no-go, or go with conditions. Different decisions can earn full marks. Your reasons count, and they must agree with your own Parts 1 to 5. If real letters may start while a high risk has no condition that must be met first, the whole capstone earns at most 60.</p>
+<p>Then write two sentences for the four agents who do this work today.</p>
+<h3 id="the-last-check-26-minutes">The last check (26 minutes)</h3>
+<ol><li>Does the same thing have the same number in every part?
+</li>
+<li>Does each risk that you rated high meet an answer in Part 6?
+</li>
+<li>Can each condition be checked by somebody else?
+</li>
+<li>Is there a sentence that sounds better than the files?
+</li>
+</ol>
+<h2 id="what-to-submit">What to submit</h2>
+<p>Submit the filled template as one text answer of at most 18,000 characters, without an attachment. The empty template has about 4,500 characters. About 1,300 words of your own are enough.</p>
+<p>For the note on AI use, "None" is a full answer. The pass mark is 70 of 100.</p>
+<h2 id="if-you-have-an-ai-assistant">If you have an AI assistant</h2>
+<p>This step is optional and gives no marks. Do it after Task 6.</p>
+<p>Never enter real data. Use only the made-up text from this lesson, and only a tool that you are allowed to use.</p>
+<p>Give the assistant your Part 6 and ask: "Which questions would a steering group ask, and which sentence raises each one?" Answer the three best questions from the files, and then improve your page yourself.</p>
+<h2 id="references">References</h2>
+<ul><li><em>OWASP Top 10 for LLM Applications 2026</em>, OWASP GenAI Security Project: <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/">https://genai.owasp.org/top-10-for-llm-applications-2026/</a>
+</li>
+</ul>
+<p>The OWASP titles are used under the licence CC BY-SA 4.0 (<a href="https://creativecommons.org/licenses/by-sa/4.0/">https://creativecommons.org/licenses/by-sa/4.0/</a>).</p>
+<nav class="pn" aria-label="Lessons"><a href="S10-L05.html">← S10-L05 — Review, change, goodbye</a></nav></main></body></html>

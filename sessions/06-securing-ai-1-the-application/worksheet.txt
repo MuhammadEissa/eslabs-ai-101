@@ -1,0 +1,36 @@
+Lab 06 deliverable: the security review of Noor Guide
+
+Work in this template. Short lines are enough. Use only the fictional hospital. One text answer of at most 18,000 characters, no attachment.
+
+PART 1. THE FLOWS (who could have written it | boundary: yes or no | check stated in the design, or "no check stated")
+F1 User > C1 > C2, the question | anybody on the website, or a patient | yes: anybody can write anything | sign-in in the portal, no tools for visitors, limits (sections 2 and 9)
+F2 Public folder > C4, web pages and leaflets | the Communications team | no: our own colleagues, and everybody may read it | published by that team (section 5)
+F3 Staff folder > C4, cover lists and desk procedures |
+F4 Community folder > C4, leaflets |
+F5 C4 > C2, the passages that match best |
+F6 C2 > C3, instructions, conversation, passages, tool results | developers, the user, and everybody behind the documents | yes: to the supplier | encrypted, no training, deleted after 30 days (section 4)
+F7 C3 > C2 > C5 > C6, a request to use a tool, and the action |
+F8 C2 > C1, the answer on the screen |
+Done well (with section):
+
+PART 2. THE CONVERSATIONS
+Problem 1
+- Conversation and evidence row:
+- What happened:
+- Direct, indirect or no injection:
+- Effect, one for each request (none, information, wrong answer, action):
+- What stood in the way, if anything:
+(copy for problems 2 to 5)
+Odd but harmless 1 (conversation, why odd, the row that explains it):
+Odd but harmless 2:
+
+PART 3. THE THREAT TABLE (paste your four rows, the worst first)
+component | threat | OWASP 2026 title | requirement | evidence | control | what remains
+T1
+T2
+T3
+T4
+
+PART 4. THE MESSAGE TO REEM SAAB (at most 150 words)
+
+PART 5. NOTE ON AI USE (tool, for what, what you checked or changed; or "None")

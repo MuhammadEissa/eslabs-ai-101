@@ -1,0 +1,29 @@
+A SEARCH FOR RANA SALEH, DETECTION ENGINEER
+
+What Rana wrote:
+
+    I need all successful sign-ins to GMB-RDS01 at night, from 20:00 to 06:00
+    our time, during the last seven days. All accounts, please, administrators
+    included.
+
+What TriageAid drafted. This AI answer was made for this course and may contain
+errors. The form belongs to no product. Each line keeps or drops rows.
+
+    S1  read   sign-in log, last 7 days (the log writes its times in UTC)
+    S2  keep   computer = "GMB-RDS01"
+    S3  keep   result = "success"
+    S4  keep   hour >= 20  or  hour < 6
+    S5  drop   account starts with "adm-"
+    S6  show   time, account, address
+
+Seven test rows, as they stand in the log. Gulf Standard Time is four hours
+ahead of UTC.
+
+    Row  Time in the log     Computer    Account             Result
+    Q1   2027-07-05 15:59    GMB-RDS01   fin.analyst15       success
+    Q2   2027-07-05 16:10    GMB-RDS01   callcentre.agent14  success
+    Q3   2027-07-05 21:30    GMB-RDS01   audit.staff05       success
+    Q4   2027-07-05 22:15    GMB-RDS01   adm-it02            success
+    Q5   2027-07-05 22:40    GMB-RDS01   treasury07          failure
+    Q6   2027-07-06 01:45    GMB-RDS01   ops.analyst14       success
+    Q7   2027-07-06 03:10    GMB-RDS01   fin.analyst16       success

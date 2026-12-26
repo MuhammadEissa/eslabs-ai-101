@@ -1,0 +1,7 @@
+measure,without_note,with_note
+alerts,120,120
+minutes to read the alerts and decide,1800,960
+minutes to check the notes against the evidence,0,480
+minutes to correct or reject notes,0,120
+alerts that needed escalation,12,15
+of these closed by mistake,1,3

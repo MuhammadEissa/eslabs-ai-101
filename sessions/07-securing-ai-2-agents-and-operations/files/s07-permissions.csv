@@ -1,0 +1,9 @@
+tool,what_it_does,scope,approval,limit,since_and_source
+read_ticket,Reads a ticket and its text,"Every ticket, also from outside",none,none,1 June: own program
+search_articles,Searches the help articles that a named employee has approved,All articles,none,none,1 June: own program
+unlock_account,Unlocks a locked account,Only the account of the signed-in requester; the application compares,The requester confirms,3 a day for each account,1 June: own program
+reset_sign_in,"Removes the registered phone, so that a new one can be added",Every staff account,One service desk colleague,none,1 June: connector DirLink 2.3
+find_group,Shows a group with its members and owner,Every group,none,none,1 June: connector DirLink 2.3
+change_group,Adds or removes members of a group,Every group except the administrator groups,One service desk colleague,none,9 June: automatic update of DirLink to 2.4
+send_message,Sends an e-mail,"Every address, also outside the hospital",none,none,1 June: own program
+close_ticket,Closes a ticket,Every ticket,none,none,1 June: own program

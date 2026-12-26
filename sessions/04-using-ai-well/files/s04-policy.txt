@@ -1,0 +1,41 @@
+AL NOOR HEALTH (fictional)
+Policy ANH-POL-AI, version 1, 1 March 2027: use of AI tools
+Policy owner: the AI programme lead
+
+DATA CLASSES
+
+Public        Already published.
+              Examples: visiting hours, clinic list.
+Internal      For staff; small harm if it leaks.
+              Examples: procedures without system details, general meeting notes.
+Confidential  Real harm if it leaks.
+              Examples: staff personal data, host names, addresses, accounts,
+              open incidents, contracts.
+Patient       Anything about an identifiable patient.
+              Examples: names, record numbers, appointments, diagnoses.
+
+RULES
+
+R1  Use only approved AI tools for work. AnhAssist is approved for Public and
+    Internal data.
+R2  Never enter Confidential or Patient data. Replace it with a placeholder
+    such as [USER-1] first. Passwords, keys and tokens are removed completely,
+    not replaced by a numbered placeholder.
+R3  Use the same placeholder for the same item. Keep the list that links
+    placeholders to real values inside the case record.
+R4  A person checks every fact, figure and source against the evidence before
+    use. The person who uses the answer is responsible for it.
+R5  AI may suggest, never decide, an action that affects a patient, an account
+    or a system.
+R6  Record AI use in work that others rely on: tool, date, purpose, what was
+    checked, what was changed.
+
+NOTES FOR INCIDENT WORK
+
+- "Addresses" means e-mail addresses, website names and network addresses. It
+  includes those of an attacker, because they are part of an open incident.
+- These may stay: case numbers, dates, times, counts, job roles, department
+  names and the subject line of a message, as long as they do not point to one
+  person.
+- After masking under R2 and R3, an incident note counts as Internal.
+- Masked patient text has no general rule. Ask the privacy officer first.

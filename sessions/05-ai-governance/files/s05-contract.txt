@@ -1,0 +1,22 @@
+HERON OFFICE TOOLS (fictional supplier)
+Business terms for MinuteHeron, offered to Al Noor Health on 1 June 2027
+
+H1  The service. MinuteHeron records meetings and writes minutes from them.
+H2  Your content. Recordings and minutes belong to the Customer.
+H3  Place. Content is stored in the United Arab Emirates. Our support team in
+    Ireland can open a recording only when the Customer asks for help with it.
+H4  Better every day. To keep the quality of MinuteHeron high, Heron may use
+    recordings and minutes to develop its speech models. A Customer who does
+    not want this can tell us in writing at the end of each contract year.
+H5  Partners. One other company handles content: Fjordlager, for storage in the
+    United Arab Emirates. We tell the Customer 45 days before a change.
+H6  Security. Heron tells the Customer about a security incident within 48 hours
+    after Heron learns of it.
+H7  Updates. New functions are switched off at first. The Customer's
+    administrator decides whether to switch them on.
+H8  Accuracy. Minutes are written by AI and can contain errors. The Customer
+    checks them before use.
+H9  The end. The Customer can download all content until the last day of the
+    contract. Then the account is closed and its content is removed from the
+    service. Backup copies are overwritten in the normal course, as a rule within twelve
+    months.

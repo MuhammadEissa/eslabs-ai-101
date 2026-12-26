@@ -1,0 +1,25 @@
+AL NOOR HEALTH (fictional)
+Notes on the trial of the mail filter model, ANH-AI-04
+
+- The model puts each incoming message into "stop" or "deliver". A stopped
+  message waits until a person in the mail team has looked at it.
+- Sample: 400 messages a day from Monday 3 to Friday 7 May 2027. That is one in
+  ten of all incoming mail.
+- Two analysts read every message of the sample and decided whether it was bad
+  (phishing or malware) or good. The table uses their answer as the truth.
+- The same messages were given to the model twice: with the setting "normal",
+  which is in use today, and with the setting "strict".
+- The mail team can look at about 60 stopped messages a day, for all mail.
+
+FROM THE SUPPLIER'S REPORT
+
+"With the normal setting, 99.4 per cent of the sample was handled correctly."
+
+THE COLUMNS OF s02-mail-results.csv
+
+setting         normal or strict
+date            day of the sample
+bad_stopped     bad messages that the model stopped
+bad_delivered   bad messages that reached a mailbox
+good_stopped    good messages that the model stopped
+good_delivered  good messages that reached a mailbox

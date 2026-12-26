@@ -1,0 +1,29 @@
+Note from Salma Idris, AI programme lead
+Al Noor Health (fictional), Thursday 15 April 2027
+
+I want to look at two of the fifteen products first. It does not have to be AI.
+A simple tool that solves the problem is just as welcome.
+
+WHAT WE NEED
+
+1. About 200 e-mails a day reach the purchasing team. The team opens them one
+   after the other, only to find out who should deal with each.
+2. The IT service desk spends much of its day on things that it has explained
+   many times before. Good explanations are written down.
+3. In March, two fridges with medicines failed. Afterwards, the technicians
+   found signs of trouble from the days before. Our alarm rings only when a
+   fridge is already too warm. We keep this alarm in any case.
+
+WHAT WE HAVE ALREADY
+
+- The mail gateway has a phishing filter.
+- AnhAssist, our approved assistant, drafts and rewrites text.
+
+WHAT I LOOK FOR IN A FIRST PRODUCT
+
+- It answers one of the three needs.
+- A wrong result is noticed, and a person can put it right.
+- The text tells us enough to begin a serious talk with the supplier.
+
+Nothing that scores or judges our staff before Lina Aziz, the privacy officer,
+has agreed.
