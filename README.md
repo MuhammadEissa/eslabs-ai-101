@@ -2,34 +2,40 @@
 
 Learn what an AI model does and where it fails. Use it safely in SOC and GRC work, govern it, and secure the AI systems your organisation adopts.
 
-**[Open the course page](https://muhammadeissa.github.io/eslabs-ai-101/)** · **[ESLabs Academy](https://eslabs.academy)**
+**[Open the course page](https://muhammadeissa.github.io/eslabs-ai-101/)** · **[Student handbook (PDF)](handbook/AI101-Student-Handbook.pdf)** · **[Course on ESLabs Academy](https://eslabs.academy/courses/ai-101)**
 
-> **Status:** in preparation. This repository holds the course page and the outline. The lessons and practicals are not here yet.
-
-> **Format:** on demand and at your own pace: ten sessions, 50 lessons and 10 practicals, about 55 hours in all (estimated). Free, in English, with a certificate from ESLabs Academy.
+> **Format:** on demand and at your own pace: ten sessions, 50 lessons and 10 practicals, about 55 hours in all (estimated). Free, in English, with a certificate from ESLabs Academy. There are no live classes and no fixed dates. The videos are on ESLabs Academy.
 
 ## Sessions
 
 | | Session | Practice |
 | --- | --- | --- |
-| 01 | AI in plain language | Exercise: sort 15 product claims into what is AI, what is not, and what to ask the seller |
-| 02 | Types of AI models | Lab: choose the approach for 12 security tasks, and read a small results table for false alarms and misses |
-| 03 | How LLMs work | Lab: diagnose ten recorded answers: invented, out of date, missing context, bad retrieval, or correct |
-| 04 | Using AI well | Lab: turn a poor request into a good one, mask an incident note, and correct a flawed answer |
-| 05 | AI governance | Lab: build the inventory from expense, proxy and survey extracts, then risk-assess three uses |
-| 06 | Securing AI 1: the application | Lab: threat model the hospital's patient-service assistant from its design document and chat logs |
-| 07 | Securing AI 2: agents and operations | Lab: reconstruct an agent incident from its logs, and rewrite its permission table |
-| 08 | AI in the SOC | Lab: work eight alerts with recorded AI triage notes; accept, correct or reject each with evidence |
-| 09 | AI in GRC | Lab: check an AI-made control mapping and risk register against the supplied source texts |
-| 10 | Adopting AI safely | Capstone: the adoption pack for an AI assistant at Gulf Meridian Bank: use case, risk assessment, threat model, control plan and SOC monitoring plan on part-filled templates, and a one-page go, no-go or go-with-conditions recommendation. Then the final exam |
+| 01 | [AI in plain language](sessions/01-ai-in-plain-language) | Lab: sort 15 product claims into what is AI, what is not, and what to ask the seller |
+| 02 | [Types of AI models](sessions/02-types-of-ai-models) | Lab: choose the approach for 12 security tasks, and read a small results table for false alarms and misses |
+| 03 | [How LLMs work](sessions/03-how-llms-work) | Lab: diagnose ten recorded answers: invented, out of date, missing context, bad retrieval, or correct |
+| 04 | [Using AI well](sessions/04-using-ai-well) | Lab: turn a poor request into a good one, mask an incident note, and correct a flawed answer |
+| 05 | [AI governance](sessions/05-ai-governance) | Lab: build the inventory from expense, proxy and survey extracts, then risk-assess three uses |
+| 06 | [Securing AI 1: the application](sessions/06-securing-ai-1-the-application) | Lab: threat model the hospital's patient-service assistant from its design document and chat logs |
+| 07 | [Securing AI 2: agents and operations](sessions/07-securing-ai-2-agents-and-operations) | Lab: reconstruct an agent incident from its logs, and rewrite its permission table |
+| 08 | [AI in the SOC](sessions/08-ai-in-the-soc) | Lab: work eight alerts with recorded AI triage notes; accept, correct or reject each with evidence |
+| 09 | [AI in GRC](sessions/09-ai-in-grc) | Lab: check an AI-made control mapping and risk register against the supplied source texts |
+| 10 | [Adopting AI safely](sessions/10-adopting-ai-safely) | Capstone: the adoption pack for an AI assistant at Gulf Meridian Bank: use case, risk assessment, threat model, control plan and SOC monitoring plan on part-filled templates, and a one-page go, no-go or go-with-conditions recommendation. Then the final exam |
 
-The [course page](https://muhammadeissa.github.io/eslabs-ai-101/#sessions) lists the five objectives of each session.
+## What is in this repository
+
+| Folder | Contents |
+| --- | --- |
+| `handbook/` | The student handbook as a PDF |
+| `sessions/` | Lessons, labs and answer templates, with `files/` for the downloads |
+| `read/`, `assets/`, `index.html` | The course web page |
+
+Start with [How this course works](start-here.md).
 
 ## What you need
 
 Cybersecurity 101 level: basic security terms, reading a simple log, and a spreadsheet. The course is for SOC analysts, GRC analysts and IT staff. You do not need coding, AI experience or a paid AI account.
 
-Quizzes, marking, the final exam and the certificate will be on [ESLabs Academy](https://eslabs.academy), not here.
+Quizzes, marking, the final exam and the certificate are on [ESLabs Academy](https://eslabs.academy/courses/ai-101), not here.
 
 ## Safe use
 

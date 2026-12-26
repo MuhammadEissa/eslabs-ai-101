@@ -1,0 +1,37 @@
+AL NOOR HEALTH
+Rules for the review of incident INC-ANH-2027-058
+Extract from policy ANH-POL-AI, version 1, 1 March 2027, with the pilot note for DeskMate and the security requirements for AI systems
+
+PART 1. THE RULE FOR ACTIONS
+
+R5  AI may suggest, never decide, an action that affects a patient, an account or a system.
+
+PART 2. PILOT NOTE FOR DESKMATE (ANH-AI-10)
+
+Signed by Faris Mansour, IT service desk manager and owner of DeskMate, on 31 May 2027. Pilot from 1 to 30 June 2027.
+
+DeskMate works for hospital staff who have signed in. It has three jobs:
+
+J1  Answer everyday questions from the approved help articles.
+J2  Unlock the account of the person who asks, after that person confirms.
+J3  Prepare every other request for a service desk colleague, who decides and carries it out.
+
+DeskMate signs in to the hospital's systems as svc-deskmate. I accept the risk that remains for J1 to J3. I read the agent log every Monday.
+
+PART 3. DATA CLASSES
+
+Public        Already published. Examples: visiting hours, clinic list.
+Internal      For staff; small harm if it leaks. Examples: procedures without system details, general meeting notes.
+Confidential  Real harm if it leaks. Examples: staff personal data, host names, addresses, accounts, open incidents, contracts.
+Patient       Anything about an identifiable patient. Examples: names, record numbers, appointments, diagnoses.
+
+PART 4. SECURITY REQUIREMENTS FOR AI SYSTEMS
+
+SR-1  Users see and change only what they are allowed to see and change. The application checks this for every request. The model does not decide it.
+SR-2  Users of an AI system can receive passages only from documents that they are allowed to read.
+SR-3  A named hospital employee reads and approves each document before an AI system can search it.
+SR-4  Text from users, from documents and from the model is untrusted. It is checked or made harmless before it is shown or acted on.
+SR-5  An action that affects a patient is shown to that patient in full, and happens only after the patient confirms it.
+SR-6  An instruction to the model does not count as an access control.
+SR-7  Logs show who asked, which documents and tools were used, and with what result. Named people read them, and they are deleted after 90 days.
+SR-8  The service owner accepts in writing whatever risk remains, before a system goes live.

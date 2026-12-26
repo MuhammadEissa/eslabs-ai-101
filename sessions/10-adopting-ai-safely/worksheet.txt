@@ -1,0 +1,70 @@
+Capstone deliverable: the adoption pack for LetterPlover, GMB-AI-07
+
+Work in this template from the start. Short lines are enough in Parts 1 to 5. Part 6 is a text in whole sentences. Name your evidence by its number: R4, D6, T2, N7, B5, A3, SR-1, C1, or "trial" for the CSV file. Use only the fictional bank. One text answer of at most 18,000 characters, no attachment.
+
+PART 1. THE USE CASE
+- The use as it is requested, in one sentence (who uses it, on which data, to produce what, and what happens next to whom):
+- What the request says, and what the files show:
+  Point | request | files | source
+  Minutes for one letter today | 24 | 24 | N3
+  Minutes for one letter with LetterPlover | 9 | |
+  A person is always in control | yes (R3) | |
+  Share of right drafts | 88 per cent | |
+  The data protection officer | has agreed | |
+- Two measures of success, one of them about mistakes (what | today | goal | who counts it, and when):
+  Example from Lesson S10-L01: our own notices that get a ticket | 21 of 24 in August | 23 of 24 | a colleague, who does not see the marks, in the four weeks before the decision
+  1
+  2
+- One thing that would help without AI, and its source:
+
+PART 2. THE RISK ASSESSMENT (level, and a reason with its source)
+Example from a different system: Privacy | Medium | staff data; A3 and C1 to C6 are met (paper of 3 May)
+- Benefit:
+- Harm if the output is wrong:
+- Privacy:
+- Fairness:
+- Overall risk (rule M1):
+- Who must agree or confirm first, and who decides:
+
+PART 3. THE THREAT MODEL
+Flow | who could have written what moves | check that the design states, or "no check stated"
+E1 Letter through the portal > application | the customer who has signed in, or somebody with this customer's sign-in | sign-in (D1); no check stated that the card belongs to this customer
+E2 Letter by e-mail or on paper > application |
+E3 Letter, payments, notes > model | the writer of the letter, our agents, Card Services IT | encrypted line (D3); no check of the letter's text stated
+E4 Model > tools |
+E5 Draft > screen of the agent > "Approve and send" |
+E6 Application > customer, the reply with the payments |
+Three threats, the worst first (part or flow, and threat | OWASP 2026 title | rule or requirement not met | evidence | control | what remains)
+Example: anybody sends thousands of letters, and real customers wait | LLM06:2026 Unbounded Consumption | none: D8 sets a limit | D8 | keep the limit, and let a person sort what waits | delay for some customers
+1
+2
+3
+
+PART 4. THE CONTROL PLAN (control | gap that it closes, with source | who | by when: before the first real letter, or a date | how somebody else can see it). If a control stands in Part 3, write only its number, who, when and the proof.
+Example: one person in Card Disputes whom the SOC can call | the SOC has no name (N8) | Ghada Rizk | before the first real letter | name and number stand in the SOC's list, and one test call was made
+Governance 1
+Governance 2
+Security 1
+Security 2
+Operations 1
+Operations 2
+
+PART 5. THE MONITORING PLAN
+- Two things that the log must record and does not record today:
+- Two alerts for the SOC (event that a program can see | why it matters | who gets it, and the first step)
+  Example: more than 200 letters in one day | a flood or a fault, and customers wait | SOC analyst; calls Card Disputes, which holds the queue
+  1
+  2
+- Who may read the log and the full text, and when each is deleted:
+- The first steps on a bad day, in order (at least three, with who):
+- The next review (date), one change that forces an earlier look, and one thing to do when LetterPlover is retired:
+
+PART 6. THE RECOMMENDATION TO THE AI STEERING GROUP (one page, at most 280 words; the labels of this template do not count)
+- Decision asked for on 30 September 2027 (go, no-go, or go with conditions):
+- Why (three facts with figures or sources):
+- If LetterPlover may start: which letters and how many people; start and end; up to four conditions, each with who, by when and proof; the stop rule with a number, the day, and who acts.
+  If it may not start: up to four things that must change, each with who, by when and proof; what the bank does meanwhile, who does it, with which measure, and the date of the next look.
+- What remains or is not known, and who accepts it in writing:
+Two sentences for the four agents (not counted in the 280 words): what changes for them, and what they do when a draft looks wrong:
+
+PART 7. NOTE ON AI USE (tool, for what, what you checked or changed; or "None")

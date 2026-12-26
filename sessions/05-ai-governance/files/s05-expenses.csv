@@ -1,0 +1,13 @@
+row_id,date,department,supplier,description,amount_aed
+E01,2027-04-01,Human Resources,HireMarlin,"Recruitment system, yearly licence, 7 users",38000
+E02,2027-04-05,Human Resources,Heron Office Tools,"MinuteHeron, 5 seats, April",450
+E03,2027-04-06,Communications,Palm Media,"PosterPalm picture generator, 2 seats, one year",1100
+E04,2027-04-08,IT,AnhAssist supplier,"AnhAssist, staff assistant, April",21000
+E05,2027-04-12,Ward Management,RotaGenius,"RotaGenius smart shift planning, one year",16500
+E06,2027-04-15,Clinical Services,WardVoice supplier,"WardVoice dictation, support, second quarter",9800
+E07,2027-04-19,Human Resources,HireMarlin,"Online course: what is new in the April update",600
+E08,2027-05-03,Finance,LedgerPlover,"Budget add-in for the spreadsheet, fixed formulas, one year",3200
+E09,2027-05-05,Human Resources,Heron Office Tools,"MinuteHeron, 5 seats, May",450
+E10,2027-05-10,Communications,City Photo Library,"Photo licence, 40 pictures",800
+E11,2027-05-17,Physiotherapy,Curlew Works,"Monthly plan, 1 person, staff claim",75
+E12,2027-05-24,Patient Services,Najm Translation Office,"Translation of 60 patient letters by sworn translators",5400

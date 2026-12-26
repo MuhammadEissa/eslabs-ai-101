@@ -1,0 +1,19 @@
+GULF MERIDIAN BANK (fictional)                         Data class: Internal
+Notes of the risk workshop on supplier access, Tuesday 3 August 2027
+Present: the heads of Payments IT, IT Infrastructure and Procurement, and GRC
+
+W1  A supplier's update stops card payments. This has happened twice in the last
+    three years. Each time, customers waited for about three hours. No money was
+    lost. From 1 October 2027 we will try every update on a copy first. Risk owner:
+    head of Payments IT.
+W2  Somebody signs in with a stolen password of a supplier. This has not happened
+    in the last three years. If it did, customers' data could be read. MFA for
+    supplier accounts: the money is approved, and the start is planned for
+    15 November 2027. Risk owner: head of IT Infrastructure.
+W3  A person who has left the supplier still uses the account. This happened once
+    in the last three years. One team needed a day to clear it up. We all agreed
+    that a repeat would cost about the same. Risk owner: head of IT Infrastructure.
+W4  A supplier tells us late about a security incident. This happened once in the
+    last three years: we heard of it after nine days. Nobody in the room knew what
+    the delay had cost us, or whether customers were affected. Risk owner: head of
+    Procurement.

@@ -1,0 +1,20 @@
+THE FIRST REQUEST, AND WHAT IS REALLY NEEDED
+
+What Yousef Karam typed first:
+
+    Summarise this incident and make it sound professional.
+
+What Yousef says when you ask what he needs:
+
+- It is a handover. The morning shift starts at 07:00 on Wednesday 7 April.
+  The shift lead and two analysts will read it. They were not here tonight.
+- They have about one minute. At most 180 words, please, and no long paragraphs.
+- They must see four things: what happened, with the times; what we have done;
+  what we do not know yet; and what they have to do next.
+- What we do not know must stand out. Last month a "maybe" became a "yes" in a
+  handover, and nobody noticed for a day.
+- Everything must come from my note. If something is not in the note, I want to
+  read "not in the note", and not a guess.
+- I do not want general advice about phishing. They know it.
+- The tool must not tell anybody to enable an account. The duty manager decides
+  that.

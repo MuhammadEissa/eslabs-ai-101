@@ -1,0 +1,41 @@
+FOUR ITEMS OF EVIDENCE, EACH WITH A RECORDED AI COMMENT
+This AI answer was made for this course and may contain errors. Only the lines
+"AI comment" come from it. They stand for answers from Meridian Assist on
+Wednesday 4 August 2027. The items are masked copies of the bank's records.
+Period in question: 1 January to 30 June 2027.
+
+E1  For control C21. Export from the bank's directory of accounts, joined with the
+    Service Desk's forms: every supplier account that was opened in the period,
+    eight in total. All eight forms hold a purpose and an end date.
+
+    Account       Signed by the contract owner    Account opened
+    [ACCOUNT-1]   11 January, 10:05               12 January, 09:30
+    [ACCOUNT-2]   20 January, 15:40               21 January, 08:15
+    [ACCOUNT-3]   9 February, 09:10               9 February, 11:40
+    [ACCOUNT-4]   2 March, 13:25                  4 March, 10:00
+    [ACCOUNT-5]   18 March, 08:50                 18 March, 16:20
+    [ACCOUNT-6]   6 April, 11:15                  7 April, 09:05
+    [ACCOUNT-7]   10 May, 14:30                   12 May, 08:45
+    [ACCOUNT-8]   21 June, 09:55                  22 June, 10:10
+
+    AI comment: Enough. Every signature came before the account.
+
+E2  For control C24. Picture of a settings page, taken on 2 August 2027: "Disable
+    expired supplier accounts. Status: on. Runs: daily, 01:00."
+
+    AI comment: Enough. It proves that expired accounts were disabled in time
+    during the whole period.
+
+E3  For control C25. The lists of the yearly review: one for each of the bank's
+    departments that use supplier accounts, eleven in total. Each is signed by the
+    head of the department between 11 and 28 January 2027 and shows the accounts
+    that were kept and removed.
+
+    AI comment: Not enough. The lists are from January and therefore too old. A
+    review in June is needed to prove this control.
+
+E4  For control C22. Question to [SUPPLIER-1]: "Does more than one of your people
+    use the same account at our bank?" Answer of 28 June 2027: "All our employees
+    have signed our security policy. It does not allow the sharing of passwords."
+
+    AI comment: Enough. The supplier confirms that no account is shared.

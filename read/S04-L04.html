@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S04-L04 — What may go in, and what must be masked | AI 101</title><meta name="description" content="Session 04: Using AI well"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/04-using-ai-well/S04-L04-what-may-go-in-and-what-must-be-masked.md">View on GitHub</a></div></div><main><p class="ses">Session 04: Using AI well</p><h1>S04-L04 — What may go in, and what must be masked</h1><h2 id="overview">Overview</h2>
+<p>You have a text on the screen and an assistant that could help. One "paste" later, the text has left your hands. This lesson gives you four questions for the moment before, a way to mask what may not go in, and an honest view of what masking cannot do.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S04-O4</strong> Decide what may be entered, and mask the rest
+</li>
+</ul>
+<h2 id="1-the-moment-before-you-paste">1. The moment before you paste</h2>
+<p>Tariq Mansoor is an application security engineer at Al Noor Health. On Thursday 22 April 2027 the room booking program stops working. It writes this error, which is invented like everything in this lesson:</p>
+<pre><code>2027-04-22 09:14:07 ERROR app=roombook host=anh-app-17 user=l.nasser@anh.example.org
+Cannot connect to anh-db-06.anh.example.org port 5432 from 10.16.9.20
+Connection settings: user=svc-roombook password=Copper-Lantern-22 timeout=5</code></pre>
+<p>Tariq wants to know what the error means. An assistant can probably explain it in seconds. What is in these three lines? The names of two computers. An internal address. The account of a colleague. A service account, which is an account that a program uses, and its password.</p>
+<p>Nothing in the question "What does this error mean?" needs any of them.</p>
+<p>Why be so strict? Four points are enough.</p>
+<ul><li><strong>Somebody else receives the text.</strong> The provider of a public tool can see what you type. The UK's National Cyber Security Centre says so directly.
+</li>
+<li><strong>It may be stored.</strong> Stored prompts can be stolen, leaked or made public by accident.
+</li>
+<li><strong>It may be used to improve the service.</strong> Whether prompts are used for training depends on the tool and on its contract. Do not guess. Until you know, assume that the text can be kept and read.
+</li>
+<li><strong>You cannot take it back.</strong> Deleting the conversation on your screen does not prove that every copy is gone.
+</li>
+</ul>
+<p>The same centre gives two tests for public tools. Do not enter sensitive information. And do not send a question that would cause a problem if it became public. The second test catches more than you may expect. "How do we tell staff that the Al Ain laboratory will close?" holds no password and no name, but it is still not for a public tool.</p>
+<h2 id="2-four-questions-before-input">2. Four questions before input</h2>
+<p>Ask them in this order. If the answer to question 1 or question 4 is "no", the text does not go in.</p>
+<p><strong>1. Is this tool approved for my work?</strong> A tool that you like at home is not automatically a tool for work. At Al Noor Health, rule R1 of the AI policy names AnhAssist, and only for two classes of data.</p>
+<p><strong>2. Which class does the text have?</strong> A <strong>data class</strong> is a label that says how much harm a leak would do, and so how the data must be handled. The hospital has four:</p>
+<div class="t"><table><tr><th>Class
+</th><th>Meaning
+</th><th>Into AnhAssist?
+</th></tr>
+<tr><td>Public
+</td><td>already published
+</td><td>yes
+</td></tr>
+<tr><td>Internal
+</td><td>for staff; small harm if it leaks
+</td><td>yes
+</td></tr>
+<tr><td>Confidential
+</td><td>real harm if it leaks: staff personal data, host names, addresses, accounts, open incidents, contracts
+</td><td>no
+</td></tr>
+<tr><td>Patient
+</td><td>anything about an identifiable patient
+</td><td>no
+</td></tr>
+</table></div>
+<p>The whole text takes the class of its most sensitive part. Forty lines of harmless text with one patient's name are Patient data.</p>
+<p>These are the hospital's classes. Your organisation has its own, and its rule wins at work.</p>
+<p><strong>3. What does the task really need?</strong> Cut before you mask. For Tariq's question, one line is enough: "Cannot connect to a database server, port 5432, timeout 5 seconds." What is not there needs no masking and cannot leak. <strong>Leaving out is safer than masking,</strong> because you cannot overlook something that you never copied.</p>
+<p><strong>4. Can I mask the rest, so that the answer is still useful and nobody can be recognised?</strong> If yes, mask and check. If no, do not use the tool for this text. Do it by hand, or ask the person who is responsible for the data.</p>
+<p>Two answers do not count as a "yes". "The assistant promised to keep it confidential" is only text that it produced. "I have a paid account" says nothing about what your employer allows.</p>
+<h2 id="3-how-to-mask">3. How to mask</h2>
+<p><strong>Masking</strong> means to replace each sensitive item with something that has no value by itself. Here it is a <strong>placeholder</strong>: a neutral label such as [USER-1]. The assistant can still follow the story, because the label shows the kind of thing and is always the same.</p>
+<p>Suppose that Tariq needs the whole error, because the order of the lines matters. <strong>Before you read on:</strong> mask the three lines in section 1 yourself. A password is removed completely and gets no numbered placeholder. For every other item, decide: replace it or leave it.</p>
+<p>This is one good result:</p>
+<pre><code>2027-04-22 09:14:07 ERROR app=[APP-1] host=[HOST-1] user=[USER-1]
+Cannot connect to [HOST-2] port 5432 from [ADDRESS-1]
+Connection settings: user=[SERVICE-1] password removed timeout=5</code></pre>
+<p>This table belongs to it:</p>
+<div class="t"><table><tr><th>Placeholder
+</th><th>Real value
+</th></tr>
+<tr><td>[APP-1]
+</td><td>roombook
+</td></tr>
+<tr><td>[HOST-1]
+</td><td>anh-app-17
+</td></tr>
+<tr><td>[HOST-2]
+</td><td>anh-db-06.anh.example.org
+</td></tr>
+<tr><td>[USER-1]
+</td><td>l.nasser@anh.example.org
+</td></tr>
+<tr><td>[SERVICE-1]
+</td><td>svc-roombook
+</td></tr>
+<tr><td>[ADDRESS-1]
+</td><td>10.16.9.20
+</td></tr>
+</table></div>
+<p>The password is not in the table. The reason stands below, under "Passwords are different".</p>
+<p>Six rules make this work.</p>
+<ol><li><strong>Work on a copy.</strong> Keep the original where it belongs.
+</li>
+<li><strong>Say the kind, and give a number.</strong> [HOST-1] and [HOST-2] tell the assistant that two different computers are meant. "XXX" for everything destroys the story: who connected to what?
+</li>
+<li><strong>The same item always gets the same placeholder.</strong> If a person appears as [USER-1] in line 1 and as [USER-3] in line 9, the assistant sees two people, and the summary will speak of two people.
+</li>
+<li><strong>Look for the same item in other forms.</strong> A person appears as a full name, a first name, an e-mail address, an account and sometimes a signature. A server appears with a short and a long name.
+</li>
+<li><strong>Replace the longest form first.</strong> If you replace <code>roombook</code> first, <code>svc-roombook</code> becomes <code>svc-[APP-1]</code>, and half of the account name is still there.
+</li>
+<li><strong>Keep the list apart.</strong> The <strong>placeholder table</strong> links each placeholder to its real value. It is as sensitive as the original. It stays where the original is, for example in the case record. It never goes into the assistant.
+</li>
+</ol>
+<h3 id="passwords-are-different">Passwords are different</h3>
+<p>A password, a key or a token must not be masked with a number. It must go. (A token is here a sign-in pass that a program shows. It has nothing to do with the tokens of a language model.) At the hospital, rule R2 says "removed completely". There is no use for [PASSWORD-1] in an answer, and a table with real passwords would be a new danger. Write "password removed" and nothing else.</p>
+<p>There is a second job. A password that stands in a log, a ticket or an e-mail is no longer secret. Tell the owner, and have it changed. This is true even if you never open an AI tool.</p>
+<h3 id="what-may-stay">What may stay</h3>
+<p>Do not mask everything. If times, counts and the order of events are gone, the answer is useless, and people stop masking because "it does not work". In Tariq's error, the time, the port number and the word "timeout" can stay. They are what the question is about, and alone they point to nobody. Look twice at numbers that your organisation gives out itself: a case number can begin with its initials. The hospital's policy allows case numbers. Yours may not.</p>
+<h3 id="check-before-you-enter">Check before you enter</h3>
+<p>Search the masked copy for each real value in your table. Search also for <code>@</code>, for the beginning of your host names, and for names in lower case. Then read it once from top to bottom, as a stranger would. The search finds what you know. The reading finds what you forgot.</p>
+<h3 id="put-the-real-values-back-last">Put the real values back last</h3>
+<p>The answer comes back with placeholders. First check it against your masked copy, as in Lesson S04-L03. Look for placeholders that were mixed up: "[HOST-1] could not reach [HOST-2]" is not the same as the opposite. An answer can also contain a placeholder that you never used. Then, and only outside the assistant, replace the placeholders with the help of your table, and only if the reader needs the real values. From this moment, the text has the class of the original again. The finished handover with real host names is Confidential, although the assistant never saw one of them.</p>
+<h2 id="4-what-masking-cannot-do">4. What masking cannot do</h2>
+<p>Masked is not the same as anonymous. Look at this sentence:</p>
+<blockquote><p>[PERSON-1], the only night pharmacist in Al Ain, was ill from 6 to 9 April.</p>
+</blockquote>
+<p>The name is gone, but every colleague knows who it is. A role, a place, a date and a rare detail together can point to one person. This matters most for health, for small teams and for unusual events. When you see such a sentence, make it wider ("a member of staff", "in April") or leave it out.</p>
+<p>Other things hide outside the visible text:</p>
+<ul><li>a spreadsheet with hidden columns or a second sheet;
+</li>
+<li>a document with comments and earlier versions;
+</li>
+<li>a screenshot with an open mailbox at its edge;
+</li>
+<li>a file name such as <code>complaint-maryam-h.docx</code>.
+</li>
+</ul>
+<p>Copy the plain text that you need into a new file. Do not upload the original.</p>
+<p>Some texts lose their sense when they are masked, and some stay recognisable whatever you do. For these, the correct answer is: not with this tool.</p>
+<h2 id="5-when-it-has-already-happened">5. When it has already happened</h2>
+<p>Sooner or later, somebody enters something that they should not have entered. Perhaps it is you. Then act quickly.</p>
+<ol><li><strong>Stop.</strong> Do not continue the conversation, and do not ask the assistant to "forget it".
+</li>
+<li><strong>Report it at once,</strong> by the usual way for a security incident. Say what was entered, into which tool, from which account and when. Do not repeat the secret itself in the report.
+</li>
+<li><strong>Change what can be changed.</strong> A password or a key is replaced immediately. It is quick, and it takes the value out of the leak.
+</li>
+<li><strong>Let the responsible people decide the rest.</strong> At the hospital, this is the privacy officer when personal or patient data is involved. They decide whether the provider must be asked to delete it, and who must be told.
+</li>
+</ol>
+<p>A colleague who reports after five minutes has made a small mistake and a good decision. A team that punishes the report will hear about the next case from somebody else.</p>
+<h2 id="case">Case</h2>
+<p>Reem Saab manages patient services at Al Noor Health. On Friday 23 April 2027 she has 40 written complaints from the last month, and she wants to know the main topics before a meeting on Monday. Reem writes to Lina Aziz, the privacy officer:</p>
+<blockquote><p>I will paste all 40 into AnhAssist and ask for the five main topics. Do not worry: I will delete the patients' names first.</p>
+</blockquote>
+<p>Two of the complaints, both invented:</p>
+<blockquote><p><strong>Complaint 12.</strong> My mother Amal Rashed, record PT-30417, had an appointment at the eye clinic in Al Ain on 14 April at 10:30. We waited for two hours. Nobody told us why.</p>
+</blockquote>
+<blockquote><p><strong>Complaint 27.</strong> I am the only swimming teacher in my village, and since my kidney transplant in January everybody asks me about it. Your nurse spoke about my new medicine in front of the whole waiting room.</p>
+</blockquote>
+<ol><li>Which class do the complaints have, and why is "delete the names" not enough?
+</li>
+<li>Rewrite complaint 12 so that it holds only what the task needs.
+</li>
+<li>What would you do with complaint 27, and who decides?
+</li>
+</ol>
+<p><strong>This Case is practice. You do not submit it.</strong> Write your own answers before you read on.</p>
+<h3 id="model-answers">Model answers</h3>
+<p><strong>1. The class.</strong> They are Patient data: each one is about a person who can be identified. AnhAssist is approved for Public and Internal data only. Without the name, complaint 12 still holds a record number, and that number leads to one patient. A clinic alone identifies nobody, but the clinic with the exact date and time of the appointment does. Complaint 27 has no name at all, but it is the easier one to recognise.</p>
+<p><strong>2. Complaint 12.</strong> The task is to find topics. One sentence is enough: "A relative reports a wait of two hours at an outpatient clinic, without any information about the reason." The name, the record number, the date and the time are left out, because no topic depends on them. A version with placeholders, such as "[PATIENT-1] waited two hours at [CLINIC-1]", must also lose the record number, the date and the time. It still carries more than the task needs.</p>
+<p><strong>3. Complaint 27.</strong> The village, the job and the transplant point to one person. The topic can be written without them: "A patient reports that staff discussed their treatment where others could hear it." If a rewritten sentence can still point to somebody, the complaint stays out of the tool, and Reem counts it by hand.</p>
+<p><strong>Who decides?</strong> For both complaints, the hospital's policy says: "Masked patient text has no general rule. Ask the privacy officer first." So Reem needs the agreement of Lina Aziz <strong>before</strong> the first paste, also for the short versions. A good answer notices the size of the job too: somebody must read and rewrite all 40, and a person who has read 40 complaints may already know the five topics.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A colleague replaces every name in a report with "XXX" and says that the assistant's summary is now confused. What went wrong, and how is it repaired?
+</li>
+</ol>
+<p>Answer: All people became the same person. Use placeholders that show the kind and a number, such as [USER-1] and [USER-2], and use the same one for the same person in every place. Keep the list of real values with the original report.</p>
+<ol start="2"><li>You find an access key in a log that you want to mask. Is it enough to replace it with [KEY-1]?
+</li>
+</ol>
+<p>Answer: No. Remove it completely and write "key removed". Do not put it into the placeholder table. Then tell the owner that the key stands in a log, so that it is replaced.</p>
+<ol start="3"><li>A text holds no names, accounts or addresses. Your organisation has not announced it yet. May it go into a public AI tool?
+</li>
+</ol>
+<p>Answer: No. Ask what would happen if it became public. An unannounced decision can do harm without a single name in it. Look at its class and use only a tool that is approved for this class.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Data class</strong> — A label that says how much harm a leak of the data would do, and so how the data must be handled.
+</li>
+<li><strong>Masking</strong> — Replacing each sensitive item in a text with something that has no value by itself, so that the text can be used without it.
+</li>
+<li><strong>Placeholder</strong> — A neutral label, such as [USER-1], that stands for one real item.
+</li>
+<li><strong>Placeholder table</strong> — The list that links each placeholder to its real value; it is as sensitive as the original text.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Four questions before input: approved tool, data class, what the task needs, and whether the rest can be masked.
+</li>
+<li>Leaving out is safer than masking.
+</li>
+<li>The same item always gets the same placeholder. Passwords, keys and tokens are removed completely, and then changed.
+</li>
+<li>Masked is not anonymous: a role, a place and a rare detail can point to one person.
+</li>
+<li><strong>At work this week:</strong> find out which AI tools your employer has approved, and for which data. If nobody can tell you, that is worth reporting.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>ChatGPT and large language models: what's the risk?</em>, National Cyber Security Centre (UK), March 2023: <a href="https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk">https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk</a>
+</li>
+<li><em>Generative artificial intelligence (AI), ITSAP.00.041</em>, Canadian Centre for Cyber Security: <a href="https://www.cyber.gc.ca/en/guidance/generative-artificial-intelligence-ai-itsap00041">https://www.cyber.gc.ca/en/guidance/generative-artificial-intelligence-ai-itsap00041</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S04-L03.html">← S04-L03 — Check before you use it</a><a href="S04-L05.html">S04-L05 — Say what the AI did, and what you did →</a></nav></main></body></html>

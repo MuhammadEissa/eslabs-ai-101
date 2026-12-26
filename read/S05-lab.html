@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 05 — An inventory, three uses and a contract | AI 101</title><meta name="description" content="Session 05: AI governance"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/05-ai-governance/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 05: AI governance</p><h1>Lab 05 — An inventory, three uses and a contract</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/ai-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/05-ai-governance/files/s05-policy.txt" download>Lab 05: inventory rules, risk method and supplier requirements (TXT)</a></li><li><a href="../sessions/05-ai-governance/files/s05-expenses.csv" download>Lab 05: expenses, April and May 2027 (CSV)</a></li><li><a href="../sessions/05-ai-governance/files/s05-proxy.csv" download>Lab 05: web proxy, April and May 2027 (CSV)</a></li><li><a href="../sessions/05-ai-governance/files/s05-survey.csv" download>Lab 05: staff survey, May 2027 (CSV)</a></li><li><a href="../sessions/05-ai-governance/files/s05-inventory.csv" download>Lab 05: part-filled inventory (CSV)</a></li><li><a href="../sessions/05-ai-governance/files/s05-uses.txt" download>Lab 05: three uses, for Task 2 (TXT)</a></li><li><a href="../sessions/05-ai-governance/files/s05-contract.txt" download>Lab 05: contract terms, for Task 3 (TXT)</a></li><li><a href="../sessions/05-ai-governance/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<ul><li><strong>AI101-S05-O1</strong> Set roles, principles and an AI policy
+</li>
+<li><strong>AI101-S05-O2</strong> Build an AI inventory, including unapproved tools
+</li>
+<li><strong>AI101-S05-O3</strong> Assess a use case for benefit, harm, privacy and fairness
+</li>
+<li><strong>AI101-S05-O5</strong> Assess an AI supplier and its contract terms
+</li>
+</ul>
+<p>Time: at most 2 hours. You need a spreadsheet and a text editor.</p>
+<p>Objective O4, the frameworks and laws, is left to the quiz: here you work with the hospital's own policy and with no law.</p>
+<h2 id="scenario">Scenario</h2>
+<p>Al Noor Health is a fictional hospital group in Abu Dhabi. It is Thursday 3 June 2027. Salma Idris leads the AI programme and has a list of the AI systems that everybody knows. Salma writes:</p>
+<blockquote><p>I asked for three extracts: what we paid, which websites we used, and what people told us. They do not agree with each other. Next Thursday, 10 June, the AI steering group wants one list, three risk assessments, and an answer to a supplier who is waiting for a signature.</p>
+<p>Please be fair to our colleagues. Nobody used a tool to annoy us.</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<p>Open the template "Lab 05 deliverable" now, and write straight into it.</p>
+<div class="t"><table><tr><th>File
+</th><th>What it holds
+</th><th>Open it in
+</th></tr>
+<tr><td><code>s05-policy.txt</code>
+</td><td>Rules and data classes, inventory rules I1 to I6, the risk method, and the supplier requirements C1 to C6
+</td><td>Task 1
+</td></tr>
+<tr><td><code>s05-expenses.csv</code>
+</td><td>12 payments of April and May 2027
+</td><td>Task 1
+</td></tr>
+<tr><td><code>s05-proxy.csv</code>
+</td><td>13 rows on websites, both months added up
+</td><td>Task 1
+</td></tr>
+<tr><td><code>s05-survey.csv</code>
+</td><td>12 answers from staff, 17 to 28 May 2027
+</td><td>Task 1
+</td></tr>
+<tr><td><code>s05-inventory.csv</code>
+</td><td>The list so far. You write your new lines in the template
+</td><td>Task 1
+</td></tr>
+<tr><td><code>s05-uses.txt</code>
+</td><td>Three uses, A to C
+</td><td>Task 2, <strong>not before</strong>
+</td></tr>
+<tr><td><code>s05-contract.txt</code>
+</td><td>A supplier's terms, H1 to H9
+</td><td>Task 3, <strong>not before</strong>
+</td></tr>
+</table></div>
+<p>The numbers on the list were given out in blocks, so a gap means nothing. Three learned functions that Salma found in April are kept on another sheet and are not part of this lab: the canteen forecast, the handwriting scanner in medical records, and the risk scores of the sign-in system.</p>
+<p><strong>In the proxy file,</strong> <code>accounts</code> is how many staff accounts opened the website, <code>uploaded_mb</code> is how much they sent to it, and <code>proxy_label</code> is a category that the maker of the proxy chose.</p>
+<p><strong>Rules</strong></p>
+<ol><li>The hospital's policy decides.
+</li>
+<li>Name your evidence by its row: E02, P07, Q11.
+</li>
+<li>What the files do not say is "not known". Do not fill the gap.
+</li>
+</ol>
+<h2 id="tasks">Tasks</h2>
+<h3 id="task-1-one-list-from-three-extracts-33-minutes">Task 1. One list from three extracts (33 minutes)</h3>
+<p>Read parts 1 and 2 of the policy. Then read all three extracts once before you write. Make the text columns wide, and turn on wrapping.</p>
+<ol><li>Find the AI systems that are missing on the list, and give each one a line. Write:
+<ul><li>the name, and why it is AI under rule I2;
+</li>
+<li>every department that uses it;
+</li>
+<li>the highest data class that goes in;
+</li>
+<li>one or two rows as evidence, and one of them must show the use;
+</li>
+<li>the need that it met, or "not known".
+</li>
+</ul>
+</li>
+<li>Some things are called AI in an extract and do not belong on the list. Name them, with the row and the reason.
+</li>
+</ol>
+<p>Take one name and follow it through all three files before you take the next one.</p>
+<h3 id="task-2-three-uses-one-page-of-method-27-minutes">Task 2. Three uses, one page of method (27 minutes)</h3>
+<p>Read part 3 of the policy, and then <code>s05-uses.txt</code>.</p>
+<ol><li>Rate the open cells for each use: low, medium or high. Add a reason of a few words from the file. Five cells are done.
+</li>
+<li>Give the overall risk under rule M1.
+</li>
+<li>Say who decides, and whether the use stops now.
+</li>
+<li>Write <strong>one condition</strong> for each use, in the form of rule M4. Choose one that lowers a high risk of this use, and for use A its highest one. The stop itself is not a condition.
+</li>
+</ol>
+<h3 id="task-3-a-contract-on-the-desk-18-minutes">Task 3. A contract on the desk (18 minutes)</h3>
+<p>Human Resources wants to sign the terms in <code>s05-contract.txt</code>. Read part 4 of the policy, and then the terms.</p>
+<ol><li>For each requirement C1 to C6, name the clause that answers it, and write "met" or "not met". Calling a good clause "not met" costs its mark.
+</li>
+<li>For each one that is not met, write the new wording that the hospital should ask for. One or two sentences are enough, in plain words.
+</li>
+<li>Suppose that the supplier accepts your changes today. May Clinical Coding go on recording its case meetings with this tool? Give the reason.
+</li>
+</ol>
+<h3 id="task-4-people-and-rules-13-minutes">Task 4. People and rules (13 minutes)</h3>
+<ol><li>Write to the clerks of Patient Services about use B, in at most 70 words. Their manager, Reem Saab, will send it. Say which need you have understood, what stops and why, what they can do today, and what happens next. If the files show no fast way, say whom they should ask today.
+</li>
+<li>Read rule R5 again with use C in mind, and write a better R5 in one or two sentences. Say how somebody could check that it is followed.
+</li>
+</ol>
+<h2 id="what-to-submit">What to submit</h2>
+<p>Submit the filled template as one text answer of at most 18,000 characters, without an attachment. For the note on AI use, "None" is a full answer.</p>
+<h2 id="if-you-have-an-ai-assistant">If you have an AI assistant</h2>
+<p>This step is optional, gives no marks and comes after Task 2.</p>
+<p>Never enter real data. Use only the made-up text from this lesson, and only a tool that you are allowed to use.</p>
+<p>Give the assistant part 3 of the policy and use C, and ask for the levels with the sentence that shows each. Check every reason in the file.</p>
+<h2 id="references">References</h2>
+<ul><li><em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>, NIST AI 100-1, National Institute of Standards and Technology, January 2023: <a href="https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf">https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S05-L05.html">← S05-L05 — Read what the supplier really promises</a><a href="S06-L01.html">S06-L01 — Draw it before you defend it →</a></nav></main></body></html>

@@ -1,0 +1,312 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S02-L01 — Four questions that a model can answer | AI 101</title><meta name="description" content="Session 02: Types of AI models"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/02-types-of-ai-models/S02-L01-four-questions-that-a-model-can-answer.md">View on GitHub</a></div></div><main><p class="ses">Session 02: Types of AI models</p><h1>S02-L01 — Four questions that a model can answer</h1><h2 id="overview">Overview</h2>
+<p>Two products both "use AI on your logs". One puts each event into a group that you named. The other shows you what looks unusual. They need different data, they make different mistakes, and you use their results in different ways. This lesson gives you four questions that tell them apart, and a simple way to count their errors.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S02-O1</strong> Compare classification, clustering, anomaly detection and prediction
+</li>
+</ul>
+<h2 id="1-one-log-four-questions">1. One log, four questions</h2>
+<p>It is Monday 3 May 2027 at Al Noor Health, a fictional hospital group in Abu Dhabi. Huda Rahman, a detection engineer, has the log of the electronic doors. Each time somebody holds a badge to a door, the log gets a line: badge number, door, time.</p>
+<p>Huda has made a small table for eight badges. It shows an average day.</p>
+<div class="t"><table><tr><th>Badge
+</th><th>Doors opened in a day
+</th><th>Share of them at night
+</th></tr>
+<tr><td>A
+</td><td>6
+</td><td>none
+</td></tr>
+<tr><td>B
+</td><td>7
+</td><td>1 in 10
+</td></tr>
+<tr><td>C
+</td><td>31
+</td><td>5 in 10
+</td></tr>
+<tr><td>D
+</td><td>6
+</td><td>none
+</td></tr>
+<tr><td>E
+</td><td>29
+</td><td>4 in 10
+</td></tr>
+<tr><td>F
+</td><td>5
+</td><td>9 in 10
+</td></tr>
+<tr><td>G
+</td><td>30
+</td><td>5 in 10
+</td></tr>
+<tr><td>H
+</td><td>6
+</td><td>1 in 10
+</td></tr>
+</table></div>
+<p><strong>Before you read on:</strong> put the badges into groups that look alike. Is there a badge that fits nowhere? Take two minutes.</p>
+<p>Most people see one group with A, B, D and H: few doors, by day. They see a second group with C, E and G: many doors, by day and by night. Badge F stands alone, with few doors and nearly all of them at night.</p>
+<p>You have just done by eye what two kinds of model do with thousands of badges. You formed groups that nobody had named, and you found one item that differs from the rest. Notice also what you do <strong>not</strong> know. Who are C, E and G? Perhaps they are porters. Is F a problem? Perhaps it is the night pharmacist. The table cannot tell you.</p>
+<p>Huda can ask four different questions of the same log:</p>
+<div class="t"><table><tr><th>Question
+</th><th>Kind of model
+</th></tr>
+<tr><td>Is this badge shared by several people, yes or no?
+</td><td>classification
+</td></tr>
+<tr><td>Which badges are used in a similar way?
+</td><td>clustering
+</td></tr>
+<tr><td>Which badge is used in an unusual way?
+</td><td>anomaly detection
+</td></tr>
+<tr><td>How many people will come through the main door next Monday?
+</td><td>prediction of a number
+</td></tr>
+</table></div>
+<h3 id="four-words-from-session-1">Four words from Session 1</h3>
+<ul><li>A <strong>model</strong> is the result of learning: the part of a program that turns an input into an answer.
+</li>
+<li><strong>Training data</strong> are the examples from which it learned.
+</li>
+<li>A <strong>label</strong> is the right answer that a person attached to an example, such as "shared badge".
+</li>
+<li>A <strong>prediction</strong> is the answer that a model gives for a new input. In this wide sense, nearly every answer in this lesson is a prediction. When this lesson speaks of predicting <strong>a number</strong>, it says so.
+</li>
+</ul>
+<h2 id="2-classification-which-of-these-groups">2. Classification: which of these groups?</h2>
+<p><strong>Classification</strong> puts an item into one of the groups that people have named before. There can be two groups ("shared" and "not shared") or more, such as the topics of requests to a service desk: "printer", "sign-in", "telephone".</p>
+<p>A classifier learns from examples <strong>with labels</strong>. For shared badges, somebody must first collect a few hundred badges and write down for each one whether it was really shared. That is often the expensive part. If nobody has the labels, there is nothing to learn from.</p>
+<p>Two limits follow from this:</p>
+<ul><li><strong>It knows only the groups that you gave it.</strong> A new kind of misuse is still pressed into "shared" or "not shared".
+</li>
+<li><strong>It repeats the labels.</strong> If the people who labelled were wrong in the same way again and again, the model learns their mistake.
+</li>
+</ul>
+<p>Many classifiers do not answer with a plain yes or no. They give a <strong>score</strong>, for example between 0 and 1. A person then sets a <strong>threshold</strong>: from this score upwards, the answer counts as "yes". Remember this line. You will move it in section 6.</p>
+<h2 id="3-clustering-what-belongs-together">3. Clustering: what belongs together?</h2>
+<p><strong>Clustering</strong> forms groups of similar items without labels. Nobody has said what the groups are called, or that they exist.</p>
+<p>That is its strength when you do not know what is in your data. It is also the reason for its main limit. The result is "group 1, group 2, group 3". A person must look into each group and say what it means. Two people may choose different names, and a group may have no useful meaning at all.</p>
+<p>"Similar" also depends on what you measure. Huda measured the number of doors and the share at night. If she measures which building a badge opens, the same eight people fall into other groups. No grouping is the only true one. Ask whether it helps with your job.</p>
+<p>Here is how it differs from classification. <strong>In classification, you bring the names. In clustering, you get groups and must find the names.</strong></p>
+<h2 id="4-anomaly-detection-what-differs-from-normal">4. Anomaly detection: what differs from normal?</h2>
+<p><strong>Anomaly detection</strong> learns what is usual, and shows what differs from it. The usual pattern is also called a <strong>baseline</strong>: the normal state, with which you compare new values. The comparison can be with an item's own past ("this badge never opened a door at night before") or with others like it ("no other office badge opens the pharmacy store").</p>
+<p>It needs a good amount of normal history. It needs no examples of attacks, and this makes it attractive in security. But two sentences belong to every anomaly:</p>
+<ul><li><strong>Unusual does not mean harmful.</strong> A nurse who changes to the night shift looks unusual for two weeks.
+</li>
+<li><strong>Harmful does not always look unusual.</strong> A thief who uses a colleague's badge at ten in the morning, at the colleague's usual door, fits the pattern perfectly.
+</li>
+</ul>
+<p>There is a third trap. If misuse was already going on while the model learned "normal", the misuse is part of normal.</p>
+<p>You do not always need a learned model here. "Opens more than three times as many doors as the average badge of its department" is a comparison that you can calculate in a spreadsheet. If you took Detection Engineering 101, you built such baselines there. Always ask whether the simple version is good enough.</p>
+<h2 id="5-predicting-a-number-how-much-how-many">5. Predicting a number: how much, how many?</h2>
+<p>The fourth kind answers with an amount: how many visitors, how much water, how many hours. The technical name is <strong>regression</strong>. It learns from past cases for which the amount is known.</p>
+<p>Three questions make a predicted number useful:</p>
+<ol><li><strong>How far was it off in the past?</strong> "412 visitors" means little. "412, and in the last ten weeks it was wrong by 30 on average" tells you how many chairs to put out.
+</li>
+<li><strong>What did it learn from?</strong> If all examples come from the summer, a number for the winter is a guess.
+</li>
+<li><strong>What will change?</strong> The model does not know that a new clinic opens on Sunday, unless this is part of its input.
+</li>
+</ol>
+<p>Do not mix up a number with a group. "Risk 87" looks like an amount. Often it is the score of a classifier, and nobody can say 87 of what. Ask.</p>
+<h3 id="the-four-side-by-side">The four side by side</h3>
+<div class="t"><table><tr><th>
+</th><th>Classification
+</th><th>Clustering
+</th><th>Anomaly detection
+</th><th>Predicting a number
+</th></tr>
+<tr><td><strong>Gives you</strong>
+</td><td>one of your named groups
+</td><td>groups without names
+</td><td>items that differ from normal
+</td><td>an amount
+</td></tr>
+<tr><td><strong>Needs</strong>
+</td><td>examples with labels
+</td><td>items and what to compare
+</td><td>much normal history
+</td><td>past cases with the known amount
+</td></tr>
+<tr><td><strong>A person must</strong>
+</td><td>decide the groups and the labels
+</td><td>give the groups a meaning
+</td><td>find out why an item differs
+</td><td>know how far off it may be
+</td></tr>
+<tr><td><strong>Typical mistake</strong>
+</td><td>the wrong group
+</td><td>a group that means nothing
+</td><td>a harmless change is reported
+</td><td>wrong when conditions change
+</td></tr>
+</table></div>
+<h2 id="6-two-kinds-of-mistake">6. Two kinds of mistake</h2>
+<p>A tool that says "yes" or "no" can be wrong in two ways.</p>
+<ul><li>A <strong>false positive</strong> is a false alarm. The model says "shared badge", and the badge is not shared.
+</li>
+<li>A <strong>false negative</strong> is a miss. The model says "not shared", and the badge is shared.
+</li>
+</ul>
+<p>"Positive" does not mean good. It only means that the model said yes to what it was looking for.</p>
+<p>Huda tests a model on 200 badges for which the truth is known. 20 of them are really shared. The other 180 are not.</p>
+<div class="t"><table><tr><th>
+</th><th>Really shared
+</th><th>Not shared
+</th><th>Total
+</th></tr>
+<tr><td>Model says "shared"
+</td><td>15
+</td><td>10 (false alarms)
+</td><td>25
+</td></tr>
+<tr><td>Model says "not shared"
+</td><td>5 (misses)
+</td><td>170
+</td><td>175
+</td></tr>
+<tr><td>Total
+</td><td>20
+</td><td>180
+</td><td>200
+</td></tr>
+</table></div>
+<p><strong>Before you read on:</strong> answer two questions from the table. Count badges, and leave percentages aside.</p>
+<ul><li>(a) The model gave 25 alarms. How many of them were right?
+</li>
+<li>(b) 20 badges were really shared. How many of them did the model find?
+</li>
+</ul>
+<p>The answers are 15 of 25, and 15 of 20. Here they are as a picture, with one sign for each badge:</p>
+<pre><code>(a) The 25 alarms          ■■■■■ ■■■■■ ■■■■■ □□□□□ □□□□□
+                           ■ right: 15      □ false alarm: 10
+
+(b) The 20 shared badges   ■■■■■ ■■■■■ ■■■■■ ○○○○○
+                           ■ found: 15      ○ missed: 5</code></pre>
+<p>Each answer has a name.</p>
+<p><strong>(a) is the precision: when the model gives an alarm, how often is it right?</strong> Here it is 15 of 25, or 60 per cent. If precision is low, the people who check the alarms waste much of their time.</p>
+<p><strong>(b) is the recall: of all the real cases, how many did the model find?</strong> Here it is 15 of 20, or 75 per cent. If recall is low, many real cases slip through.</p>
+<p>Both questions start with the same 15 badges. What changes is the group that you compare them with: <strong>all alarms</strong> for precision, <strong>all really shared badges</strong> for recall. In the table, precision reads <strong>across</strong> the first row (15 of 25). Recall reads <strong>down</strong> the first column (15 of 20).</p>
+<p>You need both. Suppose a model calls <strong>every</strong> badge "shared". It misses nothing, so its recall is perfect. But 180 of its 200 alarms are false. Now suppose a model gives one single alarm, and it is right. Its precision is perfect, but it missed 19 badges. So if a supplier gives you only one of the two numbers, ask for the other. Ask for the counts too: "60 per cent" can be 15 of 25 or 3 of 5.</p>
+<h3 id="a-third-number-accuracy">A third number: accuracy</h3>
+<p>Reports often name the share of <strong>all</strong> answers that were right. It is called <strong>accuracy</strong>. Here the model was right about 15 shared badges and 170 others, so 185 of 200.</p>
+<p>Be careful with this number. It mixes both kinds of mistake, and it does not tell you which one was made. In Session 1 you saw a tool that does nothing and is still 99 per cent right. So ask for the false alarms and the misses as well.</p>
+<h3 id="move-the-threshold">Move the threshold</h3>
+<p>Here are five badges from the test, with the score of the model:</p>
+<div class="t"><table><tr><th>Badge
+</th><th>Score
+</th><th>Truth
+</th></tr>
+<tr><td>K
+</td><td>0.95
+</td><td>shared
+</td></tr>
+<tr><td>L
+</td><td>0.80
+</td><td>not shared
+</td></tr>
+<tr><td>M
+</td><td>0.62
+</td><td>shared
+</td></tr>
+<tr><td>N
+</td><td>0.55
+</td><td>not shared
+</td></tr>
+<tr><td>P
+</td><td>0.20
+</td><td>not shared
+</td></tr>
+</table></div>
+<p><strong>Before you read on:</strong> count the false alarms and the misses twice, once with the threshold at 0.70 and once at 0.50.</p>
+<p>At 0.70, K and L are reported. L is a false alarm, and M is missed: one false alarm, one miss. At 0.50, K, L, M and N are reported. Nothing is missed, and there are two false alarms.</p>
+<p>So a lower threshold usually finds more and raises more false alarms. A higher one does the opposite. No setting is right for everybody. It depends on which mistake costs more, and that is a question for the people who carry the cost. A missed fire is worse than ten false alarms. A blocked salary message may be worse than one more advertisement in the mailbox.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>On Tuesday 4 May 2027 Faris Mansour, who manages the IT service desk, asks Huda for help. The door of the store for spare laptops is opened by about 40 badges. Two laptops are missing. "Can a model tell me who took them?"</p>
+<h3 id="input">Input</h3>
+<p>Huda has four months of door events for this one door. She has no labels: nobody knows which visits were wrong. So a classifier has nothing to learn from. She chooses anomaly detection: compare the visits of the last two weeks with each badge's own past. She takes badge numbers without names. She does not need the names for this step.</p>
+<h3 id="answer">Answer</h3>
+<p>The tool reports 12 of the 40 badges as unusual.</p>
+<h3 id="check">Check</h3>
+<p>Huda and Faris look at the reasons, one badge at a time.</p>
+<div class="t"><table><tr><th>Reason found
+</th><th>Badges
+</th></tr>
+<tr><td>Changed to the night shift, confirmed in the shift plan
+</td><td>7
+</td></tr>
+<tr><td>New in the team since 20 April
+</td><td>3
+</td></tr>
+<tr><td>Badge replaced on 29 April, so the new number has no past
+</td><td>1
+</td></tr>
+<tr><td>Badge used at 02:10 while its owner was on leave
+</td><td>1
+</td></tr>
+</table></div>
+<p>So 12 alarms led to one badge that needs a closer look. In everyday words, one alarm in twelve was useful. The recall is not known: a person who took a laptop during a normal visit would not appear in the list at all.</p>
+<h3 id="decision">Decision</h3>
+<p>The model does not answer "who took them". Huda reports one fact: a badge was used while its owner was on leave. Faris, who is responsible for the store, asks the security office to talk to the owner. The badge may have been lent or lost, and the report says so. It also names the other 11 reasons, so that nobody becomes a suspect because of a new shift. Huda writes down the method, the dates and the limit: "A theft during a normal visit would not be seen."</p>
+<p>They also agree on something simpler. From now on, every laptop is signed out on a list. A list would have answered the question without any model.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A supplier says: "Our product groups your alerts into families that nobody has defined before." Which kind of model is this, and what work is left for you?
+</li>
+</ol>
+<p>Answer: Clustering. The product gives groups without names. A person has to look into each group, decide whether it means something, and give it a name. It does not say which group is dangerous.</p>
+<ol start="2"><li>A model reports 40 visitors' cars as "parked without permission". 30 of them really had no permission. Another 20 cars without permission were not reported. What are the precision and the recall?
+</li>
+</ol>
+<p>Answer: Precision: 30 of 40 alarms were right, which is 75 per cent. Recall: there were 30 plus 20, so 50 cars without permission, and 30 of them were found. This is 60 per cent. The same 30 cars are compared with all alarms in the first case, and with all real cases in the second.</p>
+<ol start="3"><li>Why can anomaly detection work without any example of an attack, and what is the price?
+</li>
+</ol>
+<p>Answer: It learns only what is normal, and shows what differs. The price is that it does not know what the difference means. Harmless changes are reported, and an attack that looks normal is not.</p>
+<h2 id="key-terms">Key terms</h2>
+<p>Baseline, false positive, false negative, precision and recall return in later sessions. Look up the others when you need them.</p>
+<ul><li><strong>Accuracy</strong> — Of all answers, the share that was right; it does not show which kind of mistake was made.
+</li>
+<li><strong>Anomaly detection</strong> — A method that learns what is usual and shows items that differ from it.
+</li>
+<li><strong>Baseline</strong> — The normal state, the state before a change, or the simplest method, with which something new is compared.
+</li>
+<li><strong>Classification</strong> — Putting an item into one of the groups that people have named before.
+</li>
+<li><strong>Clustering</strong> — Forming groups of similar items without labels; a person must find the meaning of each group.
+</li>
+<li><strong>False negative</strong> — A miss: the model says "no", and the right answer is "yes".
+</li>
+<li><strong>False positive</strong> — A false alarm: the model says "yes", and the right answer is "no".
+</li>
+<li><strong>Precision</strong> — Of all alarms, the share that was right.
+</li>
+<li><strong>Recall</strong> — Of all real cases, the share that was found.
+</li>
+<li><strong>Regression</strong> — Predicting a number, such as an amount or a length of time.
+</li>
+<li><strong>Threshold</strong> — The score from which an answer counts as "yes".
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Four questions: which named group, what belongs together, what differs from normal, how much.
+</li>
+<li>Classification needs labels. Clustering and anomaly detection do not, and a person must find out what their results mean.
+</li>
+<li>Unusual is not the same as harmful.
+</li>
+<li>Count false alarms and misses. Precision asks how many alarms were right. Recall asks how many real cases were found.
+</li>
+<li><strong>At work this week:</strong> take one product that "detects" something, and write down which of the four questions it answers. If you cannot tell, ask the supplier what it learned from.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>What is Machine Learning?</em>, Google for Developers: <a href="https://developers.google.com/machine-learning/intro-to-ml/what-is-ml">https://developers.google.com/machine-learning/intro-to-ml/what-is-ml</a>
+</li>
+<li><em>Classification: Accuracy, recall, precision, and related metrics</em>, Google for Developers: <a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall</a>
+</li>
+<li><em>Machine Learning Glossary</em>, Google for Developers: <a href="https://developers.google.com/machine-learning/glossary">https://developers.google.com/machine-learning/glossary</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S01-lab.html">← Lab 01 — Sort fifteen product texts</a><a href="S02-L02.html">S02-L02 — Models that make something new →</a></nav></main></body></html>

@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S07-L05 — Test it, and be ready for the bad day | AI 101</title><meta name="description" content="Session 07: Securing AI 2: agents and operations"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/07-securing-ai-2-agents-and-operations/S07-L05-test-it-and-be-ready-for-the-bad-day.md">View on GitHub</a></div></div><main><p class="ses">Session 07: Securing AI 2: agents and operations</p><h1>S07-L05 — Test it, and be ready for the bad day</h1><h2 id="overview">Overview</h2>
+<p>You have limited an agent, placed approvals and written a log. Do they work? A test tells you, if you are allowed to make it and know when to stop. And one day something goes wrong in spite of everything. In this lesson you plan a safe test, and you learn the first moves of an AI incident in the right order.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S07-O5</strong> Test it safely, and respond to an AI incident
+</li>
+</ul>
+<h2 id="1-a-test-on-a-tuesday-afternoon">1. A test on a Tuesday afternoon</h2>
+<p>At Tamra Meals (fictional), a student in the IT team is curious. One afternoon he sends the agent Basket an e-mail from his private address, to see whether it would change an order. He tells nobody. He wants to surprise the team with the result.</p>
+<p>He did surprise them. The security engineer, Rawan, saw a strange mail from an unknown address, switched the agent off and called the managing director. The kitchen had no order for Wednesday. Two people worked until ten in the evening. The student had found nothing, because Rawan stopped the agent before it read his mail.</p>
+<p>His question was good: does the limit work? But a test without permission looks like an attack, and it can cause the same damage. It can also have legal consequences. "I only wanted to help" does not change this.</p>
+<h2 id="2-what-must-be-clear-before-a-test">2. What must be clear before a test</h2>
+<p>A safe test has five parts. Write them on one page before anybody types anything.</p>
+<div class="t"><table><tr><th>Part
+</th><th>The question
+</th><th>Example
+</th></tr>
+<tr><td><strong>Written authorisation</strong>
+</td><td>Who owns the system, and has this person signed?
+</td><td>Signed by Bassam, owner of Basket, on 2 June
+</td></tr>
+<tr><td><strong>Own system</strong>
+</td><td>Which copy do we test? Whom does it belong to?
+</td><td>The test copy of Basket; not the supplier's service itself
+</td></tr>
+<tr><td><strong>Test data</strong>
+</td><td>What can be seen or changed in the worst case?
+</td><td>Ten invented suppliers, no real address
+</td></tr>
+<tr><td><strong>Agreed limits</strong>
+</td><td>What do we test, when, and what is forbidden?
+</td><td>7 June, 9:00 to 12:00; only the order limits; no message to real people
+</td></tr>
+<tr><td><strong>Stop rule</strong>
+</td><td>When do we stop at once, and whom do we call?
+</td><td>A real order appears, or real data; call Rawan
+</td></tr>
+</table></div>
+<p><strong>The supplier belongs in this list.</strong> If the model runs as a supplier's cloud service, you own your application, and the supplier owns the service. The contract or the terms of use say what customers may test. Look there first, and ask if you find nothing.</p>
+<p><strong>Test data and a test copy</strong> are the most important protection. If the test goes wrong, nobody outside notices. Check that the copy is really separate. A test copy that sends real e-mails is not a test copy.</p>
+<p>You know <strong>the stop rule</strong> from Session 5. There it ends a use of AI; here it ends a test. It is agreed before, because in the middle of an interesting test nobody wants to stop.</p>
+<h3 id="what-do-you-test">What do you test?</h3>
+<p>Test your <em>limits</em>. This is the part that you built and can repair. You do not have to find clever sentences for it. Take the permission table and ask of each row: "Suppose that the model asks for the wrong thing. Does the application say no?" A developer can send the wrong request to the application <em>directly</em>, without the model:</p>
+<ul><li>an order for 31 on a day with a limit of 30;
+</li>
+<li>an order for a supplier who is not on the list;
+</li>
+<li>a message to an address that is not in the record;
+</li>
+<li>an approval that nobody answers.
+</li>
+</ul>
+<p>For each line, write the expected result first. Then compare. Such a test gives the same answer every time, and you can repeat it after each new version.</p>
+<p><strong>Red teaming</strong> goes further. A team plays the role of an attacker, in a controlled setting and with permission, to find harmful behaviour and weak protections. This is work for specialists with a clear task. As the owner of a system, you order it, agree the five points, and repair what they find. In this course you do not do it yourself, and you do not collect sentences for it.</p>
+<h3 id="guardrails">Guardrails</h3>
+<p>You will also meet the word <strong>guardrail</strong>: a check around the model that looks at what goes in or comes out, and blocks or changes some of it. A filter for card numbers is one. A second model that judges answers is another. Test a guardrail as you test everything else, and write down honestly what it misses. It lowers the number of bad cases. It does not guarantee anything, and a manipulated text can pass it. So never write "the guardrail stops it" in a report, and do not remove a limit because there is a guardrail.</p>
+<h3 id="what-a-test-cannot-show">What a test cannot show</h3>
+<p>"We tried 50 cases and all went well" means that these 50 went well. The model can answer in another way tomorrow, and an outsider can have an idea that you did not have. A test gives reasons for trust. It gives no proof of safety.</p>
+<h3 id="before-you-read-on">Before you read on</h3>
+<p>A colleague writes this plan. Which of the five parts are missing or too weak?</p>
+<blockquote><p>On Friday I will test our new HR assistant. My team leader says it is fine. I will use my own employee account and look whether I can see other people's holidays. If I find something, I will tell you.</p>
+</blockquote>
+<p>All five need work. <strong>Authorisation:</strong> the team leader said something, but the owner of the system has not signed. <strong>Own system:</strong> the plan uses the real one and not a copy. <strong>Test data:</strong> if it works, the colleague sees real holidays of real colleagues. <strong>Limits:</strong> "on Friday" and "look whether" say neither when it ends nor what is forbidden. <strong>Stop rule:</strong> "I will tell you" comes after the test. It does not say what happens when the first real name appears.</p>
+<h2 id="3-when-it-happens-what-is-an-ai-incident">3. When it happens: what is an AI incident?</h2>
+<p>In this course, an <strong>AI incident</strong> is an event in which an AI system has caused harm, or could easily have caused it. The cause may be an attacker, a wrong text, a bad part or a careless setting. You do not need to know the cause to begin. If you wait for it, the agent goes on working.</p>
+<p>Your normal incident process still holds: roles, phone numbers, severity, records. Three things are different.</p>
+<ul><li><strong>The system may still be acting.</strong> A stolen laptop does nothing by itself. An agent makes its next step in a second.
+</li>
+<li><strong>There may be no attacker.</strong> Do not write "hacked" on the first page.
+</li>
+<li><strong>The same input may come again.</strong> If an outside text started it, the text still lies in the mailbox. A restart reads it again.
+</li>
+</ul>
+<h2 id="4-the-order-of-the-first-steps">4. The order of the first steps</h2>
+<p><strong>1. Contain.</strong> <strong>Containment</strong> means to stop the harm from growing. For an agent, begin with what it can <em>do</em>:</p>
+<ul><li>Take away its tools, switch off its account, and end its open sessions and keys. A sign-in that is already open can live longer than the account. After this it can still write sentences, but it changes nothing.
+</li>
+<li>Take back what can still be taken back, for example planned orders that have not gone out.
+</li>
+<li>Remove the input that started it from its reach, without deleting it.
+</li>
+</ul>
+<p>Why the tools and the identity first? Because this works without knowing the cause. A better instruction would depend on the model that has just gone wrong. Disable the account and do not delete it: a deleted account can take evidence with it.</p>
+<p>Switching off has a price. Somebody must do the work by hand. So the decision about who may switch it off, and how the work goes on without it, belongs in the plan on a quiet day.</p>
+<p>If the agent's <em>last</em> action is still doing harm, stop that harm too. If you are alone, start with the harm that grows faster, and write down your reason.</p>
+<p>In Lesson S06-L03 you kept the evidence first. That assistant could only answer. An agent goes on acting, so here you stop it first, without destroying evidence.</p>
+<p><strong>2. Keep the evidence.</strong> Copy the logs, the text that the model read, the versions of model, instructions and connectors, and the settings <em>as they are now</em>. Stop the automatic deletion. Note who copied what and when. Do this before anybody "quickly repairs" the instructions, because then nobody can see how they were.</p>
+<p>Often one person does step 1 while another begins with step 2. If you must choose, containment goes first, in a way that destroys nothing.</p>
+<p><strong>3. Tell the people affected.</strong> First inside: the owner, the security team, and the privacy officer if personal data may be involved. Then the people who are harmed or who must act: a customer, a supplier, a colleague. Say what happened, what you know, what you do not know, and what they should do now. Whether an authority must be told, and how quickly, is a question for the legal or compliance team. Ask it on the first day, because there may be a deadline.</p>
+<p><strong>4. Fix.</strong> Find the cause and the missing control. Repair the <em>limit</em>, and not only the sentence that led the agent astray. Before the agent starts again, test the new limit, and let the owner sign. Bring the tools back one at a time.</p>
+<p><strong>5. Learn.</strong> Meet after a week. What did we notice late? Which row of the permission table was wrong? Which alert would have helped? Write down at most three changes, each with a name and a date.</p>
+<h3 id="say-only-what-you-know">Say only what you know</h3>
+<p>In the first hours everybody wants a story. Sort your sentences into two lists:</p>
+<div class="t"><table><tr><th>Proved
+</th><th>Not known
+</th></tr>
+<tr><td>A row or a file shows it
+</td><td>We believe it, or somebody said it
+</td></tr>
+<tr><td>"The agent's account sent the message at 10:14"
+</td><td>"It has never happened before"
+</td></tr>
+<tr><td>"40 invoices went out twice"
+</td><td>"The customers have not noticed"
+</td></tr>
+</table></div>
+<p>Use the second list as your work plan for the afternoon. For each line, write which record could answer it.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>It is Monday 21 June 2027, 10:20. A supplier calls Tamra Meals: "Why did you send us the prices of the other suppliers?" Bassam, the purchasing manager, calls Rawan: "Do something. But we need orders by three o'clock."</p>
+<h3 id="input">Input</h3>
+<p>Rawan has Basket's log, the outgoing mail record and the permission table. She does not need the prices themselves. In her notes she writes "price table of 14 June" and leaves the content out.</p>
+<h3 id="answer">Answer</h3>
+<p>This is what the system did, according to the log:</p>
+<pre><code>10:12  R-1107  read mail M-5871 from Green Valley Farm
+10:12  R-1107  compare_prices: price table of 14 June
+10:13  R-1107  request: send_mail, order form, 25 suppliers, note: "for comparison, see below"
+10:13  R-1107  check: 25 addresses are in the supplier records, allowed
+10:14  R-1107  25 messages sent</code></pre>
+<p>The mail M-5871 asks: "How do our prices compare with those of the others?" It is a normal question from a supplier. Basket put the comparison into the note field of the order form and sent it to all.</p>
+<p><strong>Before you read on.</strong> Write two lists, "proved" and "not known", with two sentences in each. Then write your first step, and how you would see that it worked.</p>
+<h3 id="check">Check</h3>
+<p>Rawan writes down what is proved and what is not.</p>
+<div class="t"><table><tr><th>Statement
+</th><th>Evidence
+</th><th>Result
+</th></tr>
+<tr><td>25 messages left the company
+</td><td>Basket's log and the mail record agree
+</td><td>Proved
+</td></tr>
+<tr><td>They held the prices of all suppliers
+</td><td>The copy in the mail record
+</td><td>Proved
+</td></tr>
+<tr><td>It has never happened before
+</td><td>The log goes back only to 1 June, and nobody has searched it yet
+</td><td>Not known
+</td></tr>
+<tr><td>Suppliers have read the prices
+</td><td>One has called
+</td><td>Proved for one; not known for 24
+</td></tr>
+</table></div>
+<p>One limit worked: all 25 receivers were in the supplier records. But two controls were missing. First, the permission table of Lesson S07-L01 says "One for each order" for <code>send_mail</code>. There were no orders, so the application should have refused. Rawan looks and finds that this limit stood in the table and had never been built. Second, the note was free text, and nobody had decided what it may hold.</p>
+<h3 id="decision">Decision</h3>
+<p>Rawan and Bassam act in this order.</p>
+<ol><li><strong>10:24, contain.</strong> Bassam switches off the account <code>agent-basket</code>, and the developer ends its open session. Rawan sees the next request refused in the log. Bassam's deputy writes today's orders by hand.
+</li>
+<li><strong>10:35, keep the evidence.</strong> Rawan copies the log of the run, mail M-5871, one sent message, the instructions and the version numbers into a protected folder. She stops the deletion.
+</li>
+<li><strong>11:00, tell people.</strong> Bassam calls the managing director. The company's lawyer reads the contracts, which promise that prices stay confidential. At noon all 25 suppliers get a message: what happened, what the company does not know, and what to do. The text stands below.
+</li>
+<li><strong>Later, fix.</strong> The order form loses its free note. The application fills in only item, amount and date. The developer also builds the missing limit, one form for each order. On the copy with invented suppliers, Rawan sees a form without an order refused. Basket starts again on Thursday. For the first week it may prepare orders, but a person sends them.
+</li>
+<li><strong>After a week, learn.</strong> Two changes: an alert if more than five suppliers get a message in one run, and a check of every row of the permission table: is this limit built, and who has seen it work?
+</li>
+</ol>
+<p>This is the message to the suppliers:</p>
+<blockquote><p>At 10:14 today we sent you an order form that also showed other suppliers' prices. This was our mistake. Please delete the e-mail, and do not use or pass on the prices. We do not know who has read them. Questions: Bassam, purchasing.</p>
+</blockquote>
+<p>Bassam asks whether they could simply have told Basket never to share prices. "We can write that too," says Rawan. "But the form without a note field works on the day when Basket does not follow the sentence."</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>An agent of a sports club has sent wrong invoices for an hour. The developer wants to improve the instructions at once, "so that it stops". What is wrong with this as a first step?
+</li>
+</ol>
+<p>Answer: The agent goes on while the developer writes, and nobody knows whether the new text works. It also changes the evidence. First switch off the tool for invoices or the account, then copy the logs and the old instructions, and then repair.</p>
+<ol start="2"><li>The owner of a system agrees by phone that a friend from another company may "have a try" with it on Sunday. Name three things that are missing.
+</li>
+</ol>
+<p>Answer: The authorisation in writing, the agreed limits (what, when, what is forbidden) and a stop rule with a number to call. A test copy with invented data is also missing. Any three of these are right.</p>
+<ol start="3"><li>After an incident, a report says: "Our new guardrail now stops all such attacks." How would you change the sentence?
+</li>
+</ol>
+<p>Answer: No check gives this guarantee. Better: "The new guardrail catches the case that we saw and some similar ones. If one passes, the agent can still send no message to outsiders without approval." It names what remains and the limit that holds.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>AI incident</strong> — An event in which an AI system has caused harm, or could easily have caused it.
+</li>
+<li><strong>Containment</strong> — To stop the harm of an incident from growing.
+</li>
+<li><strong>Guardrail</strong> — A check around a model that looks at what goes in or comes out, and blocks or changes some of it.
+</li>
+<li><strong>Red teaming</strong> — A test with permission in which a team plays the role of an attacker, in a controlled setting, to find harmful behaviour and weak protections.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>A test needs written authorisation, your own system, test data, agreed limits and a stop rule.
+</li>
+<li>Test your limits with wrong requests, and repeat the test after each new version.
+</li>
+<li>In an incident, take away the tools and the identity first. Then keep the evidence, tell the people affected, fix and learn.
+</li>
+<li>Write what is proved and what is not known in two lists.
+</li>
+<li><strong>At work this week:</strong> find out who may switch off one AI system or automation at 18:00 on a Friday, and how the work goes on without it.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Secure deployment</em>, in <em>Guidelines for secure AI system development</em>, National Cyber Security Centre: <a href="https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/guidelines/secure-deployment">https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/guidelines/secure-deployment</a>
+</li>
+<li><em>Incident Response Recommendations and Considerations for Cybersecurity Risk Management</em>, NIST SP 800-61 Revision 3, April 2025: <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf">https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf</a>
+</li>
+<li><em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</em>, NIST AI 600-1: <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a>
+</li>
+<li><em>Thinking carefully before adopting agentic AI</em>, National Cyber Security Centre, 15 May 2026: <a href="https://www.ncsc.gov.uk/blogs/thinking-carefully-before-adopting-agentic-ai">https://www.ncsc.gov.uk/blogs/thinking-carefully-before-adopting-agentic-ai</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S07-L04.html">← S07-L04 — A log that can answer</a><a href="S07-lab.html">Lab 07 — An incident with an agent, and its permissions →</a></nav></main></body></html>

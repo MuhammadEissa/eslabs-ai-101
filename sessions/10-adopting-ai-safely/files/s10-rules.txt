@@ -1,0 +1,81 @@
+GULF MERIDIAN BANK (fictional)                         Data class: Internal
+How a new AI system is approved, assessed and secured
+Working rules of the GRC lead, version 2, 1 September 2027
+
+PART 1. THE WAY TO AN APPROVAL
+
+A1  The head of the department that wants the system is its use owner, and the
+    service owner in SR-8.
+A2  An approval names the system, the use, the data classes and an end date. An
+    approval for a trial is no approval for anything else.
+A3  Customer data: the data protection officer agrees in writing first.
+A4  Security: the CISO confirms in writing that SR-1 to SR-7 are met.
+A5  Low risk: the GRC lead approves. Medium risk: the GRC lead approves, and may
+    set conditions. High risk: nothing starts until its conditions are met. Then
+    the AI steering group decides. The group may decide earlier and name the
+    conditions. Its yes counts only from the day on which the GRC lead has
+    confirmed in writing that each condition is met. A pilot counts as a start.
+A6  A named person at the bank can stop the system at any hour, without the help
+    of the supplier.
+
+PART 2. THE RISK OF A USE
+
+Assess the use as it is requested, not the product.
+
+            LOW                    MEDIUM                 HIGH
+Benefit     Nice to have, or an    Saves staff time or    Customers get
+            approved tool does     money, shown by a      something important
+            it already             count                  sooner or with fewer
+                                                          mistakes, shown by a
+                                                          count
+Harm if     Somebody sees it and   Costs time or money,   Can cost a customer
+the output  corrects it before     and can be put right   money or a right
+is wrong    it is used
+Privacy     Public or Internal     Confidential or        Confidential or
+            data only              Customer data, and     Customer data, and
+                                   both A3 and C1 to C6   A3 or one of C1 to C6
+                                   are met                is not met
+Fairness    Everybody is treated   Nobody has compared    A count shows that one
+            the same, shown by     the groups             group of people is
+            a count                                       served clearly worse
+
+M1  Overall risk is the highest of harm, privacy and fairness. A high benefit
+    does not lower it.
+M2  If the files do not tell you, choose the higher level, and write "not known"
+    and the question.
+M3  A condition says who does what, by when, and how somebody else can see that
+    it was done.
+
+PART 3. SECURITY REQUIREMENTS FOR AI SYSTEMS
+
+SR-1  Users see and change only what they are allowed to see and change. The
+      application checks this for every request. The model does not decide it.
+SR-2  Users of an AI system can receive passages only from documents that they
+      are allowed to read.
+SR-3  A named bank employee reads and approves each document before an AI system
+      can search it.
+SR-4  Text from users, from documents and from the model is untrusted. It is
+      checked or made harmless before it is shown or acted on.
+SR-5  An action that affects a customer is shown to that customer in full, and
+      happens only after the customer confirms it.
+SR-6  An instruction to the model does not count as an access control.
+SR-7  Logs show who asked, which documents and tools were used, and with what
+      result. Named people read them, and they are deleted after 90 days.
+SR-8  The service owner accepts in writing whatever risk remains, before a
+      system goes live.
+
+Note: SR-2 and SR-3 are for systems that search a collection of documents. The
+letters of customers are no such collection. SR-5 means actions, such as blocking
+a card, and not a letter that says no. The 90 days in SR-7 are for logs.
+
+PART 4. WHAT A CONTRACT WITH AN AI SUPPLIER MUST SAY
+
+C1  The supplier does not use our data to train or improve anything, unless we
+    agree in writing first.
+C2  It names the countries where our data is stored and from which it is opened.
+C3  It names every other company that handles our data, and tells us at least 30
+    days before a change.
+C4  It tells us about a security incident within 72 hours after it learns of it.
+C5  New AI functions stay off until we switch them on.
+C6  Within 30 days after the end of the contract, all our data is deleted,
+    copies in backups included, and the supplier confirms it in writing.

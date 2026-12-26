@@ -1,0 +1,21 @@
+GULF MERIDIAN BANK (fictional)                         Data class: Internal
+Request for a new AI system: LetterPlover, GMB-AI-07
+From: Ghada Rizk, head of Card Disputes. Date: Monday 6 September 2027
+
+R1  The work. About 1,200 times a month a customer writes to us: "I did not make
+    this card payment", or "I paid and got nothing". One of four agents reads the
+    letter, looks at the payment, decides under the card rules and writes back.
+    "Yes" brings the money back. "No" ends the case, unless the customer objects
+    within 30 days.
+R2  The problem. Our answer takes 17 working days on average (July 2027). We
+    promise 10.
+R3  The idea. LetterPlover reads the letter, finds the payment and drafts the whole
+    reply, with yes or no. An agent approves it, and it goes out. A person is
+    always in control.
+R4  The gain. An agent needs 24 minutes for a case today, and 9 with LetterPlover.
+    That saves 300 hours a month. Customers will get their answer in 5 days.
+R5  The proof. In our trial in August, 88 per cent of the drafts were right.
+R6  The approvals. The data protection officer has agreed.
+R7  The plan. Start on Monday 1 November 2027, for all letters and all four
+    agents. From January, LetterPlover may also credit small amounts by itself.
+R8  The price. 14,000 dirhams a month.

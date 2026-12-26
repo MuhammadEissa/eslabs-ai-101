@@ -1,0 +1,216 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S10-L01 — What do we get for it? | AI 101</title><meta name="description" content="Session 10: Adopting AI safely"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/10-adopting-ai-safely/S10-L01-what-do-we-get-for-it.md">View on GitHub</a></div></div><main><p class="ses">Session 10: Adopting AI safely</p><h1>S10-L01 — What do we get for it?</h1><h2 id="overview">Overview</h2>
+<p>Somebody has found an AI tool, and somebody else has to pay for it, secure it and answer for it. Before they say yes, they need one honest page. This lesson shows how to write a business case that starts with the problem, counts all the costs, and says how you will know that it worked.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S10-O1</strong> Write a business case with success measures
+</li>
+</ul>
+<h2 id="1-a-sentence-that-nobody-can-decide-on">1. A sentence that nobody can decide on</h2>
+<p>Rimal Cold Stores is a fictional company in Sharjah. It keeps frozen food for shops and restaurants in three large cold stores. It has 180 employees, and an IT team of three. On Monday 6 September 2027 the IT lead, Zeina Habib, sends this to the director:</p>
+<blockquote><p>We would like to buy NoticeFinch, an AI tool for security notices. It will make us more efficient and more secure. The supplier says that it saves 90 per cent of the reading time. It costs 1,500 dirhams a month.</p>
+</blockquote>
+<p>A <strong>security notice</strong> is a message from a maker or a public authority. It says that a product has a weakness, and what to do about it. Rimal receives about 120 a week: for its firewall, its office programs, its cameras, and the controllers that keep the stores at minus 20 degrees.</p>
+<p><strong>Before you read on:</strong> you are the director. Write down three questions that you would need answered before you say yes or no.</p>
+<p>The director, Imad Farra, wrote these:</p>
+<ol><li>What goes wrong today?
+</li>
+<li>How shall we know in January that it was worth the money?
+</li>
+<li>What else will it cost us, apart from the 1,500 dirhams?
+</li>
+</ol>
+<p>Your questions may be different. But look at what Zeina's message offers: a price, a promise by the seller and two good adjectives. You cannot be against "more secure", and so you cannot decide about it either.</p>
+<p>A <strong>business case</strong> is a short text that shows why a change is worth its cost and its risk, so that somebody can decide. For an AI tool of this size, one page is enough. The rest of this lesson builds that page.</p>
+<h2 id="2-start-with-the-problem">2. Start with the problem</h2>
+<p>Leave the tool out of the first paragraph. Describe the work, the people who do it and what is wrong with it. If you cannot do this without the name of a product, you probably have a tool that is looking for a problem.</p>
+<p>Zeina asks Fadi Sleiman, the technician who reads the notices. He does it on Monday mornings, and it takes him five hours. Most of the notices are about products that Rimal does not own. When one matters, he opens a ticket. He finds the work dull and is afraid of missing one.</p>
+<p>Then she looks at August. A colleague goes through the 480 notices of these four weeks again, with the equipment list beside her and without seeing Fadi's tickets. It takes her two days.</p>
+<div class="t"><table><tr><th>August 2027
+</th><th>Number
+</th></tr>
+<tr><td>Notices received
+</td><td>480
+</td></tr>
+<tr><td>About equipment that Rimal owns
+</td><td>24
+</td></tr>
+<tr><td>Of these, found by Fadi
+</td><td>21
+</td></tr>
+<tr><td>Missed
+</td><td>3
+</td></tr>
+<tr><td>Working days from the notice to the ticket, on average
+</td><td>4
+</td></tr>
+</table></div>
+<p>Now the problem has a shape. It is not "too much reading". Three notices about Rimal's own equipment were missed, and one of them concerned the firewall. The four days have a simple cause: a notice of Tuesday waits until Monday. Zeina opens a ticket for all three on the same day.</p>
+<p>You know the word for this table from Session 2 and Session 8. It is the <strong>baseline</strong>, the state before the change. Zeina made it before the tool arrived. In October it would have cost much more.</p>
+<h3 id="what-else-could-solve-it">What else could solve it?</h3>
+<p>A fair case compares at least three ways: change nothing, change something without AI, and use the AI tool. NIST's AI Risk Management Framework asks for the second one in plain words. It wants "viable non-AI alternative systems, approaches, or methods" to be taken into account.</p>
+<p><strong>Before you read on:</strong> find one way to help Fadi that needs no AI. The table and the paragraph above hold two hints.</p>
+<p>First hint: 456 of the 480 notices are about other people's equipment. Rimal is still on the mailing lists for products that it sold years ago. Zeina checks, and 200 of the 480 come from lists that nobody needs. It takes one afternoon to leave them.</p>
+<p>Second hint: the waiting comes from "Monday". Three short readings a week shorten it without any tool.</p>
+<p>Neither idea finds the three missed notices for certain. But if Rimal does both first, the tool has less left to improve. So compare the tool with <strong>the improved way without AI</strong>.</p>
+<h2 id="3-success-that-somebody-can-count">3. Success that somebody can count</h2>
+<p>"More efficient" is a hope. A <strong>success measure</strong> is a number, chosen before the start, that shows whether the change does what it was bought for. It has five parts:</p>
+<div class="t"><table><tr><th>Part
+</th><th>Weak
+</th><th>Useful
+</th></tr>
+<tr><td><strong>What</strong>
+</td><td>"better detection"
+</td><td>notices about our own equipment that get a ticket
+</td></tr>
+<tr><td><strong>Today</strong>
+</td><td>"not good enough"
+</td><td>21 of 24 in August
+</td></tr>
+<tr><td><strong>Goal</strong>
+</td><td>"a clear improvement"
+</td><td>at least 23 of 24
+</td></tr>
+<tr><td><strong>By when</strong>
+</td><td>"soon"
+</td><td>the four weeks before the decision
+</td></tr>
+<tr><td><strong>Who counts, and how</strong>
+</td><td>"the system shows it"
+</td><td>a colleague reads the notices of these four weeks without seeing the tool's result
+</td></tr>
+</table></div>
+<p>Choose two or three measures. More will not be counted for long. They should not all look in the same direction. From Session 8 you know the three questions: is it quicker, is it as good, and what does it cost elsewhere? If all your measures are about time, a tool that skips half of the work looks excellent.</p>
+<p><strong>Before you read on:</strong> write the measure "working days from the notice to the ticket" in the same five parts.</p>
+<p>Zeina writes: "Working days from the notice to the ticket. Today 4, in August. Goal: 2. In the four weeks before the decision. Joanna, a colleague, compares the dates of the notice and the ticket."</p>
+<p>Her first list also held "the number of notices that NoticeFinch has read". This tells her nothing about success. The tool will read everything that she sends to it. That is activity, and so are "number of users" and "number of prompts". Ask of each measure: could this number go up while the work gets worse? If it could, it needs a partner that would show it.</p>
+<h3 id="write-what-would-disappoint-you">Write what would disappoint you</h3>
+<p>One more line is worth its place. Finish this sentence before you buy: "It was not worth it if …" Zeina writes: "It was not worth it if we still miss two or more in four weeks, or if the whole job takes more than four hours a week." A goal is easy to forget when a result is almost good. This sentence is harder to forget, and in Lesson S10-L02 it becomes a stop rule.</p>
+<h2 id="4-all-of-the-costs">4. All of the costs</h2>
+<p>The offer says 1,500 dirhams a month. That is the price, and only a part of the cost. NIST's framework asks about the costs of errors too, including "non-monetary costs". For AI, look in six places:</p>
+<div class="t"><table><tr><th>Place
+</th><th>The question
+</th><th>At Rimal, for the first year
+</th></tr>
+<tr><td><strong>Price</strong>
+</td><td>What do we pay, and for how long are we bound?
+</td><td>18,000 dirhams; bound for 12 months
+</td></tr>
+<tr><td><strong>Start</strong>
+</td><td>Who sets it up, and who approves it?
+</td><td>6 days of work: equipment list, sign-in, contract, assessment
+</td></tr>
+<tr><td><strong>Checking</strong>
+</td><td>Who looks at the output, each week, for ever?
+</td><td>1.5 hours a week
+</td></tr>
+<tr><td><strong>Care</strong>
+</td><td>Who looks after accounts, updates, new versions?
+</td><td>about half a day a month
+</td></tr>
+<tr><td><strong>Errors</strong>
+</td><td>What does a mistake cost, and who pays?
+</td><td>a missed notice about the firewall can cost far more than all the rest
+</td></tr>
+<tr><td><strong>The end</strong>
+</td><td>What does it take to leave?
+</td><td>deletion confirmed, the reading done by a person again
+</td></tr>
+</table></div>
+<p>Do the sum with Rimal's figures. Today: 5 hours a week. With the supplier's 90 per cent, half an hour would be left. That is what the message promised. With the check, it is 0.5 plus 1.5, so 2 hours, and the care adds about one more. So the saving is about 2 hours a week, and not 4.5.</p>
+<p>But Rimal will leave the old mailing lists first. Then about 70 notices a week remain, and Fadi alone needs about 3 hours for them. Against this improved way, the tool probably saves no time at all.</p>
+<p>So the case has to rest on something else: the missed notices. This is a common discovery. <strong>The best reason for a tool is often not the one in the brochure.</strong> If missing fewer notices is the reason, then it must stand first, and the measure of found notices becomes the most important line.</p>
+<p>Put data and risk on the page as well. NoticeFinch needs the list of Rimal's equipment, so that it can compare. A list of every firewall, camera and controller with its version is Confidential: it would help an attacker. So the case names the class of data, and says whether the assessment from Session 5 is done.</p>
+<h2 id="5-the-page">5. The page</h2>
+<p>Seven headings carry the whole case. The form is this course's own, and you may use another.</p>
+<pre><code>1 The problem       what goes wrong, for whom, with a number
+2 The ways          nothing / without AI / with the AI tool
+3 The proposal      the use in one sentence, and its owner
+4 Success           two or three measures: today, goal, by when, who counts
+5 Cost              price, start, checking, care, errors, the end
+6 Risk and data     class of data, level of risk, what is still open
+7 The decision      what we ask for, from whom, until when; what we do not know</code></pre>
+<p>Heading 7 is often missing. "We hope for your support" is no request. "We ask you to approve six weeks of trying and 3,000 dirhams, until 16 September" can be answered with yes or no.</p>
+<p>The words "what we do not know" belong there too. If you write "we do not know how it handles notices about the cold store controllers, because there were only two in August", you have shown that you looked. And you have found the first question for the pilot.</p>
+<p>One warning about numbers. If you have counted something, say how. If you have estimated it, write "estimate" and who made it.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>Zeina wants a new version of her case for the director's meeting on Thursday 9 September 2027. She has the August count, Fadi's times and the offer. She asks the office assistant, which is approved for Internal data at Rimal, for a first draft of headings 1 to 5.</p>
+<h3 id="input">Input</h3>
+<p>She enters the August table, the five hours and the price. She takes the equipment list out, because it is Confidential, and writes "our firewall" without its name and version. The request says: "Use only these facts. Where a fact is missing, write 'not known'."</p>
+<h3 id="answer">Answer</h3>
+<pre><code>Problem: The team misses 12.5 per cent of all security notices.
+Proposal: With NoticeFinch, no notice will be missed any more.
+Success: All notices are read by the tool within one hour.
+Cost: 1,500 dirhams a month, 18,000 a year. Saving: 4.5 hours a week.</code></pre>
+<h3 id="check">Check</h3>
+<p>Zeina goes through it with her own table.</p>
+<div class="t"><table><tr><th>Sentence
+</th><th>What she finds
+</th></tr>
+<tr><td>"12.5 per cent of all security notices"
+</td><td>3 divided by 24 is 12.5 per cent. But the 24 are the notices about Rimal's <strong>own</strong> equipment, and there were 480 in all
+</td></tr>
+<tr><td>"no notice will be missed any more"
+</td><td>Nobody has shown this. No number about misses stands in the offer
+</td></tr>
+<tr><td>"read by the tool within one hour"
+</td><td>Activity. It says nothing about found or missed
+</td></tr>
+<tr><td>"Saving: 4.5 hours a week"
+</td><td>The supplier's 90 per cent of five hours. The checking is left out
+</td></tr>
+</table></div>
+<p>She also asks what is missing. The way without AI does not appear, although she had mentioned the mailing lists.</p>
+<h3 id="decision">Decision</h3>
+<p>She writes the page herself, puts the misses first and asks for a small step:</p>
+<pre><code>1 Problem     In August we missed 3 of 24 notices about our own equipment, one of
+              them about the firewall. A notice waits 4 working days for its ticket.
+2 Ways        Nothing. Or: leave the old mailing lists and read three times a week
+              (one afternoon of work). Or: the same, and NoticeFinch.
+3 Proposal    NoticeFinch marks notices that may concern us. Fadi decides.
+              Owner: Zeina Habib.
+4 Success     Found: 21 of 24 in August, goal 23 of 24. Whole job: at most 4 hours
+              a week. Counted by a colleague who does not see the marks.
+5 Cost        3,000 dirhams, 6 days to set up, 1.5 hours of checking a week, half a
+              day of care a month. It ends after six weeks.
+6 Risk, data  The equipment list is Confidential. The assessment is still open.
+7 Decision    Yes or no, by 16 September, to six weeks and 3,000 dirhams. Not known:
+              how it handles the controllers. We had only two such notices in August.</code></pre>
+<p>The record names the tool, the date, the four corrections and the source of each figure. Imad Farra says yes to six weeks, once the assessment is done, and no to the contract for a year.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A hotel's IT manager writes: "The chatbot was a success. It held 9,000 conversations in the first month." What do you need to know before you agree?
+</li>
+</ol>
+<p>Answer: What the chatbot was bought for. Conversations are activity. Ask how many guests got what they needed, how many had to call the reception afterwards, what the numbers were before the chatbot, and who read a sample of the answers.</p>
+<ol start="2"><li>A case for an AI tool says: "Cost: 200 dirhams a month for each user. No other costs." Name three places where you would look for more.
+</li>
+</ol>
+<p>Answer: For example the start (approval, setup, training), the checking of the output each week, and the end (getting data out, going back to the old way). Care, errors and the length of the contract are right as well. "No other costs" usually means that nobody has looked.</p>
+<ol start="3"><li>Why should the way without AI be improved before you compare it with the tool?
+</li>
+</ol>
+<p>Answer: Otherwise the tool gets the credit for a repair that needed no AI. A shorter list or a fixed order of work may solve most of the problem for a small price and without new risks. The tool then has to show what it adds.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Business case</strong> — A short text that shows why a change is worth its cost and its risk, so that somebody can decide.
+</li>
+<li><strong>Security notice</strong> — A message from a maker or an authority that a product has a weakness, and what to do about it.
+</li>
+<li><strong>Success measure</strong> — A number, chosen before the start, that shows whether a change does what it was made for.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Start with the problem and a baseline. The name of the tool comes later.
+</li>
+<li>Compare three ways: nothing, something without AI, and the AI tool.
+</li>
+<li>A success measure says what, today's value, the goal, by when, and who counts. Activity is no success.
+</li>
+<li>Count the start, the checking, the care, the errors and the end, and put what you do not know on the page.
+</li>
+<li><strong>At work this week:</strong> take one AI tool that your team wants or already has. Finish the sentence "It was not worth it if …" with a number.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>, NIST AI 100-1, MAP 3 and MANAGE 2, National Institute of Standards and Technology, January 2023: <a href="https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf">https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S09-lab.html">← Lab 09 — Check four AI-made papers before the audit</a><a href="S10-L02.html">S10-L02 — Small on purpose →</a></nav></main></body></html>

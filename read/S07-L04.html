@@ -1,0 +1,225 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S07-L04 — A log that can answer | AI 101</title><meta name="description" content="Session 07: Securing AI 2: agents and operations"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/07-securing-ai-2-agents-and-operations/S07-L04-a-log-that-can-answer.md">View on GitHub</a></div></div><main><p class="ses">Session 07: Securing AI 2: agents and operations</p><h1>S07-L04 — A log that can answer</h1><h2 id="overview">Overview</h2>
+<p>Something strange happened yesterday, and an AI system was part of it. Can you say what it did, and for whom? Can you say what it had read, and who allowed it? In this lesson you decide what an AI system must record, which events must wake somebody up, who reads the rest, and how you do all this without collecting people's private stories.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S07-O4</strong> Log and monitor an AI system
+</li>
+</ul>
+<h2 id="1-a-log-with-one-word">1. A log with one word</h2>
+<p>One morning 200 kg of fish arrive at Tamra Meals (fictional), and nobody remembers an order. Rawan, the security engineer, opens the log of the agent Basket:</p>
+<pre><code>2027-05-17 14:02  agent run started
+2027-05-17 14:03  order created
+2027-05-17 14:03  agent run finished: success</code></pre>
+<p>"Success" is the only judgement in it. Rawan cannot see who started the run, which price list was read, what the model asked for, or which rule let the order through. The log says that the program worked. It does not say what it did.</p>
+<p><strong>Logging</strong> means that a system writes down what happens, at the time when it happens. <strong>Monitoring</strong> means that somebody, or a program, looks at it and reacts. You need both. A perfect log that nobody reads helps you only after the damage.</p>
+<p>The NCSC gives a useful way to start with any log: begin with the questions that you will be asked in an incident. What has happened? What is the impact? What should we do next?</p>
+<h2 id="2-what-to-record">2. What to record</h2>
+<p>For an AI system, turn these questions into fields. One row for each step.</p>
+<div class="t"><table><tr><th>Field
+</th><th>The question it answers
+</th><th>Example
+</th></tr>
+<tr><td>Time, with the time zone
+</td><td>When, and in which order?
+</td><td>2027-05-17 14:03:10, GST
+</td></tr>
+<tr><td>Run number
+</td><td>Which steps belong together?
+</td><td>R-0931
+</td></tr>
+<tr><td>Who or what started it
+</td><td>A person, a timer, or a message from outside?
+</td><td>Timer; price list from an outside address
+</td></tr>
+<tr><td>Identity used
+</td><td>With whose rights?
+</td><td><code>agent-basket</code>
+</td></tr>
+<tr><td>Version
+</td><td>Which model, instructions and connectors?
+</td><td>Model 4.2, instructions of 3 May
+</td></tr>
+<tr><td>What the model read
+</td><td>Which text could have shaped the step?
+</td><td>Mail M-5512
+</td></tr>
+<tr><td>Tool request, with values
+</td><td>What did the model ask for?
+</td><td><code>create_order</code>, fish, 200 kg
+</td></tr>
+<tr><td>Answer of the check
+</td><td>What did the application or a person decide, and why?
+</td><td>Allowed: below 3,000 dirhams
+</td></tr>
+<tr><td>Result
+</td><td>What did really happen?
+</td><td>Order 7741 created
+</td></tr>
+</table></div>
+<p>Three of these are forgotten most often.</p>
+<p><strong>What the model read.</strong> Without it, you see the wrong order and cannot find the reason. You do not have to store the full text. The number of the mail or the document is often enough, if the original still exists.</p>
+<p><strong>The requests that were refused.</strong> Many systems record only what worked. But a refused request is an early sign. If an agent asks for the same forbidden tool five times, something is leading it there. The NCSC says this about prompt injection: a system that notices failed tool calls may see an attack at an earlier stage.</p>
+<p><strong>The version.</strong> You know from Lesson S07-L03 that a model can change behind its name. "It was right last week" only makes sense if you know what ran last week.</p>
+<h3 id="say-what-was-done-and-by-whom">Say what was done, and by whom</h3>
+<p>In Lesson S06-L02 you learned that the assistant's sentence is no proof of an action. The same is true for an agent's own summary: "I have checked the stock and ordered fish." Let the <em>application</em> write the log, with the real values, and never the model. The best evidence is a second record from the other system. If the order system also shows order 7741 at 14:03 from <code>agent-basket</code>, two independent records say the same.</p>
+<p>Protect the log from the agent as well. An agent that may delete or change files must not reach its own log. Send a copy to a place where it has no rights.</p>
+<h3 id="before-you-read-on">Before you read on</h3>
+<p>Here is a better log of another run. Several fields from the table are missing. Find <strong>two</strong> that you would need to explain the last line to Bassam, the purchasing manager.</p>
+<pre><code>time (GST)            run     identity       step
+2027-05-18 14:02:40   R-0940  agent-basket   read mail M-5530 from Hazelbrook Grains
+2027-05-18 14:03:05   R-0940  agent-basket   request: create_order, rice, 900 kg
+2027-05-18 14:03:06   R-0940  agent-basket   order 7752 created</code></pre>
+<p>The most important one is the <strong>answer of the check</strong>: nobody can see whether a rule or a person allowed 900 kg. The <strong>version</strong> is missing as well, and so is <strong>who or what started it</strong>: the mail was read, but we do not see whether a timer or a person started the run. Any two of these three are right. Three things are there and useful: the run number, the mail and the values.</p>
+<h2 id="3-what-should-raise-an-alarm">3. What should raise an alarm</h2>
+<p>An <strong>alert</strong> is a message that asks a person to look now. In security work, too many alerts are as bad as none. For an AI system, start with a few that are linked to your permission table. Each limit in the table gives you one.</p>
+<div class="t"><table><tr><th>Alert
+</th><th>Why it matters
+</th><th>First look
+</th></tr>
+<tr><td>An action from the field "large harm, hard to take back"
+</td><td>Rare by design, so each one is worth a look
+</td><td>Who asked, who approved?
+</td></tr>
+<tr><td>A refused request, several times in one run
+</td><td>The agent is trying something outside its job
+</td><td>What did it read just before?
+</td></tr>
+<tr><td>A tool, a receiver or a data source for the first time
+</td><td>New behaviour, good or bad
+</td><td>Was there a change yesterday?
+</td></tr>
+<tr><td>A limit was reached
+</td><td>Something runs in a circle, or the work has grown
+</td><td>Stop first, then look
+</td></tr>
+<tr><td>The agent's account is used from another place or by another program
+</td><td>The identity may be stolen
+</td><td>Block the account
+</td></tr>
+<tr><td>A complaint about the system
+</td><td>People often see a problem before a program does
+</td><td>Which person gets it, and how soon?
+</td></tr>
+</table></div>
+<p>The third line is worth the most when you start. You need no knowledge of attacks for it. You only need a list of what is normal, and the permission table is this list.</p>
+<p>Write three more things beside each alert: who gets it, how quickly this person must look, and what they may do. Do not send a night alert to somebody who may not switch anything off.</p>
+<h3 id="when-there-is-no-alarm">When there is no alarm</h3>
+<p>Some problems never cross a line. The answers get a little worse every week. The agent asks a person more and more often, or less and less. For these, somebody looks at a few numbers once a week: runs, refused requests, approvals and refusals, average answer time for approvals, complaints. A slow change shows only when you compare with last month.</p>
+<h2 id="4-who-reads-it">4. Who reads it</h2>
+<p>A policy often says "The logs are checked regularly." By whom? Name three roles, even if the same person has two of them.</p>
+<ul><li><strong>The owner of the agent</strong> reads the weekly numbers and a small sample. The owner knows what normal work looks like.
+</li>
+<li><strong>The security team</strong> gets the alerts, and can see the log during an incident without asking for permission first.
+</li>
+<li><strong>A second person</strong> can check the owner. If only the owner reads the log, nobody notices the owner's own mistakes.
+</li>
+</ul>
+<p>Ask how much the agent can do between two readings. Let a program watch for the few dangerous actions, and let a person read the log for the slow questions.</p>
+<p>Try it, too. Once a quarter, ask a colleague to answer one simple question from the log alone: "What did the agent do on Tuesday at 14:00, and why?" If this takes more than half an hour, you have found a gap on a quiet day.</p>
+<h2 id="5-privacy-record-the-step-not-the-whole-conversation">5. Privacy: record the step, not the whole conversation</h2>
+<p>People write things to an AI system that they would not write into a form. "I need a day off, my son is in hospital." If you store every word for ever, your security log becomes the most sensitive collection in the organisation.</p>
+<p>Lesson S06-L03 gave you the basic rules: named readers, a day for deletion, the class of the most sensitive content. For an agent you can do more, because you can choose what goes in.</p>
+<ol><li><strong>Separate the two kinds of record.</strong> The <em>action log</em> holds steps, values, versions and results. The security team needs it every day. The <em>full text</em> of prompts and answers goes to a second place, with fewer readers and a shorter life. The run number connects them.
+</li>
+<li><strong>Leave out what you will never need.</strong> Passwords and keys never go into a log. A card number can be cut to its last four digits.
+</li>
+<li><strong>Open the full text only for a reason.</strong> Whoever opens it writes down the case number. So you can see later who read it, and why.
+</li>
+<li><strong>Tell people.</strong> Users should know that their messages are recorded, for what, how long and who can read them. A short sentence beside the input field is better than page 14 of a policy.
+</li>
+<li><strong>Use it only for what you said.</strong> A log for security is not a tool to compare how hard employees work. If you want this, it is a new purpose with new questions, and it goes to the people who are responsible for privacy.
+</li>
+</ol>
+<p>How long is long enough? There is no single number. Two needs pull in opposite directions: an investigation wants a long time, privacy a short one. Choose a period for each of the two records and write down the reason. Laws may also set a time. Ask your legal or compliance team, and do not guess.</p>
+<p>And if an incident happens, stop the automatic deletion for the rows that belong to it. Otherwise your evidence disappears on day 30 while you are still asking questions.</p>
+<h2 id="6-the-plan-on-one-page">6. The plan on one page</h2>
+<p>A monitoring plan for an AI system needs no more than this:</p>
+<div class="t"><table><tr><th>Point
+</th><th>Entry
+</th></tr>
+<tr><td>What we record
+</td><td>The nine fields; full text in the second store
+</td></tr>
+<tr><td>What we do not record
+</td><td>Passwords, keys, full card numbers
+</td></tr>
+<tr><td>Alerts
+</td><td>At most six, each with a receiver and a time to react
+</td></tr>
+<tr><td>Weekly look
+</td><td>Owner; five numbers and ten rows
+</td></tr>
+<tr><td>Readers
+</td><td>By name or role, for each of the two stores
+</td></tr>
+<tr><td>Deletion
+</td><td>A number of days for each store, with the reason; stopped during an incident
+</td></tr>
+<tr><td>Test
+</td><td>Once a quarter: one question answered from the log alone
+</td></tr>
+</table></div>
+<h2 id="case">Case</h2>
+<p>Sandlark Hotels is a fictional group with three hotels in Fujairah. Its AI agent, Concierge, reads messages from guests and can do three things: send a member of staff to a room, book a table and give a refund of up to 200 dirhams. The project leader describes the monitoring:</p>
+<blockquote><ol><li>We store every conversation in full, for five years, so that we can improve the service. All 140 employees can search it.
+</li>
+<li>The log also shows each action that was carried out. If Concierge asks for something that is not allowed, the request is simply dropped, so that the log stays short.
+</li>
+<li>There are no alerts, because Concierge has made no mistakes so far. The hotel manager gets a report with the number of actions at the end of the month.
+</li>
+</ol>
+</blockquote>
+<p>In July, a member of staff opens the door of room 312 at 23:40, and a guest wakes up in fear. The employee shows a message from Concierge: "Please bring towels to 312." The guest never asked for towels. In the morning the manager finds one line in the log: "23:36 staff sent to room 312, done." There are also 400 conversations from that evening, and nothing links one of them to this line.</p>
+<ol><li>Find the weakness in each of the three points, and say what it could cost the hotel or a guest.
+</li>
+<li>The manager wants to know why somebody came to room 312. Which fields must the log have, so that this can be answered?
+</li>
+<li>Propose two alerts for Concierge. For each one, say who gets it and how quickly they must look.
+</li>
+</ol>
+<p><strong>This Case is practice. You do not submit it.</strong> Write your own answers before you read on.</p>
+<h3 id="model-answers">Model answers</h3>
+<p><strong>1. The three points.</strong> <em>Point 1:</em> the full text is open to 140 people for five years. Guests write about health, family and travel, and nobody needs this for a table. One curious employee is enough for harm. Two stores, few readers and a short time are better. "To improve the service" is a purpose that guests must know about. <em>Point 2:</em> the refused requests are missing. If Concierge asks again and again for a refund of 2,000 dirhams, nobody sees it. <em>Point 3:</em> "no mistakes so far" only means that nobody has seen one. A monthly number does not show one wrong visit among 900 right ones, and a wrong refund could be repeated for 30 days.</p>
+<p><strong>2. The fields.</strong> The time and the run number; who or what started the run (which message, from which room); what the model read; the request with its values (which room, which member of staff); the answer of the check; the result; the version. A second record helps too, for example the electronic lock of the room. Perhaps another guest wrote from room 321 and the numbers were mixed up. Perhaps somebody typed 312 on purpose. Without a run number that links the action to a conversation, nobody can say.</p>
+<p><strong>3. Two alerts.</strong> Good answers name a person and a time. For example: "Staff are sent to a room between 22:00 and 7:00, and the message did not come from this room: the night manager gets it before anybody goes." And: "A second refund for one room in a day, or a refused refund: the front office looks in the same shift." An alert for each table that is booked would be noise. The first alert is really an approval, because it comes before the action. That is a good idea here: a frightened guest cannot be taken back.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A log shows: "14:10 agent: I have informed the customer and closed the case." The team calls this proof. What is missing?
+</li>
+</ol>
+<p>Answer: This is the agent's own sentence. The application should record the tool that ran, the receiver and the result, and the mail system should show the message. Only then is it known that a message was sent.</p>
+<ol start="2"><li>A company deletes all AI logs after 14 days for privacy. On day 10 an incident is opened. What must happen today?
+</li>
+</ol>
+<p>Answer: Stop the automatic deletion for the rows of this incident, and keep a protected copy with a few named readers. The rest is deleted as usual. After the case is closed, the copy gets its own date for deletion.</p>
+<ol start="3"><li>An agent sorts letters. The team gets 300 alerts a day, one for each letter from a new sender. What would you change?
+</li>
+</ol>
+<p>Answer: New senders are normal for letters, so this alert says nothing. Keep alerts for what should be rare: a refused request, a new tool or receiver, a limit that was reached. Look at the number of new senders once a week.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Alert</strong> — A message that asks a person to look at something now.
+</li>
+<li><strong>Logging</strong> — A system writes down what happens at the time when it happens.
+</li>
+<li><strong>Monitoring</strong> — A person or a program looks at what a system does, and reacts.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Start with the questions of an incident, and turn them into fields: who started it, what the model read, what it asked for, who allowed it, what really happened.
+</li>
+<li>Record refused requests and versions. Let the application write the log, and never the model.
+</li>
+<li>Choose few alerts, and link them to the permission table. Name who gets each one.
+</li>
+<li>Separate the action log from the full text, with fewer readers and a shorter life for the second.
+</li>
+<li><strong>At work this week:</strong> choose one action that an AI tool or an automation carried out. Try to find out from the log who or what started it.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Introduction to logging for security purposes</em>, National Cyber Security Centre: <a href="https://www.ncsc.gov.uk/guidance/introduction-logging-security-purposes">https://www.ncsc.gov.uk/guidance/introduction-logging-security-purposes</a>
+</li>
+<li><em>Prompt injection is not SQL injection (it may be worse)</em>, National Cyber Security Centre, 8 December 2025: <a href="https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection">https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection</a>
+</li>
+<li><em>Secure operation and maintenance</em>, in <em>Guidelines for secure AI system development</em>, National Cyber Security Centre: <a href="https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/guidelines/secure-operation-maintenance">https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/guidelines/secure-operation-maintenance</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S07-L03.html">← S07-L03 — Where did this part come from?</a><a href="S07-L05.html">S07-L05 — Test it, and be ready for the bad day →</a></nav></main></body></html>

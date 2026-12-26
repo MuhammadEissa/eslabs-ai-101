@@ -1,0 +1,8 @@
+row,requirement,requirement_in_short,control,coverage,reason
+M1,S1,Contract owner signs a request with purpose and end date before an account is opened,C21,Full,The Service Desk waits for the signature. The form asks for both points.
+M2,S2,Each supplier account belongs to one named person,C22,Full,Each account is opened for one person and the Identity team closes shared ones.
+M3,S3,MFA for supplier accounts at every sign-in from outside,C23,Full,C23 asks for MFA at every sign-in from outside the bank.
+M4,S4,Account disabled within five working days after its end date,C24,Full,The program works every night and is much faster than required.
+M5,S5,Contract owner reviews the supplier's accounts every three months,C25,Partial,Supplier accounts are reviewed but only once a year.
+M6,S6,Supplier sessions on critical systems recorded and kept for 90 days,C26,Full,Every supplier session is recorded. The 90 days are met.
+M7,S7,Supplier should announce a change in its staff ten working days before,C29,Full,C29 Notice of staff changes asks suppliers for this notice.

@@ -1,0 +1,51 @@
+GULF MERIDIAN BANK (fictional)
+Policy GMB-POL-AI, version 1, 1 June 2027: use of AI tools
+Policy owner: the GRC lead
+
+DATA CLASSES
+
+Public        Already published.
+              Examples: branch opening hours, published fees.
+Internal      For staff; small harm if it leaks.
+              Examples: procedures without system details, general meeting notes.
+Confidential  Real harm if it leaks.
+              Examples: staff personal data, host names, addresses, user
+              accounts, alerts and open incidents, contracts.
+Customer      Anything about an identifiable customer.
+              Examples: names, account numbers, cards, payments, letters.
+
+RULES
+
+B1  Use only approved AI tools for work, and only for the data classes that the
+    approval names.
+B2  Never enter Confidential or Customer data into a tool that is not approved
+    for that class. Replace it with a placeholder such as [USER-1] first. For
+    Customer data, see the notes. Passwords, keys and tokens never go into any
+    AI tool: remove them completely. A numbered placeholder is not enough.
+B3  Use the same placeholder for the same item. Keep the list that links
+    placeholders to real values inside the case record.
+B4  A person checks every fact, figure and source against the evidence before
+    use. The person who uses the answer is responsible for it.
+B5  AI may suggest, never decide, an action that affects a customer, an account
+    or a system.
+B6  Record AI use in work that others rely on: tool, date, purpose, what was
+    checked, what was changed.
+
+NOTES
+
+- In B5, "account" means a user account and a customer's bank account.
+- Closing an alert counts as an action under B5. So does lowering its severity.
+- A fixed action that a named person has approved in advance, started by a fixed
+  condition, is that person's decision. An AI tool's judgement about a single
+  case never starts an action.
+- After masking under B2 and B3, a Confidential text counts as Internal.
+- Masked Customer data has no general rule. Ask the data protection officer
+  first.
+
+APPROVED TOOLS ON 5 JULY 2027
+
+GMB-AI-01 TriageAid. Approved for the SOC, for alerts, logs, records, reported
+e-mails, search drafts and handover notes up to Confidential. Not approved for
+Customer data. The trial of 14 to 25 June had the same limits. It writes text.
+It has no tool that changes anything: it cannot close an alert, disable an
+account or cut off a computer.

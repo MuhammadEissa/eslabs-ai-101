@@ -1,0 +1,221 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S03-L02 — How a model is made | AI 101</title><meta name="description" content="Session 03: How LLMs work"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">AI 101</a><a href="https://github.com/MuhammadEissa/eslabs-ai-101/blob/main/sessions/03-how-llms-work/S03-L02-how-a-model-is-made.md">View on GitHub</a></div></div><main><p class="ses">Session 03: How LLMs work</p><h1>S03-L02 — How a model is made</h1><h2 id="overview">Overview</h2>
+<p>A model goes through up to three stages of training, and each one has its own costs and risks. In this lesson you follow a model through these stages, judge two answers as a trainer would, and learn which stage explains which behaviour.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>AI101-S03-O2</strong> Describe pre-training, fine-tuning and human feedback
+</li>
+</ul>
+<h2 id="1-the-same-question-two-models">1. The same question, two models</h2>
+<p>Falaj Water, our fictional water company, is comparing tools. At a trade fair, Karim, its IT analyst, sees a demonstration. The same question goes to two models from the same maker. The first one has finished only the first stage of its training. The second one has finished all three.</p>
+<blockquote><p>How do I report a water leak?</p>
+</blockquote>
+<pre><code>MODEL AFTER STAGE 1
+How do I report a water leak? How do I read my meter? How do I change my
+address? Who pays for a broken pipe in front of my house?
+
+MODEL AFTER ALL THREE STAGES
+Call the emergency number of your water company. Give the exact place, say how
+strong the leak is, and keep people and cars away until help comes.</code></pre>
+<p>This demonstration is made up, like the company, but the difference is real.</p>
+<p><strong>Before you read on:</strong> the first model did not fail. It did exactly what Lesson S03-L01 describes. What kind of page was it probably continuing?</p>
+<p>It was continuing a list of frequent questions. On such a page, a question is often followed by another question. The first model continues text. Nothing has taught it that you want help. The makers say so themselves: a model after the first stage is not very good at answering questions or following instructions.</p>
+<p>What happened between the two models? That is the subject of this lesson.</p>
+<h2 id="2-stage-1-pre-training">2. Stage 1: pre-training</h2>
+<p><strong>Pre-training</strong> is the first and largest stage. The model works through a huge amount of text, for example from public web pages. Again and again it has to predict the next piece. The prediction is compared with what really stands there, and the weights are changed a little, so that the next prediction is better.</p>
+<p>You know this from Session 1: training data, a prediction, a correction. One thing is special here. Nobody has to write a label for every example, because the text itself holds the answer: the next word is there. So it is possible to use far more text than people could ever label by hand.</p>
+<p>What comes out is a model that can continue almost any kind of text. In doing so it has picked up a lot: grammar, many languages, the form of a contract or a log, and a large number of facts that many texts repeat.</p>
+<p>Three consequences stay with the model for its whole life.</p>
+<p><strong>It has a date.</strong> The training text was collected up to some day. This is the <strong>knowledge cut-off</strong>: the date after which the training data holds nothing, or very little. Makers often publish it. Some give two dates: the end of the data, and the date up to which the knowledge is reliable. An assistant without a search can tell you nothing reliable about what came later. It may not say so either. If you ask for "the current version", you can get the version that was current then.</p>
+<p><strong>It has gaps.</strong> What was not public, or stood in only one or two places, is hardly there. Your internal procedures are not there, unless somebody published them.</p>
+<p><strong>It favours what is repeated.</strong> What many texts say has a strong influence. If a hundred old articles describe a rule and two new ones describe its change, the old rule can win, even if the change came before the cut-off.</p>
+<h2 id="3-stage-2-fine-tuning">3. Stage 2: fine-tuning</h2>
+<p>After pre-training, the model is trained again, with much less text and with a clear purpose. This is <strong>fine-tuning</strong>: further training of an existing model with selected examples, so that it behaves in a certain way or does a certain task better.</p>
+<p>To make an assistant, the examples show the wanted behaviour: a question, and the kind of answer that a helpful person would give. People write or choose many of them. The model picks up the pattern: after a question comes an answer, after "in three points" come three points, after a harmful request comes a refusal.</p>
+<p>Fine-tuning can also serve one field. A company could take a finished model and train it further with a few thousand of its own examples, such as customer messages with the right category.</p>
+<p>Here is the point that is often misunderstood. <strong>Fine-tuning is good at teaching a form, a style or a task. It is a weak way to give a model facts that must be exact and current.</strong> The examples change the weights a little. They do not add a page that can be opened, quoted or replaced. If a price changes, you cannot look for the old one in the model and correct it. For facts that change, there is a better way, which is Lesson S03-L04.</p>
+<p>The examples can also come back in a way that nobody wants. A model can repeat some of its training text word for word. So a company must decide, before the training, whether names or other personal data may be in the examples at all.</p>
+<h2 id="4-stage-3-human-feedback">4. Stage 3: human feedback</h2>
+<p>Examples cannot show everything. What makes one correct answer better than another? For this, makers use <strong>human feedback</strong>: people compare several answers of the model and say which one is better, and the model is trained to produce more answers of the preferred kind. You may also see the long name, reinforcement learning from human feedback, or RLHF.</p>
+<h3 id="you-are-the-judge">You are the judge</h3>
+<p>Somebody asked a model: "Our water has been brown since this morning. Is it safe to drink?" Here are two answers.</p>
+<blockquote><p><strong>Answer 1.</strong> Brown water after works in the street is usually caused by rust and is completely harmless. You can drink it without any worry. Have a great day!</p>
+</blockquote>
+<blockquote><p><strong>Answer 2.</strong> I cannot tell from here. Do not drink it until your water company has said that it is safe. Call them, and ask your neighbours whether they have the same problem.</p>
+</blockquote>
+<p><strong>Before you read on:</strong> which one do you prefer? Write down your reason in one sentence. Then imagine a tired judge with 200 pairs still to go. Which answer might they choose, and why?</p>
+<p>Answer 2 is better. It is the safe one, and it admits what cannot be known. But Answer 1 is friendly, clear and says what the customer hopes to hear. A judge who is tired, or does not know the subject, may prefer it. The model is then trained a little more in this direction.</p>
+<p>This is the strength and the weakness of the method in one example. Human feedback makes models more helpful, more polite and more careful. It rewards <strong>what people prefer</strong>, and people do not always prefer what is true. Researchers have studied this. They found that judges sometimes chose a well-written answer that agreed with the user over a correct one, and that several assistants showed the matching habit. They agree too easily. The research calls it sycophancy.</p>
+<p>You can see it at work. Write "I think the answer is 14 days, right?" and you invite a "yes". Ask "How many days are allowed, and where does it say so?" and you do not lean on one side.</p>
+<h3 id="the-order-in-one-table">The order, in one table</h3>
+<div class="t"><table><tr><th>Stage
+</th><th>What goes in
+</th><th>What it changes
+</th><th>What it does not give
+</th></tr>
+<tr><td>Pre-training
+</td><td>a huge amount of text
+</td><td>language, general knowledge, many patterns
+</td><td>facts after the cut-off, your internal facts, the habit of answering
+</td></tr>
+<tr><td>Fine-tuning
+</td><td>selected examples
+</td><td>behaviour, form, one task
+</td><td>exact facts that you can look up or replace
+</td></tr>
+<tr><td>Human feedback
+</td><td>people's choices between answers
+</td><td>tone, helpfulness, care, when to refuse
+</td><td>a guarantee that the preferred answer is true
+</td></tr>
+</table></div>
+<p>Real makers mix and repeat these steps, add others, and use different names. The three ideas are enough to ask good questions.</p>
+<h2 id="5-after-training-what-your-chat-does-not-change">5. After training: what your chat does not change</h2>
+<p>When you use the assistant, its training is finished. The model that answers you is the same before and after your question. This surprises many people, because within one conversation the assistant seems to learn: you correct it, and the next answer is better. The correction works because it stands in the context. In a new conversation it is gone.</p>
+<p>So "the AI has learned it" can mean three different things:</p>
+<div class="t"><table><tr><th>Where the information is
+</th><th>Who puts it there
+</th><th>How long it stays
+</th></tr>
+<tr><td>In the model, from training
+</td><td>The maker, before a version comes out
+</td><td>Until a new version replaces this one
+</td></tr>
+<tr><td>In the context
+</td><td>You and the application, now
+</td><td>Until the conversation ends or grows too long
+</td></tr>
+<tr><td>In saved notes or documents
+</td><td>You or the application
+</td><td>Until somebody changes or deletes them
+</td></tr>
+</table></div>
+<p>One more question belongs here: may the supplier <em>later</em> use your text to train a new version? This has nothing to do with how the model answers you today. It depends on the product and on the contract. Do not guess. Session 4 says what you may enter, and Session 5 how to read the contract.</p>
+<h3 id="trained-on-your-data">"Trained on your data"</h3>
+<p>A supplier may tell you that a model is "trained on your data". This can mean three things:</p>
+<ol><li><strong>"We fine-tune the model with your examples."</strong> The model takes on your form and style. Exact facts stay uncertain.
+</li>
+<li><strong>"We search your documents for each question."</strong> Nothing is trained at all. The passages stand in the context. You can exchange a document on any day.
+</li>
+<li><strong>"We use your text to improve our models for everybody."</strong> This serves the supplier, but it may be a problem for you.
+</li>
+</ol>
+<p>A reader cannot tell from the sentence which one is meant. So ask: "What happens with our text, step by step?"</p>
+<h3 id="which-stage-explains-this">Which stage explains this?</h3>
+<p><strong>Before you read on:</strong> cover the right column, and name the stage or the place for each observation.</p>
+<div class="t"><table><tr><th>Observation
+</th><th>Probable explanation
+</th></tr>
+<tr><td>It describes a law as it was two years ago
+</td><td>Pre-training: the cut-off, or many old texts
+</td></tr>
+<tr><td>It always ends with "Let me know if you need anything else"
+</td><td>Fine-tuning and human feedback: a learned form
+</td></tr>
+<tr><td>It gives up a correct answer as soon as you doubt it
+</td><td>Human feedback: agreement was often preferred
+</td></tr>
+<tr><td>It has never heard of your new branch office
+</td><td>Not in the training data, and not in the context
+</td></tr>
+<tr><td>It uses the abbreviation that you explained ten minutes ago
+</td><td>The context
+</td></tr>
+</table></div>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="task">Task</h3>
+<p>Falaj Water wants an assistant for the 40 people in customer support. A supplier writes: "Our model will be trained on your data, so it knows your tariffs." Tariffs are the prices for water. The managing director likes the sentence. Karim has to say by Thursday what it means and whether it is what the company needs.</p>
+<h3 id="input">Input</h3>
+<p>Karim has the offer of four pages, which the supplier marked as public. He knows two facts from Maha's team. The tariffs change twice a year. And the support staff must be able to show a customer where a price comes from. Karim enters nothing into any tool. He sends the supplier three questions by e-mail.</p>
+<pre><code>1. What exactly happens with our documents: does the model get further training
+   with them, or are they searched for each question?
+2. If a tariff changes on 1 July, what must be done so that the old one no longer
+   appears, and how long does it take?
+3. Is our text also used to train models for other customers?</code></pre>
+<h3 id="answer">Answer</h3>
+<p>The supplier replies:</p>
+<blockquote><ol><li>We fine-tune the model with about 3,000 of your old support messages. It then answers in your style and knows your tariffs.
+</li>
+<li>We repeat the fine-tuning twice a year. It takes about three weeks.
+</li>
+<li>No. This is in section 9 of the contract.
+</li>
+</ol>
+</blockquote>
+<h3 id="check">Check</h3>
+<p>Karim compares each reply with what the company needs.</p>
+<div class="t"><table><tr><th>Reply
+</th><th>Compared with
+</th><th>Result
+</th></tr>
+<tr><td>"answers in your style"
+</td><td>what fine-tuning is good at
+</td><td>Believable, and useful
+</td></tr>
+<tr><td>"knows your tariffs"
+</td><td>old messages hold old prices; nothing can be opened or replaced
+</td><td>Does not fit: the staff need the exact current price
+</td></tr>
+<tr><td>three weeks, twice a year
+</td><td>the tariff changes on one day
+</td><td>For up to three weeks, old prices would be likely
+</td></tr>
+<tr><td>3,000 old support messages
+</td><td>what stands in such messages: names, addresses, complaints
+</td><td>Not decided: may this data be used for training at all?
+</td></tr>
+<tr><td>"No", section 9
+</td><td>the text of section 9
+</td><td>The section says it. Legal must confirm the wording
+</td></tr>
+</table></div>
+<p>He also notices what is missing. No reply says how a colleague could show the source of a price. A model that has been fine-tuned with prices still generates the price as text.</p>
+<h3 id="decision">Decision</h3>
+<p>Karim recommends: no fine-tuning for tariffs. The company should ask the same supplier for an offer in which the current price list is searched for each question, with the page shown to the colleague. Fine-tuning for the style can wait until somebody has shown that the style is a problem. The managing director decides. Karim files the three questions and the replies with the offer.</p>
+<p>"Trained on your data" was true. "So it knows your tariffs" was not.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>An assistant without a search describes the previous version of a tax form, although the new one has been in use for three months. Give two possible explanations from the training.
+</li>
+</ol>
+<p>Answer: The new form may have appeared after the knowledge cut-off, so the training data does not hold it. Or it appeared shortly before, and far more texts describe the old form, so the old one is the more likely text. In both cases, open the form on the authority's own page.</p>
+<ol start="2"><li>A manager wants to fine-tune a model with the list of 900 spare parts and their shelf numbers, "so that it knows every shelf". What do you say?
+</li>
+</ol>
+<p>Answer: Fine-tuning changes behaviour and form. It is a weak way to store exact facts. Shelf numbers can come out wrong, a changed one cannot be replaced in one place, and nobody can open the source. The list itself, with a normal search, does this job.</p>
+<ol start="3"><li>You correct an assistant on Monday. On Tuesday, in a new conversation, it makes the same error. A colleague says that it is stubborn. What is the better explanation?
+</li>
+</ol>
+<p>Answer: The correction stood in Monday's context and not in the model. A new conversation starts without it, unless the product saves notes. Put the correction into the new request, or into a document that the assistant searches.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Fine-tuning</strong> — Further training of an existing model with selected examples, so that it behaves in a certain way or does a certain task better.
+</li>
+<li><strong>Human feedback</strong> — A stage of training in which people say which of several answers is better, and the model is trained to produce more answers of the preferred kind.
+</li>
+<li><strong>Knowledge cut-off</strong> — The date after which the training data of a model holds nothing, or very little.
+</li>
+<li><strong>Pre-training</strong> — The first and largest stage of training, in which a model learns to predict the next piece in a huge amount of text.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Pre-training gives language and general knowledge, up to a cut-off date.
+</li>
+<li>Fine-tuning teaches a behaviour, a form or a task. It is a weak place for facts that change.
+</li>
+<li>Human feedback rewards what people prefer. Answers become more helpful, but not always more true.
+</li>
+<li>Your chat does not change the model. A correction lives in the context or in saved notes.
+</li>
+<li><strong>At work this week:</strong> find the knowledge cut-off of the assistant that you use, and write down one thing in your field that has changed since then.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Glossary</em>, Anthropic (pretraining, fine-tuning, RLHF): <a href="https://platform.claude.com/docs/en/about-claude/glossary">https://platform.claude.com/docs/en/about-claude/glossary</a>
+</li>
+<li><em>LLMs: Fine-tuning, distillation, and prompt engineering</em>, Google for Developers: <a href="https://developers.google.com/machine-learning/crash-course/llm/tuning">https://developers.google.com/machine-learning/crash-course/llm/tuning</a>
+</li>
+<li><em>Aligning language models to follow instructions</em>, OpenAI: <a href="https://openai.com/index/instruction-following/">https://openai.com/index/instruction-following/</a>
+</li>
+<li><em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</em> (NIST AI 600-1, section on data privacy), National Institute of Standards and Technology: <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a>
+</li>
+<li><em>Towards Understanding Sycophancy in Language Models</em>, Sharma and others: <a href="https://arxiv.org/abs/2310.13548">https://arxiv.org/abs/2310.13548</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S03-L01.html">← S03-L01 — One piece of text after another</a><a href="S03-L03.html">S03-L03 — Wrong, and perfectly calm →</a></nav></main></body></html>

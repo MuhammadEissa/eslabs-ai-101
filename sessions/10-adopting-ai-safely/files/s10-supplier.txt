@@ -1,0 +1,20 @@
+FERROWBY LETTERS (fictional supplier)
+Terms for LetterPlover, offered to Gulf Meridian Bank on 2 September 2027
+
+T1  Service. LetterPlover reads letters and drafts replies. Drafts can contain
+    errors. The Customer checks each one before use.
+T2  Time and price. The contract runs for 24 months from the first real letter.
+    The price of 14,000 dirhams a month is due in every month, used or not.
+T3  Place. Data is stored in the United Arab Emirates, and is opened only from
+    there.
+T4  Quality. To make LetterPlover better for all customers, Ferrowby uses letters
+    and corrected drafts. A Customer can object in writing. The objection
+    counts from the next contract year.
+T5  Other companies. One other company handles the data: Osprey Row, for storage.
+    Ferrowby tells the Customer 45 days before a change.
+T6  Incidents. Ferrowby tells the Customer about a security incident within 48
+    hours after it learns of it.
+T7  New versions. Ferrowby changes the model and adds functions when they are
+    ready, without a break in the service. They work from the same day.
+T8  The end. Within 30 days all data is deleted, backups included. Ferrowby
+    confirms this in writing.

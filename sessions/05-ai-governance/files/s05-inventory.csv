@@ -1,0 +1,14 @@
+id,name,why_it_is_ai,used_by,highest_data_class,status,evidence,need_it_met
+ANH-AI-01,AnhAssist,writes text,all departments,Internal,approved 1 March 2027,E04 P01,general help with text
+ANH-AI-02,Noor Guide,writes answers,patients and visitors,Patient,pilot since 19 April 2027,pilot record,questions and appointments
+ANH-AI-03,WardVoice,learned to turn speech into text,clinical staff,Patient,"in use, approved for Patient data",E06 P11 Q12,notes without typing
+ANH-AI-04,mail filter model,learned to sort mail,mail team,Confidential,in use,mail gateway,fewer harmful messages
+ANH-AI-05,PosterPalm,produces pictures,Communications,Public,no approval found,E03 P06 Q06,local pictures for posters
+ANH-AI-10,DeskMate,writes answers,IT service desk,see its pilot record,pilot since 1 June 2027,pilot record,faster help from the service desk
+,,,,,no approval found,,
+,,,,,no approval found,,
+,,,,,no approval found,,
+,,,,,no approval found,,
+,,,,,no approval found,,
+,,,,,no approval found,,
+,,,,,no approval found,,

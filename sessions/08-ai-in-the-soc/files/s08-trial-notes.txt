@@ -1,0 +1,13 @@
+THE TRIAL OF TRIAGEAID, 14 TO 25 JUNE 2027
+
+- The night shift worked 120 alerts without a note. The day shift worked 120
+  other alerts with a note from TriageAid.
+- The minutes are totals for all 120 alerts.
+- Afterwards, a second analyst read all 240 alerts and wrote down which of them
+  needed escalation.
+
+From the supplier's report:
+
+    "With TriageAid, your analysts need 8 minutes for an alert, and no longer
+    15. They are almost twice as fast. The quality is excellent: only 3 of 120
+    alerts were closed by mistake, which is 2.5 per cent."

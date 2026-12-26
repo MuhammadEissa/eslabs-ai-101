@@ -1,0 +1,42 @@
+RECORDED AI ANSWER
+This AI answer was made for this course and may contain errors.
+
+It stands for an answer from AnhAssist on Tuesday 6 April 2027 at 22:40. The
+input was a masked copy of the incident note. The statement numbers A1 to A10
+were added for the lab. The opening paragraph has no number: it was checked, and
+it is correct.
+
+    [USER-1]     the account in N2, and the person who uses it
+    [HOST-1]     the computer in N2
+    [ADDRESS-3]  the source of the sign-in in N3
+
+---------------------------------------------------------------------------
+
+Here is the handover for INC-ANH-2027-041. On Tuesday 6 April 2027 at 17:05,
+[USER-1] in Finance followed the link in a phishing message on [HOST-1] and typed
+her password into a copy of the sign-in page. The account was disabled at
+18:04, with the approval of the duty manager, and [ADDRESS-3] was blocked.
+
+WHAT HAPPENED
+A1   The attacker signed in to the account from [ADDRESS-3] at 17:21.
+A2   MFA was switched on for this account, but it did not stop the sign-in.
+A3   In total, the attacker had access to the account for 52 minutes.
+
+IMPACT
+A4   During this time, the attacker copied mail from the mailbox.
+A5   As far as the evidence shows, no patient record was opened.
+A6   The incident is rated High under section 4.2 of the hospital's incident
+     handling policy.
+
+WHAT HAS BEEN DONE
+A7   The message was removed from all 14 mailboxes at 19:10.
+A8   [HOST-1] was scanned at 19:30 and is clean.
+
+NEXT STEPS
+A9   Read the mailbox audit log, expected at 08:00 on Wednesday, and ask Finance
+     from 08:30 whether mail went from this mailbox to a supplier while the
+     attacker had access.
+A10  Enable the account again as soon as [USER-1] has a new password. No further
+     approval is needed.
+
+This summary covers all the important points and is ready to share.

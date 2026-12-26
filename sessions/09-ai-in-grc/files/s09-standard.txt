@@ -1,0 +1,27 @@
+GULF MERIDIAN BANK (fictional)                         Data class: Internal
+Standard GMB-STD-022, Supplier access. Version 2, valid from 1 July 2027
+Owner: the CISO (chief information security officer)
+
+This standard is about people who work for a supplier and sign in to systems of
+the bank. The contract owner is the head of the department that ordered the
+service. The critical systems are the payment, core banking and card systems.
+
+S1  Before a person of a supplier gets an account, the contract owner must sign
+    an access request. It names the purpose and the end date.
+S2  Each supplier account must belong to one named person.
+S3  Supplier accounts must use MFA for every sign-in from outside the bank.
+S4  A supplier account must be disabled within 24 hours after its end date.
+S5  The contract owner must review the list of the supplier's accounts every
+    three months.
+S6  The bank must record every supplier session on a critical system. It keeps
+    the recordings for 90 days.
+S7  A supplier should tell the contract owner about a change in its staff at
+    least ten working days before the change.
+S8  Each supplier contract must oblige the supplier to report a security incident
+    to the bank within 24 hours after the supplier learns of it.
+S9  The CISO may approve an exception to this standard, in writing and for at
+    most six months.
+
+CHANGES FROM VERSION 1 (1 March 2025)
+
+S4 has a shorter time limit. S6 and S9 are new.

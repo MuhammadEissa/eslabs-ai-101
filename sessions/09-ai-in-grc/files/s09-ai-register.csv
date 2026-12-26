@@ -1,0 +1,5 @@
+risk_id,note,risk,likelihood,impact,level,owner,response
+K1,W1,A supplier's update stops card payments and customers have to wait,High,Medium,High,Head of Payments IT,Planned from 1 October 2027: every update is tried on a copy first
+K2,W2,Somebody uses a stolen supplier password and reads customers' data,Low,High,Medium,Head of IT Infrastructure,In place: supplier accounts are protected by MFA
+K3,W3,A person who has left the supplier uses the account and a team loses a day,High,Low,Medium,Head of IT Infrastructure,"In place, in part: C24 disables supplier accounts after their end date"
+K4,W4,A supplier reports an incident late and the bank reacts too late,Medium,High,High,Head of Procurement,In place: C27 sets a time limit of 24 hours in every contract

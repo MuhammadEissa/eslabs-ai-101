@@ -1,0 +1,54 @@
+Lab 05 deliverable: an AI inventory, three risk assessments and a contract
+
+Work in this template from the start. Short lines are enough. Use only the fictional hospital. One text answer of at most 18,000 characters, no attachment.
+
+PART 1. THE INVENTORY
+PosterPalm is done, as an example. Seven lines are printed. You may need fewer: leave the rest empty. Salma Idris gives the numbers later.
+name | why it is AI | used by | highest data class | evidence (one or two rows; one must show the use) | need it met
+PosterPalm | makes pictures from a description | Communications | Public | P06 Q06 | local pictures for posters
+1 |
+2 |
+3 |
+4 |
+5 |
+6 |
+7 |
+
+Called AI in an extract, and left out by me (name | row | reason):
+-
+
+PART 2. THREE USES (level, and a reason of a few words)
+             | USE A | USE B | USE C
+Benefit      | Medium: ten minutes in place of half a day | High: patients get the letter on the same day | Medium: saves two working days for each post
+Harm         | Low: wrong pictures are thrown away before printing | |
+Privacy      | Low: nothing about people goes in | |
+Fairness     | | |
+Overall risk | | |
+Who decides, and does the use stop now?
+A:
+B:
+C:
+One condition for each use (who does what, and how somebody can see it):
+A:
+B:
+C:
+
+PART 3. THE CONTRACT
+Requirement | clause | met or not met
+C1 |
+C2 |
+C3 |
+C4 |
+C5 |
+C6 |
+New wording for each requirement that is not met:
+-
+The supplier accepts your changes today. May Clinical Coding go on recording its case meetings? Why?
+-
+
+PART 4. PEOPLE AND RULES
+The message to Patient Services about use B (at most 70 words):
+
+Rule R5, new text (one or two sentences), and how somebody can check it:
+
+PART 5. NOTE ON AI USE (tool, for what, what you checked or changed; or "None")
